@@ -1341,13 +1341,10 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
-const xor = (s, k) => { let o = ""; for (let i = 0; i < s.length; i++) o += String.fromCharCode(s.charCodeAt(i) ^ k.charCodeAt(i % k.length)); return o; };
-const enc = (obj, id) => btoa(xor(encodeURIComponent(JSON.stringify(obj)), id + "|" + S.code));
-const dec = (s, id) => { try { return JSON.parse(decodeURIComponent(xor(atob(s), id + "|" + S.code))); } catch { return null; } };
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
 let db = null, uid = null;
-const S = { code: null, room: null, players: {}, err: "", fatal: "", joining: false };
+const S = { code: null, room: null, players: {}, secrets: {}, acts: {}, err: "", fatal: "", joining: false };
 let unsubs = [];
 
 /* ---------- derivados ---------- */
@@ -1358,8 +1355,14 @@ const lobbyIds = () => Object.entries(S.players).sort((a, b) => (a[1].joinedAt |
 const inGame = () => (R()?.order || []).includes(uid) || (R()?.game === "detetive" && R()?.narrator === uid);
 const narratorId = () => { const n = R()?.settings?.det?.narrator; return n && S.players[n] ? n : R()?.host; };
 const aliveIds = () => (R()?.order || []).filter(id => R().alive?.[id]);
-const mySecret = () => R()?.secrets?.[uid] ? dec(R().secrets[uid], uid) : null;
-const secretOf = id => R()?.secrets?.[id] ? dec(R().secrets[id], id) : null;
+/* segredos: cada jogador só lê o próprio documento; o host lê todos (regras do Firebase) */
+const secretOf = id => { const x = S.secrets[id]; return x && R() && x.deal === R().deal ? JSON.parse(JSON.stringify(x)) : null; };
+const mySecret = () => secretOf(uid);
+const hostData = () => S.secrets._host || { used: {}, last: [] };
+const isDone = (id, field) => field === "seen" ? S.players[id]?.seen === R().step : S.players[id]?.[field + "k"] === R().step;
+const myAct = f => { const a = S.acts[uid]?.[f]; return a?.k === R().step ? a : null; };
+const actOfP = (id, f) => { const a = S.acts[id]?.[f]; return a?.k === R().step ? a : null; };
+const newDeal = () => Math.random().toString(36).slice(2, 10);
 const me = () => S.players[uid] || {};
 const initial = n => esc((n || "?").trim().charAt(0).toUpperCase());
 
@@ -1372,6 +1375,19 @@ function setRoom(patch) {
   roomQ = roomQ.then(() => db.doc("rooms/" + S.code).set(next)).catch(e => toast("Erro ao salvar: " + (e?.code || e)));
   render();
   return roomQ;
+}
+let secQ = Promise.resolve(), privQ = Promise.resolve();
+function writeSecrets(map) {
+  Object.entries(map).forEach(([id, v]) => S.secrets[id] = v);
+  const all = Promise.all(Object.entries(map).map(([id, v]) => db.doc(`rooms/${S.code}/secrets/${id}`).set(v)));
+  secQ = secQ.then(() => all).catch(e => toast("Erro ao salvar: " + (e?.code || e)));
+  return secQ;
+}
+function writePriv(patch) {
+  S.acts[uid] = { ...(S.acts[uid] || {}), ...patch };
+  const data = S.acts[uid];
+  privQ = privQ.then(() => db.doc(`rooms/${S.code}/acts/${uid}`).set(data)).catch(e => toast("Erro ao salvar: " + (e?.code || e)));
+  return privQ;
 }
 function writeMe(patch) {
   S.players[uid] = { ...me(), ...patch };
@@ -1415,6 +1431,20 @@ async function enterRoom(code, name) {
   try { history.replaceState(null, "", "#" + code); } catch {}
   subscribe();
 }
+let privUnsubs = [], privHost = null;
+function subPriv() {
+  const h = isHost();
+  if (privHost === h && privUnsubs.length) return;
+  privUnsubs.forEach(u => u()); privUnsubs = []; privHost = h;
+  const base = `rooms/${S.code}`;
+  if (h) {
+    privUnsubs.push(db.collection(base + "/secrets").onSnapshot(q => { const o = {}; q.docs.forEach(d => o[d.id] = d.data()); S.secrets = o; render(); hostTick(); }, () => {}));
+    privUnsubs.push(db.collection(base + "/acts").onSnapshot(q => { const o = {}; q.docs.forEach(d => o[d.id] = d.data()); S.acts = o; render(); hostTick(); }, () => {}));
+  } else {
+    privUnsubs.push(db.doc(`${base}/secrets/${uid}`).onSnapshot(x => { S.secrets = x.exists ? { [uid]: x.data() } : {}; render(); }, () => {}));
+    privUnsubs.push(db.doc(`${base}/acts/${uid}`).onSnapshot(x => { S.acts = x.exists ? { [uid]: x.data() } : {}; render(); }, () => {}));
+  }
+}
 function subscribe() {
   unsubs.forEach(u => u()); unsubs = [];
   const timer = setTimeout(() => { if (!S.room) { S.err = "A sala está demorando para responder. Verifique a conexão."; render(); } }, 10000);
@@ -1423,7 +1453,7 @@ function subscribe() {
     if (!s.exists) { leaveLocal("A sala foi encerrada."); return; }
     const d = s.data();
     if (S.room && (d.rev || 0) < (S.room.rev || 0)) return;
-    S.room = d; render(); hostTick();
+    S.room = d; subPriv(); render(); hostTick();
   }, e => { S.err = "Perdi a conexão com a sala (" + e.code + ")."; render(); }));
   unsubs.push(db.collection(`rooms/${S.code}/players`).onSnapshot(s => {
     const p = {}; s.docs.forEach(d => p[d.id] = d.data()); S.players = p; render(); hostTick();
@@ -1436,6 +1466,7 @@ async function leaveRoom() {
 }
 function leaveLocal(msg) {
   unsubs.forEach(u => u()); unsubs = [];
+  privUnsubs.forEach(u => u()); privUnsubs = []; privHost = null; S.secrets = {}; S.acts = {};
   S.code = null; S.room = null; S.players = {}; S.joining = false; S.err = msg;
   store.set("sala", null);
   try { history.replaceState(null, "", location.pathname + location.search); } catch {}
@@ -1454,7 +1485,7 @@ async function hostTick() {
   ticking = true;
   try { if (R().game !== "detetive") impTick(false); } finally { ticking = false; }
 }
-const doneBy = (ids, field) => ids.every(id => S.players[id]?.[field]?.k === R().step || (field === "seen" && S.players[id]?.seen === R().step));
+const doneBy = (ids, field) => ids.every(id => isDone(id, field));
 
 /* ===================== DETETIVE ===================== */
 function detValidate(N, c) {
@@ -1470,16 +1501,16 @@ function detStart() {
   const err = detValidate(N, c); if (err) return toast(err);
   const roles = shuffle([...Array(c.a).fill("assassino"), ...Array(c.d).fill("detetive"), ...Array(c.an).fill("anjo"), ...Array(N - c.a - c.d - c.an).fill("civil")]);
   const ass = ids.filter((_, i) => roles[i] === "assassino");
-  const secrets = {}, names = {}, alive = {};
+  const secrets = {}, names = {}, alive = {}, deal = newDeal();
   ids.forEach((id, i) => {
     const s = { role: roles[i] };
     if (s.role === "assassino") s.allies = ass.filter(x => x !== id);
     if (s.role === "detetive") s.inv = [];
     if (s.role === "anjo") { s.last = null; s.self = false; }
-    secrets[id] = enc(s, id); names[id] = nameOf(id); alive[id] = true;
+    secrets[id] = { ...s, deal }; names[id] = nameOf(id); alive[id] = true;
   });
   names[nar] = nameOf(nar);
-  setRoom({ phase: "reveal", host: nar, narrator: nar, order: ids, names, alive, secrets, round: 1, lastNight: null, lastVote: null, winner: null, allRoles: null, dayEnds: null });
+  writeSecrets(secrets).then(() => setRoom({ phase: "reveal", host: nar, narrator: nar, deal, order: ids, names, alive, round: 1, lastNight: null, lastVote: null, winner: null, allRoles: null, dayEnds: null }));
 }
 function detWinner(alive) {
   const ids = R().order.filter(id => alive[id]);
@@ -1493,29 +1524,29 @@ function detEnd(patch) {
   setRoom({ ...patch, phase: "ended", allRoles: all });
 }
 function detResolveNight() {
-  const alive = aliveIds(), step = R().step, secrets = { ...R().secrets };
+  const alive = aliveIds(), step = R().step, secrets = {};
   const tally = {}, prot = new Set();
   alive.forEach(id => {
-    const s = secretOf(id); const a = S.players[id]?.act; const t = a?.k === step ? a.t : null;
+    const s = secretOf(id); const a = actOfP(id, "act"); const t = a ? a.t : null;
     if (s.role === "assassino" && t) tally[t] = (tally[t] || 0) + 1;
-    if (s.role === "anjo") { if (t) { prot.add(t); if (t === id) s.self = true; } s.last = t; secrets[id] = enc(s, id); }
+    if (s.role === "anjo") { if (t) { prot.add(t); if (t === id) s.self = true; } s.last = t; secrets[id] = s; }
   });
   const max = Math.max(0, ...Object.values(tally));
   const target = max ? pick(Object.keys(tally).filter(k => tally[k] === max)) : null;
   const killed = target && !prot.has(target) ? target : null;
   alive.forEach(id => {
-    const s = secretOf(id); const a = S.players[id]?.act;
-    if (s.role === "detetive" && a?.k === step && a.t) { s.inv.push({ r: R().round, t: a.t, a: secretOf(a.t)?.role === "assassino" }); secrets[id] = enc(s, id); }
+    const s = secrets[id] || secretOf(id); const a = actOfP(id, "act");
+    if (s.role === "detetive" && a && a.t) { s.inv.push({ r: R().round, t: a.t, a: secretOf(a.t)?.role === "assassino" }); secrets[id] = s; }
   });
   const alive2 = { ...R().alive }; if (killed) alive2[killed] = false;
-  S.room = { ...R(), secrets };
+  if (Object.keys(secrets).length) writeSecrets(secrets);
   const w = detWinner(alive2);
-  const patch = { alive: alive2, secrets, lastNight: { killed }, winner: w };
+  const patch = { alive: alive2, lastNight: { killed }, winner: w };
   w ? detEnd(patch) : setRoom({ ...patch, phase: "dawn" });
 }
 function detResolveVote() {
   const alive = aliveIds(), step = R().step, tally = {};
-  alive.forEach(id => { const v = S.players[id]?.vote; if (v?.k === step) tally[v.t] = (tally[v.t] || 0) + 1; });
+  alive.forEach(id => { const v = actOfP(id, "vote"); if (v) tally[v.t] = (tally[v.t] || 0) + 1; });
   const max = Math.max(0, ...Object.values(tally));
   const top = Object.keys(tally).filter(k => tally[k] === max);
   const out = max && top.length === 1 && top[0] !== "skip" ? top[0] : null;
@@ -1537,13 +1568,13 @@ function impStartGame() {
   const ids = lobbyIds();
   if (ids.length < 3) return toast("Precisa de pelo menos 3 jogadores.");
   const names = {}; ids.forEach(id => names[id] = nameOf(id));
-  S.room = { ...R(), order: ids, names, scores: {}, impRound: 0, hidden: enc({ used: {}, last: [] }, "_h") };
+  S.room = { ...R(), order: ids, names, scores: {}, impRound: 0 };
   impStartRound();
 }
 function impStartRound() {
-  const r = R(), st = r.settings.imp, ids = r.order, h = dec(r.hidden, "_h") || { used: {}, last: [] };
+  const r = R(), st = r.settings.imp, ids = r.order, h = hostData();
   let themes = st.themes.length ? st.themes : ["Diversos"];
-  if (themes.length > 1 && r.imp?.realTheme) themes = themes.filter(t => t !== r.imp.realTheme);
+  if (themes.length > 1 && h.theme) themes = themes.filter(t => t !== h.theme);
   const theme = pick(themes);
   let used = h.used[theme] || [];
   let pool = BANK[theme].filter(w => !used.includes(w));
@@ -1555,16 +1586,16 @@ function impStartRound() {
   const crew = ids.filter(id => !imps.includes(id));
   const start = ids.indexOf(pick(crew));
   const turnOrder = [...ids.slice(start), ...ids.slice(0, start)];
-  const secrets = {};
-  ids.forEach(id => secrets[id] = enc(imps.includes(id) ? { role: "imp", theme: st.seeTheme ? theme : null } : { role: "crew", word, theme }, id));
+  const secrets = {}, deal = newDeal();
+  ids.forEach(id => secrets[id] = { ...(imps.includes(id) ? { role: "imp", theme: st.seeTheme ? theme : null } : { role: "crew", word, theme }), deal });
+  secrets._host = { used: { ...(h.used || {}), [theme]: [...used, word] }, last: imps, word, imps, theme, deal };
   const clueRounds = ids.length <= 3 ? 1 : st.clueRounds;
-  setRoom({
-    phase: "deal", secrets, impRound: (r.impRound || 0) + 1,
-    hidden: enc({ used: { ...h.used, [theme]: [...used, word] }, last: imps, word, imps }, "_h"),
-    imp: { theme: st.seeTheme ? theme : null, realTheme: theme, turnOrder, turn: 0, clueRounds, clues: [], votes: null, accused: null, choices: null, guessWord: null, word: null, impIds: null, result: null, delta: null }
-  });
+  writeSecrets(secrets).then(() => setRoom({
+    phase: "deal", deal, impRound: (r.impRound || 0) + 1,
+    imp: { theme: st.seeTheme ? theme : null, turnOrder, turn: 0, clueRounds, clues: [], votes: null, accused: null, choices: null, guessWord: null, word: null, impIds: null, result: null, delta: null }
+  }));
 }
-const impHidden = () => dec(R().hidden, "_h");
+const impHidden = () => secretOf("_host") || hostData();
 function impTick(force) {
   const r = R(), ph = r.phase, im = r.imp;
   if (ph === "deal" && (force || doneBy(r.order, "seen"))) setRoom({ phase: "clues" });
@@ -1584,14 +1615,14 @@ function impTick(force) {
   }
   else if (ph === "vote" && (force || doneBy(r.order, "vote"))) impResolveVote();
   else if (ph === "guess") {
-    const g = S.players[im.accused]?.guess;
-    if (g?.k === r.step) impFinish({ accused: im.accused, guess: g.w });
+    const g = actOfP(im.accused, "guess");
+    if (g) impFinish({ accused: im.accused, guess: g.w });
     else if (force) impFinish({ accused: im.accused, guess: null });
   }
 }
 function impResolveVote() {
   const r = R(), im = r.imp, tally = {}, votes = {};
-  r.order.forEach(id => { const v = S.players[id]?.vote; if (v?.k === r.step) { tally[v.t] = (tally[v.t] || 0) + 1; votes[id] = v.t; } });
+  r.order.forEach(id => { const v = actOfP(id, "vote"); if (v) { tally[v.t] = (tally[v.t] || 0) + 1; votes[id] = v.t; } });
   const max = Math.max(0, ...Object.values(tally));
   const top = Object.keys(tally).filter(k => tally[k] === max);
   const accused = max && top.length === 1 ? top[0] : null;
@@ -1599,7 +1630,7 @@ function impResolveVote() {
   const imp = { ...im, votes, accused };
   if (accused && h.imps.includes(accused)) {
     const clueN = im.clues.map(c => norm(c.t));
-    const others = shuffle(BANK[im.realTheme].filter(w => w !== h.word && !clueN.includes(norm(w)))).slice(0, 7);
+    const others = shuffle(BANK[h.theme].filter(w => w !== h.word && !clueN.includes(norm(w)))).slice(0, 7);
     S.room = { ...r, imp };
     setRoom({ phase: "guess", imp: { ...imp, choices: shuffle([h.word, ...others]) } });
   } else { S.room = { ...r, imp }; impFinish({ accused }); }
@@ -1620,7 +1651,7 @@ function impFinish(info) {
   }
   const scores = { ...(r.scores || {}) };
   Object.entries(delta).forEach(([id, n]) => scores[id] = (scores[id] || 0) + n);
-  setRoom({ phase: "roundEnd", scores, imp: { ...im, accused: info.accused ?? im.accused, guessWord: info.guess ?? null, early: info.early || null, word: h.word, theme: im.realTheme, impIds: h.imps, result, delta } });
+  setRoom({ phase: "roundEnd", scores, imp: { ...im, accused: info.accused ?? im.accused, guessWord: info.guess ?? null, early: info.early || null, word: h.word, theme: h.theme, impIds: h.imps, result, delta } });
 }
 
 /* ---------- ações ---------- */
@@ -1655,9 +1686,9 @@ const ACT = {
   pick: v => (v === "detetive" ? caseTransition : holofoteTransition)(() => { S.pick = v; S.err = ""; render(); }),
   unpick: () => { S.pick = null; S.err = ""; render(); },
   seen: () => writeMe({ seen: R().step }),
-  act: v => writeMe({ act: { k: R().step, t: v } }),
-  vote: v => writeMe({ vote: { k: R().step, t: v } }),
-  guess: v => writeMe({ guess: { k: R().step, w: v } }),
+  act: v => { writePriv({ act: { k: R().step, t: v } }); writeMe({ actk: R().step }); },
+  vote: v => { writePriv({ vote: { k: R().step, t: v } }); writeMe({ votek: R().step }); },
+  guess: v => { writePriv({ guess: { k: R().step, w: v } }); writeMe({ guessk: R().step }); },
   clue: () => {
     const el = document.getElementById("dica"); const t = (el?.value || "").trim();
     const err = clueError(t); if (err) { S.err = err; return render(); }
@@ -1671,7 +1702,7 @@ const ACT = {
   nextNight: () => setRoom({ phase: "night", round: (R().round || 1) + 1 }),
   nextRound: () => impStartRound(),
   podium: () => setRoom({ phase: "gameEnd" }),
-  lobby: () => setRoom({ phase: "lobby", secrets: null, order: null, winner: null, allRoles: null })
+  lobby: () => setRoom({ phase: "lobby", order: null, winner: null, allRoles: null })
 };
 function clueError(t) {
   if (!t) return "Escreva uma dica.";
@@ -1832,7 +1863,7 @@ const btn = (label, act, opts = {}) => `<button class="btn ${opts.cls || ""}" da
 const errLine = () => S.err ? `<p class="err" role="alert">${esc(S.err)}</p>` : "";
 const hostBar = inner => isHost() ? `<div class="hostbar"><p class="eyebrow">Só você vê (host)</p>${inner}</div>` : "";
 const waitingFor = (ids, field) => {
-  const missing = ids.filter(id => !(S.players[id]?.[field]?.k === R().step || (field === "seen" && S.players[id]?.seen === R().step)));
+  const missing = ids.filter(id => !isDone(id, field));
   return `<p class="mut small center">${ids.length - missing.length}/${ids.length} prontos${missing.length && missing.length <= 4 ? " · faltam " + missing.map(id => esc(nameOf(id))).join(", ") : ""}</p>`;
 };
 const forceBtn = label => hostBar(btn(label || "Avançar sem esperar", "force", { cls: "ghost sm" }));
@@ -2028,6 +2059,7 @@ function holdCard(front, back, color) {
 /* ----- telas Detetive ----- */
 function detView() {
   if (R().narrator === uid) return narratorView();
+  if (!mySecret() && R().phase !== "ended") return `<div class="panel center"><p class="mut">Distribuindo os papéis…</p></div>`;
   const r = R(), s = mySecret() || {}, role = ROLES[s.role] || ROLES.civil, alive = r.alive?.[uid];
   const myCard = () => holdCard("", `<p class="eyebrow">Você é o</p><p class="role">${role.n}</p>${chr(CH[s.role in ROLES ? s.role : "civil"]())}<p class="small">${esc(role.d)}</p>${s.allies?.length ? `<p class="small">Parceiros: <b>${s.allies.map(a => esc(nameOf(a))).join(", ")}</b></p>` : ""}${detInvList(s)}`, role.c);
   const roster = () => `<div class="panel"><h3>Cidade</h3><div class="list">${r.order.map(id => `<div class="pl ${r.alive[id] ? "" : "dead"}"><span class="avatar">${initial(nameOf(id))}</span><span class="nm">${esc(nameOf(id))}${id === uid ? " (você)" : ""}</span></div>`).join("")}</div></div>`;
@@ -2037,7 +2069,7 @@ function detView() {
     return `<h2>Seu papel</h2>${myCard()}${done ? `<p class="mut center">Esperando os outros…</p>` : btn("Entendi", "seen")}${waitingFor(r.order, "seen")}${forceBtn()}`;
   }
   if (r.phase === "night") {
-    const done = me().act?.k === r.step;
+    const done = isDone(uid, "act");
     let inner;
     if (!alive) inner = `<p class="center">Você está fora. Só observe em silêncio.</p>`;
     else if (done) inner = `<p class="center big">Escolha feita</p><p class="mut center">Durma. Espere os outros.</p>`;
@@ -2061,7 +2093,7 @@ function detView() {
       ${roster()}<details class="panel"><summary class="eyebrow">Ver meu papel</summary>${myCard()}</details>${hostBar(btn("Ir para a votação", "toVote"))}`;
   }
   if (r.phase === "vote") {
-    const v = me().vote?.k === r.step ? me().vote.t : null;
+    const v = myAct("vote")?.t || null;
     const inner = !alive ? `<p class="center mut">Você está fora e não vota.</p>` :
       `<div class="list">${aliveIds().filter(id => id !== uid).map(id => `<button class="pl pick ${v === id ? "on" : ""}" data-act="vote" data-v="${esc(id)}"><span class="avatar">${initial(nameOf(id))}</span><span class="nm">${esc(nameOf(id))}</span></button>`).join("")}
       <button class="pl pick ${v === "skip" ? "on" : ""}" data-act="vote" data-v="skip"><span class="nm">Pular (não eliminar ninguém)</span></button></div>${v ? `<p class="mut center small">Voto registrado. Dá para trocar até todos votarem.</p>` : ""}`;
@@ -2091,8 +2123,8 @@ const NARR = {
 };
 function narratorView() {
   const r = R(), step = r.step, roleOf = id => secretOf(id)?.role || "civil";
-  const actOf = id => S.players[id]?.act?.k === step ? S.players[id].act.t : null;
-  const voteOf = id => S.players[id]?.vote?.k === step ? S.players[id].vote.t : null;
+  const actOf = id => actOfP(id, "act")?.t || null;
+  const voteOf = id => actOfP(id, "vote")?.t || null;
   const alive = aliveIds();
   const col = id => ROLES[roleOf(id)].c;
   const nm = id => id === "skip" ? "Pular" : esc(nameOf(id));
@@ -2156,6 +2188,7 @@ function impCard(s) {
 }
 function impView() {
   const r = R(), im = r.imp || {}, s = mySecret() || {};
+  if (!mySecret() && ["deal", "clues", "vote", "guess"].includes(r.phase)) return `<div class="panel center"><p class="mut">Distribuindo as cartas…</p></div>`;
   const card = () => impCard(s);
   const top = label => `<div class="ix-top"><span class="ix-lab">${label}</span><span class="ix-chip">${esc(im.theme || "Tema secreto")}</span></div>`;
   const clueList = () => im.clues?.length ? `<div class="ix-clues">${im.clues.map(c => `<div><small>${esc(nameOf(c.p))}</small><b>${esc(c.t)}</b></div>`).join("")}</div>` : `<p class="ix-note">Nenhuma dica ainda.</p>`;
@@ -2178,7 +2211,7 @@ function impView() {
       ${forceBtn("Pular a vez de " + esc(nameOf(cur)))}`;
   }
   if (r.phase === "vote") {
-    const v = me().vote?.k === r.step ? me().vote.t : null;
+    const v = myAct("vote")?.t || null;
     const byP = id => im.clues.filter(c => c.p === id).map(c => esc(c.t)).join(", ");
     return `${top("Votação")}<p class="ix-h">Quem é o impostor<span class="ix-acc">?</span></p>
       <p class="ix-note">Discutam e toquem num suspeito. Dá para trocar até todos votarem.</p>

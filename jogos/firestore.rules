@@ -2,17 +2,32 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /rooms/{code} {
-      // Só quem abriu o jogo (login anônimo) lê e cria salas.
+      function isHost() {
+        return get(/databases/$(database)/documents/rooms/$(code)).data.host == request.auth.uid;
+      }
+      // Sala pública: quem abriu o jogo lê e cria; só o host altera (qualquer um pode assumir o comando).
       allow read, create: if request.auth != null;
-      // Só o host muda a sala; qualquer um pode "assumir o comando".
       allow update: if request.auth != null && (
         resource.data.host == request.auth.uid ||
         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['host', 'rev'])
       );
       allow delete: if false;
+
+      // Ficha pública de cada jogador (nome, pronto, "já votou"): todos leem, cada um escreve a sua.
       match /players/{pid} {
         allow read: if request.auth != null;
-        // Cada jogador só escreve o próprio documento.
+        allow write: if request.auth != null && request.auth.uid == pid;
+      }
+
+      // Segredos (papel, palavra, dados do host): só o próprio jogador e o host leem; só o host grava.
+      match /secrets/{pid} {
+        allow read: if request.auth != null && (request.auth.uid == pid || isHost());
+        allow write: if request.auth != null && isHost();
+      }
+
+      // Ações secretas (escolha da noite, voto, palpite): só o próprio jogador e o host leem; cada um grava a sua.
+      match /acts/{pid} {
+        allow read: if request.auth != null && (request.auth.uid == pid || isHost());
         allow write: if request.auth != null && request.auth.uid == pid;
       }
     }
