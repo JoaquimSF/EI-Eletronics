@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10121f">
+</head>
+<body>
+<title>Noite de Jogos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;700&display=swap">
+<style>
+/* Layout: one narrow phone column; each phase is a single stacked screen, the action always at the bottom of the flow. */
+:root{
+  --bg:#10121f;--surf:#191c2d;--surf2:#232741;--line:#30355a;
+  --fg:#eef0f8;--mut:#9ca2bd;
+  --lamp:#ffb547;--red:#ff5d62;--teal:#4fd6a8;--sky:#7aa7ff;--pink:#ff7ac6;
+  --fd:'Unbounded',system-ui,sans-serif;--fb:'Manrope',system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg);min-height:100%}
+body{font-family:var(--fb);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+#app{max-width:520px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--fd);margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:1.9rem;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1rem;font-weight:700}
+p{margin:0}
+.mut{color:var(--mut)}
+.small{font-size:.85rem}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);font-weight:700}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:14px;background:var(--lamp);color:#1d1400;font-weight:700;font-size:1rem;width:100%;transition:transform .08s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--surf2);color:var(--fg)}
+.btn.danger{background:var(--red);color:#2a0003}
+.btn.sm{min-height:38px;width:auto;padding:0 14px;font-size:.88rem;border-radius:10px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+input[type=text]{font:inherit;width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);color:var(--fg);font-size:1.05rem}
+input.code{text-transform:uppercase;letter-spacing:.3em;font-family:var(--fd);text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--surf2);font-size:.8rem;font-weight:700}
+.codebig{font-family:var(--fd);font-size:2.2rem;letter-spacing:.25em;font-weight:800;color:var(--lamp)}
+.list{display:flex;flex-direction:column;gap:8px}
+.pl{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surf2);min-height:48px}
+.pl .nm{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.pl.dead{opacity:.45;text-decoration:line-through}
+.pl.pick{width:100%;text-align:left;border:2px solid transparent}
+.pl.pick.on{border-color:var(--lamp);background:#3a2f1a}
+.pl.pick:disabled{opacity:.35}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none;background:var(--line)}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.game{padding:14px;border-radius:14px;background:var(--surf2);border:2px solid transparent;text-align:left;display:flex;flex-direction:column;gap:6px}
+.game.on{border-color:var(--lamp)}
+.game .ico{font-size:1.6rem;line-height:1}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0}
+.stepper .ctl{display:flex;align-items:center;gap:10px}
+.stepper .n{min-width:28px;text-align:center;font-family:var(--fd);font-weight:700;font-variant-numeric:tabular-nums}
+.sq{width:38px;height:38px;border-radius:10px;background:var(--surf2);font-size:1.2rem;font-weight:700}
+.sq:disabled{opacity:.3}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.tg{padding:8px 12px;border-radius:999px;background:var(--surf2);font-size:.88rem;font-weight:600;border:1px solid var(--line)}
+.tg.on{background:var(--lamp);color:#1d1400;border-color:var(--lamp)}
+.card{position:relative;border-radius:20px;min-height:230px;display:grid;place-items:center;text-align:center;padding:24px;background:repeating-linear-gradient(45deg,var(--surf2) 0 14px,var(--surf) 14px 28px);border:2px dashed var(--line);user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}
+.card .front{display:flex;flex-direction:column;gap:8px;align-items:center}
+.card .back{display:none;flex-direction:column;gap:10px;align-items:center}
+.card.show{background:var(--surf);border-style:solid;border-color:var(--rc,var(--lamp))}
+.card.show .front{display:none}
+.card.show .back{display:flex}
+.role{font-family:var(--fd);font-size:2rem;font-weight:800;color:var(--rc,var(--lamp))}
+.night{background:radial-gradient(120% 80% at 50% 0%,#232a55 0%,var(--bg) 70%);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--line)}
+.moon{width:56px;height:56px;border-radius:50%;box-shadow:inset -12px -6px 0 0 #f5e6b8;margin:0 auto}
+.big{font-family:var(--fd);font-size:1.5rem;font-weight:800;text-align:center}
+.center{text-align:center}
+.timer{font-family:var(--fd);font-size:2.6rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:var(--lamp)}
+.clues{display:flex;flex-direction:column;gap:6px}
+.clue{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:var(--surf2)}
+.clue b{font-family:var(--fd);font-size:.95rem;overflow-wrap:anywhere}
+.clue.now{outline:2px solid var(--lamp)}
+.tally{display:flex;flex-direction:column;gap:6px}
+.bar{display:flex;align-items:center;gap:10px}
+.bar .fill{height:10px;border-radius:5px;background:var(--lamp)}
+.score{font-variant-numeric:tabular-nums;font-family:var(--fd);font-weight:700}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:20;max-width:90vw}
+.err{color:var(--red);font-weight:600;font-size:.9rem}
+.hostbar{border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+
+<div id="app"><p class="mut">Carregando…</p></div>
+
+<script>
+const CLAUDE_URL = "https://claude.ai/artifact/EQjypyu7bqCbP1TnQgWaBe";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAgukt8braXGHbD8cILdTTsXhdUvXxuboQ",
+  authDomain: "noitedejogos26-12437.firebaseapp.com",
+  projectId: "noitedejogos26-12437",
+  storageBucket: "noitedejogos26-12437.firebasestorage.app",
+  messagingSenderId: "122374630966",
+  appId: "1:122374630966:web:42a3697fb73a01e54af297"
+};
+const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
+let STANDALONE = false;
+const shareUrl = () => STANDALONE ? location.origin + location.pathname : CLAUDE_URL;
+
+/* ---------- dados ---------- */
+const ROLES = {
+  assassino:{n:"Assassino",c:"var(--red)",d:"À noite, escolha alguém para eliminar. Vocês vencem quando os assassinos forem metade ou mais dos vivos."},
+  detetive:{n:"Detetive",c:"var(--sky)",d:"À noite, investigue alguém e descubra se é assassino. Use isso para convencer a cidade."},
+  anjo:{n:"Anjo",c:"var(--teal)",d:"À noite, proteja alguém. Se o assassino escolher essa pessoa, ela sobrevive. Só pode se proteger 1 vez e não repete a mesma pessoa duas noites seguidas."},
+  civil:{n:"Civil",c:"var(--mut)",d:"Você não age à noite. De dia, discuta e vote para encontrar os assassinos."}
+};
+const BANK = {
+  "Diversos":["Guarda-chuva","Escova de dente","Relógio","Espelho","Travesseiro","Geladeira","Bicicleta","Chave","Vela","Óculos","Mochila","Tesoura","Cadeira","Telefone","Lâmpada","Avião","Dinheiro","Aniversário","Chuveiro","Livro","Sapato","Janela","Escada","Fogueira","Balão","Controle remoto","Carteira","Martelo","Calendário","Fantasma","Pente","Arco-íris"],
+  "Cultura Pop":["Harry Potter","Super Mario","Pikachu","Batman","Homem-Aranha","Barbie","Bob Esponja","Mickey Mouse","Darth Vader","Minecraft","Hulk","Mulher-Maravilha","Sonic","Pac-Man","Godzilla","Tamagotchi","Lego","Big Brother Brasil","Xuxa","Turma da Mônica","Chaves","Free Fire","Fortnite","TikTok","Emoji","Meme","Goku","Naruto","Sítio do Picapau Amarelo","Superman","Selfie"],
+  "Filmes":["Titanic","Toy Story","O Rei Leão","Jurassic Park","Matrix","Frozen","Procurando Nemo","Tubarão","E.T.","De Volta para o Futuro","Avatar","O Poderoso Chefão","Cidade de Deus","Tropa de Elite","Central do Brasil","O Auto da Compadecida","Ainda Estou Aqui","Vingadores","Star Wars","Indiana Jones","Esqueceram de Mim","Os Incríveis","Divertida Mente","Coringa","Rocky","O Exterminador do Futuro","Gladiador","Up: Altas Aventuras","Velozes e Furiosos","Minha Mãe é uma Peça","O Senhor dos Anéis","Piratas do Caribe","Shrek"],
+  "Séries":["Friends","La Casa de Papel","Stranger Things","Game of Thrones","The Office","Breaking Bad","Round 6","Wandinha","Os Simpsons","Grey's Anatomy","The Walking Dead","Dark","Sintonia","Bridgerton","The Crown","Lost","How I Met Your Mother","Todo Mundo Odeia o Chris","Two and a Half Men","The Big Bang Theory","Narcos","Peaky Blinders","The Last of Us","Os Normais","A Grande Família","Brooklyn Nine-Nine","Dr. House","Cobra Kai","Sex Education","Rick and Morty","Supernatural"],
+  "Comidas":["Pizza","Feijoada","Brigadeiro","Pão de queijo","Coxinha","Açaí","Lasanha","Sushi","Hambúrguer","Pastel","Tapioca","Churrasco","Moqueca","Pipoca","Sorvete","Panqueca","Strogonoff","Acarajé","Pudim","Omelete","Cachorro-quente","Macarrão","Batata frita","Bolo de cenoura","Farofa","Paçoca","Esfiha","Cuscuz","Chocolate","Melancia","Quindim","Pamonha"],
+  "Lugares":["Praia","Hospital","Escola","Aeroporto","Cinema","Supermercado","Academia","Biblioteca","Shopping","Igreja","Estádio","Zoológico","Farmácia","Restaurante","Museu","Padaria","Circo","Delegacia","Parque de diversões","Banco","Hotel","Cemitério","Fazenda","Rodoviária","Praça","Salão de beleza","Posto de gasolina","Deserto","Floresta","Prisão","Ilha","Navio"],
+  "Esportes":["Futebol","Vôlei","Basquete","Tênis","Natação","Surfe","Skate","Boxe","Judô","Atletismo","Ciclismo","Fórmula 1","Ginástica artística","Handebol","Xadrez","Capoeira","Golfe","Beisebol","Jiu-jitsu","Futsal","Hipismo","Esgrima","Maratona","Tênis de mesa","Escalada","Snowboard","Polo aquático","Badminton","Futevôlei","Rugby","Kart"],
+  "Animais":["Cachorro","Gato","Elefante","Girafa","Leão","Tubarão-baleia","Pinguim","Macaco","Cavalo","Vaca","Galinha","Coruja","Jacaré","Cobra","Tartaruga","Capivara","Onça-pintada","Papagaio","Golfinho","Baleia","Urso","Coelho","Zebra","Formiga","Abelha","Borboleta","Polvo","Canguru","Camelo","Tucano","Bicho-preguiça","Morcego"],
+  "Profissões":["Médico","Professor","Bombeiro","Policial","Dentista","Cozinheiro","Piloto","Advogado","Engenheiro","Enfermeiro","Jornalista","Padeiro","Veterinário","Cabeleireiro","Mecânico","Astronauta","Palhaço","Garçom","Motorista de ônibus","Fotógrafo","Arquiteto","Juiz","Carteiro","Pedreiro","Eletricista","Programador","Agricultor","Salva-vidas","Mágico","Youtuber","Ator","Pescador","Detetive"],
+  "Música BR":["Anitta","Roberto Carlos","Ivete Sangalo","Caetano Veloso","Gilberto Gil","Marília Mendonça","Gusttavo Lima","Ludmilla","Jorge Ben Jor","Tim Maia","Elis Regina","Rita Lee","Cazuza","Legião Urbana","Mamonas Assassinas","Paralamas do Sucesso","Pabllo Vittar","Zeca Pagodinho","Alcione","Chico Buarque","Djavan","Seu Jorge","Luan Santana","Jorge & Mateus","Henrique & Juliano","Wesley Safadão","Claudia Leitte","Sandy & Junior","Raul Seixas","Titãs","Charlie Brown Jr.","Racionais MC's","Gal Costa","Maria Bethânia","Luísa Sonza"]
+};
+
+/* ---------- utilidades ---------- */
+const $app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+const xor = (s, k) => { let o = ""; for (let i = 0; i < s.length; i++) o += String.fromCharCode(s.charCodeAt(i) ^ k.charCodeAt(i % k.length)); return o; };
+const enc = (obj, id) => btoa(xor(encodeURIComponent(JSON.stringify(obj)), id + "|" + S.code));
+const dec = (s, id) => { try { return JSON.parse(decodeURIComponent(xor(atob(s), id + "|" + S.code))); } catch { return null; } };
+const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+
+let db = null, uid = null;
+const S = { code: null, room: null, players: {}, err: "", fatal: "", joining: false };
+let unsubs = [];
+
+/* ---------- derivados ---------- */
+const R = () => S.room;
+const isHost = () => R()?.host === uid;
+const nameOf = id => S.players[id]?.name || R()?.names?.[id] || "Alguém";
+const lobbyIds = () => Object.entries(S.players).sort((a, b) => (a[1].joinedAt || 0) - (b[1].joinedAt || 0)).map(([id]) => id);
+const inGame = () => (R()?.order || []).includes(uid) || (R()?.game === "detetive" && R()?.narrator === uid);
+const narratorId = () => { const n = R()?.settings?.det?.narrator; return n && S.players[n] ? n : R()?.host; };
+const aliveIds = () => (R()?.order || []).filter(id => R().alive?.[id]);
+const mySecret = () => R()?.secrets?.[uid] ? dec(R().secrets[uid], uid) : null;
+const secretOf = id => R()?.secrets?.[id] ? dec(R().secrets[id], id) : null;
+const me = () => S.players[uid] || {};
+const initial = n => esc((n || "?").trim().charAt(0).toUpperCase());
+
+/* ---------- escrita ---------- */
+let roomQ = Promise.resolve(), meQ = Promise.resolve();
+function setRoom(patch) {
+  const next = { ...R(), ...patch, rev: (R().rev || 0) + 1 };
+  if (patch.phase && patch.phase !== R().phase) next.step = (R().step || 0) + 1;
+  S.room = next;
+  roomQ = roomQ.then(() => db.doc("rooms/" + S.code).set(next)).catch(e => toast("Erro ao salvar: " + (e?.code || e)));
+  render();
+  return roomQ;
+}
+function writeMe(patch) {
+  S.players[uid] = { ...me(), ...patch };
+  meQ = meQ.then(() => db.doc(`rooms/${S.code}/players/${uid}`).update(patch)).catch(e => toast("Erro ao salvar: " + (e?.code || e)));
+  render();
+  return meQ;
+}
+
+/* ---------- sala ---------- */
+async function createRoom() {
+  const name = readName(); if (!name) return;
+  S.joining = true; render();
+  let code = "";
+  for (let t = 0; t < 8; t++) {
+    code = Array.from({ length: 4 }, () => pick(CODE_CHARS)).join("");
+    const snap = await db.doc("rooms/" + code).get();
+    if (!snap.exists) break;
+  }
+  S.code = code;
+  await db.doc("rooms/" + code).set({
+    host: uid, createdAt: Date.now(), phase: "lobby", step: 1, game: "detetive",
+    settings: { det: { a: 1, d: 1, an: 1, reveal: true, narrator: uid }, imp: { themes: ["Diversos"], n: 1, seeTheme: true, clueRounds: 2, rounds: 5 } }
+  });
+  await enterRoom(code, name);
+}
+async function joinRoom() {
+  const name = readName(); if (!name) return;
+  const code = (document.getElementById("codigo")?.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (code.length !== 4) { S.err = "O código tem 4 letras."; return render(); }
+  S.joining = true; S.err = ""; render();
+  const snap = await db.doc("rooms/" + code).get();
+  if (!snap.exists) { S.joining = false; S.err = "Não achei a sala " + code + ". Confira o código."; return render(); }
+  await enterRoom(code, name);
+}
+async function enterRoom(code, name) {
+  S.code = code;
+  store.set("sala", code);
+  const ref = db.doc(`rooms/${code}/players/${uid}`);
+  const cur = await ref.get();
+  if (cur.exists) await ref.update({ name }); else await ref.set({ name, joinedAt: Date.now() });
+  try { history.replaceState(null, "", "#" + code); } catch {}
+  subscribe();
+}
+function subscribe() {
+  unsubs.forEach(u => u()); unsubs = [];
+  const timer = setTimeout(() => { if (!S.room) { S.err = "A sala está demorando para responder. Verifique a conexão."; render(); } }, 10000);
+  unsubs.push(db.doc("rooms/" + S.code).onSnapshot(s => {
+    clearTimeout(timer); S.joining = false;
+    if (!s.exists) { leaveLocal("A sala foi encerrada."); return; }
+    const d = s.data();
+    if (S.room && (d.rev || 0) < (S.room.rev || 0)) return;
+    S.room = d; render(); hostTick();
+  }, e => { S.err = "Perdi a conexão com a sala (" + e.code + ")."; render(); }));
+  unsubs.push(db.collection(`rooms/${S.code}/players`).onSnapshot(s => {
+    const p = {}; s.docs.forEach(d => p[d.id] = d.data()); S.players = p; render(); hostTick();
+  }));
+}
+async function leaveRoom() {
+  const code = S.code;
+  leaveLocal("");
+  try { await db.doc(`rooms/${code}/players/${uid}`).delete(); } catch {}
+}
+function leaveLocal(msg) {
+  unsubs.forEach(u => u()); unsubs = [];
+  S.code = null; S.room = null; S.players = {}; S.joining = false; S.err = msg;
+  store.set("sala", null);
+  try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+  render();
+}
+function readName() {
+  const n = (document.getElementById("nome")?.value || "").trim().slice(0, 16);
+  if (!n) { S.err = "Digite seu nome primeiro."; render(); return null; }
+  store.set("nome", n); return n;
+}
+
+/* ---------- host: loop de resolução ---------- */
+let ticking = false;
+async function hostTick() {
+  if (!isHost() || ticking || !R()) return;
+  ticking = true;
+  try { if (R().game !== "detetive") impTick(false); } finally { ticking = false; }
+}
+const doneBy = (ids, field) => ids.every(id => S.players[id]?.[field]?.k === R().step || (field === "seen" && S.players[id]?.seen === R().step));
+
+/* ===================== DETETIVE ===================== */
+function detValidate(N, c) {
+  const civ = N - c.a - c.d - c.an;
+  if (N < 4) return "Precisa de pelo menos 4 jogadores além do narrador.";
+  if (c.a < 1) return "Precisa de pelo menos 1 assassino.";
+  if (c.a >= N / 2) return "Assassinos precisam ser menos da metade dos jogadores.";
+  if (civ < 0) return "Papéis demais para " + N + " jogadores.";
+  return "";
+}
+function detStart() {
+  const nar = narratorId(), ids = lobbyIds().filter(id => id !== nar), c = R().settings.det, N = ids.length;
+  const err = detValidate(N, c); if (err) return toast(err);
+  const roles = shuffle([...Array(c.a).fill("assassino"), ...Array(c.d).fill("detetive"), ...Array(c.an).fill("anjo"), ...Array(N - c.a - c.d - c.an).fill("civil")]);
+  const ass = ids.filter((_, i) => roles[i] === "assassino");
+  const secrets = {}, names = {}, alive = {};
+  ids.forEach((id, i) => {
+    const s = { role: roles[i] };
+    if (s.role === "assassino") s.allies = ass.filter(x => x !== id);
+    if (s.role === "detetive") s.inv = [];
+    if (s.role === "anjo") { s.last = null; s.self = false; }
+    secrets[id] = enc(s, id); names[id] = nameOf(id); alive[id] = true;
+  });
+  names[nar] = nameOf(nar);
+  setRoom({ phase: "reveal", host: nar, narrator: nar, order: ids, names, alive, secrets, round: 1, lastNight: null, lastVote: null, winner: null, allRoles: null, dayEnds: null });
+}
+function detWinner(alive) {
+  const ids = R().order.filter(id => alive[id]);
+  const A = ids.filter(id => secretOf(id)?.role === "assassino").length;
+  if (A === 0) return "cidade";
+  if (A >= ids.length - A) return "assassinos";
+  return null;
+}
+function detEnd(patch) {
+  const all = {}; R().order.forEach(id => all[id] = secretOf(id)?.role);
+  setRoom({ ...patch, phase: "ended", allRoles: all });
+}
+function detResolveNight() {
+  const alive = aliveIds(), step = R().step, secrets = { ...R().secrets };
+  const tally = {}, prot = new Set();
+  alive.forEach(id => {
+    const s = secretOf(id); const a = S.players[id]?.act; const t = a?.k === step ? a.t : null;
+    if (s.role === "assassino" && t) tally[t] = (tally[t] || 0) + 1;
+    if (s.role === "anjo") { if (t) { prot.add(t); if (t === id) s.self = true; } s.last = t; secrets[id] = enc(s, id); }
+  });
+  const max = Math.max(0, ...Object.values(tally));
+  const target = max ? pick(Object.keys(tally).filter(k => tally[k] === max)) : null;
+  const killed = target && !prot.has(target) ? target : null;
+  alive.forEach(id => {
+    const s = secretOf(id); const a = S.players[id]?.act;
+    if (s.role === "detetive" && a?.k === step && a.t) { s.inv.push({ r: R().round, t: a.t, a: secretOf(a.t)?.role === "assassino" }); secrets[id] = enc(s, id); }
+  });
+  const alive2 = { ...R().alive }; if (killed) alive2[killed] = false;
+  S.room = { ...R(), secrets };
+  const w = detWinner(alive2);
+  const patch = { alive: alive2, secrets, lastNight: { killed }, winner: w };
+  w ? detEnd(patch) : setRoom({ ...patch, phase: "dawn" });
+}
+function detResolveVote() {
+  const alive = aliveIds(), step = R().step, tally = {};
+  alive.forEach(id => { const v = S.players[id]?.vote; if (v?.k === step) tally[v.t] = (tally[v.t] || 0) + 1; });
+  const max = Math.max(0, ...Object.values(tally));
+  const top = Object.keys(tally).filter(k => tally[k] === max);
+  const out = max && top.length === 1 && top[0] !== "skip" ? top[0] : null;
+  const alive2 = { ...R().alive }; if (out) alive2[out] = false;
+  const lastVote = { tally: Object.entries(tally).sort((a, b) => b[1] - a[1]), out, role: out && R().settings.det.reveal ? secretOf(out)?.role : null };
+  const w = detWinner(alive2);
+  const patch = { alive: alive2, lastVote, winner: w };
+  w ? detEnd(patch) : setRoom({ ...patch, phase: "verdict" });
+}
+function detTick(force) {
+  const r = R(), ph = r.phase;
+  if (ph === "reveal" && (force || doneBy(r.order, "seen"))) setRoom({ phase: "night" });
+  else if (ph === "night" && (force || doneBy(aliveIds(), "act"))) detResolveNight();
+  else if (ph === "vote" && (force || doneBy(aliveIds(), "vote"))) detResolveVote();
+}
+
+/* ===================== IMPOSTOR ===================== */
+function impStartGame() {
+  const ids = lobbyIds();
+  if (ids.length < 3) return toast("Precisa de pelo menos 3 jogadores.");
+  const names = {}; ids.forEach(id => names[id] = nameOf(id));
+  S.room = { ...R(), order: ids, names, scores: {}, impRound: 0, hidden: enc({ used: {}, last: [] }, "_h") };
+  impStartRound();
+}
+function impStartRound() {
+  const r = R(), st = r.settings.imp, ids = r.order, h = dec(r.hidden, "_h") || { used: {}, last: [] };
+  let themes = st.themes.length ? st.themes : ["Diversos"];
+  if (themes.length > 1 && r.imp?.realTheme) themes = themes.filter(t => t !== r.imp.realTheme);
+  const theme = pick(themes);
+  let used = h.used[theme] || [];
+  let pool = BANK[theme].filter(w => !used.includes(w));
+  if (!pool.length) { pool = BANK[theme]; used = []; }
+  const word = pick(pool);
+  const n = Math.min(st.n, Math.max(1, Math.floor((ids.length - 1) / 2)));
+  const weighted = shuffle(ids).sort((a, b) => (h.last.includes(a) ? 1 : 0) - (h.last.includes(b) ? 1 : 0) + (Math.random() - .5) * .8);
+  const imps = weighted.slice(0, n);
+  const crew = ids.filter(id => !imps.includes(id));
+  const start = ids.indexOf(pick(crew));
+  const turnOrder = [...ids.slice(start), ...ids.slice(0, start)];
+  const secrets = {};
+  ids.forEach(id => secrets[id] = enc(imps.includes(id) ? { role: "imp", theme: st.seeTheme ? theme : null } : { role: "crew", word, theme }, id));
+  const clueRounds = ids.length <= 3 ? 1 : st.clueRounds;
+  setRoom({
+    phase: "deal", secrets, impRound: (r.impRound || 0) + 1,
+    hidden: enc({ used: { ...h.used, [theme]: [...used, word] }, last: imps, word, imps }, "_h"),
+    imp: { theme: st.seeTheme ? theme : null, realTheme: theme, turnOrder, turn: 0, clueRounds, clues: [], votes: null, accused: null, choices: null, guessWord: null, word: null, impIds: null, result: null, delta: null }
+  });
+}
+const impHidden = () => dec(R().hidden, "_h");
+function impTick(force) {
+  const r = R(), ph = r.phase, im = r.imp;
+  if (ph === "deal" && (force || doneBy(r.order, "seen"))) setRoom({ phase: "clues" });
+  else if (ph === "clues") {
+    const total = im.turnOrder.length * im.clueRounds;
+    const cur = im.turnOrder[im.turn % im.turnOrder.length];
+    const c = S.players[cur]?.clue;
+    let text = null;
+    if (c?.k === r.step && c.i === im.turn) text = c.text;
+    else if (force) text = "—";
+    if (text == null) return;
+    const h = impHidden();
+    if (h.imps.includes(cur) && norm(text) === norm(h.word)) return impFinish({ early: cur });
+    const clues = [...im.clues, { p: cur, t: text }];
+    const turn = im.turn + 1;
+    setRoom(turn >= total ? { phase: "vote", imp: { ...im, clues, turn } } : { imp: { ...im, clues, turn } });
+  }
+  else if (ph === "vote" && (force || doneBy(r.order, "vote"))) impResolveVote();
+  else if (ph === "guess") {
+    const g = S.players[im.accused]?.guess;
+    if (g?.k === r.step) impFinish({ accused: im.accused, guess: g.w });
+    else if (force) impFinish({ accused: im.accused, guess: null });
+  }
+}
+function impResolveVote() {
+  const r = R(), im = r.imp, tally = {}, votes = {};
+  r.order.forEach(id => { const v = S.players[id]?.vote; if (v?.k === r.step) { tally[v.t] = (tally[v.t] || 0) + 1; votes[id] = v.t; } });
+  const max = Math.max(0, ...Object.values(tally));
+  const top = Object.keys(tally).filter(k => tally[k] === max);
+  const accused = max && top.length === 1 ? top[0] : null;
+  const h = impHidden();
+  const imp = { ...im, votes, accused };
+  if (accused && h.imps.includes(accused)) {
+    const clueN = im.clues.map(c => norm(c.t));
+    const others = shuffle(BANK[im.realTheme].filter(w => w !== h.word && !clueN.includes(norm(w)))).slice(0, 7);
+    S.room = { ...r, imp };
+    setRoom({ phase: "guess", imp: { ...imp, choices: shuffle([h.word, ...others]) } });
+  } else { S.room = { ...r, imp }; impFinish({ accused }); }
+}
+function impFinish(info) {
+  const r = R(), im = r.imp, h = impHidden(), delta = {};
+  const add = (id, n) => delta[id] = (delta[id] || 0) + n;
+  const votes = im.votes || {};
+  const crew = r.order.filter(id => !h.imps.includes(id));
+  let result;
+  if (info.early) { h.imps.forEach(id => add(id, 3)); result = "early"; }
+  else if (!info.accused || !h.imps.includes(info.accused)) { h.imps.forEach(id => add(id, 3)); result = "escaped"; }
+  else {
+    const voters = Object.keys(votes).filter(v => votes[v] === info.accused);
+    h.imps.filter(id => id !== info.accused).forEach(id => add(id, 3));
+    if (info.guess && norm(info.guess) === norm(h.word)) { add(info.accused, 2); voters.forEach(v => add(v, 1)); result = "guessed"; }
+    else { crew.forEach(id => add(id, 1)); voters.forEach(v => add(v, 1)); result = "caught"; }
+  }
+  const scores = { ...(r.scores || {}) };
+  Object.entries(delta).forEach(([id, n]) => scores[id] = (scores[id] || 0) + n);
+  setRoom({ phase: "roundEnd", scores, imp: { ...im, accused: info.accused ?? im.accused, guessWord: info.guess ?? null, early: info.early || null, word: h.word, theme: im.realTheme, impIds: h.imps, result, delta } });
+}
+
+/* ---------- ações ---------- */
+const ACT = {
+  create: () => createRoom().catch(e => { S.joining = false; S.err = "Não consegui criar a sala (" + (e?.code || e) + ")."; render(); }),
+  join: () => joinRoom().catch(e => { S.joining = false; S.err = "Não consegui entrar (" + (e?.code || e) + ")."; render(); }),
+  leave: () => leaveRoom(),
+  copy: async () => {
+    const t = shareUrl() + "#" + S.code;
+    try { await navigator.clipboard.writeText(t); toast("Link copiado"); } catch { toast("Copie: " + t); }
+  },
+  takeHost: () => setRoom({ host: uid }),
+  game: v => isHost() && setRoom({ game: v }),
+  nar: v => setRoom({ settings: { ...R().settings, det: { ...R().settings.det, narrator: v } } }),
+  det: v => {
+    const c = { ...R().settings.det }; const [k, d] = v.split(":");
+    if (k === "reveal") c.reveal = !c.reveal; else c[k] = Math.max(0, Math.min(k === "a" ? 6 : 3, c[k] + Number(d)));
+    setRoom({ settings: { ...R().settings, det: c } });
+  },
+  theme: v => {
+    const c = { ...R().settings.imp }; const t = new Set(c.themes);
+    t.has(v) ? t.delete(v) : t.add(v); if (!t.size) t.add(v);
+    c.themes = Object.keys(BANK).filter(k => t.has(k));
+    setRoom({ settings: { ...R().settings, imp: c } });
+  },
+  imp: v => {
+    const c = { ...R().settings.imp }; const [k, val] = v.split(":");
+    c[k] = k === "seeTheme" ? !c.seeTheme : Number(val);
+    setRoom({ settings: { ...R().settings, imp: c } });
+  },
+  start: () => R().game === "detetive" ? detStart() : impStartGame(),
+  seen: () => writeMe({ seen: R().step }),
+  act: v => writeMe({ act: { k: R().step, t: v } }),
+  vote: v => writeMe({ vote: { k: R().step, t: v } }),
+  guess: v => writeMe({ guess: { k: R().step, w: v } }),
+  clue: () => {
+    const el = document.getElementById("dica"); const t = (el?.value || "").trim();
+    const err = clueError(t); if (err) { S.err = err; return render(); }
+    S.err = ""; el.value = "";
+    writeMe({ clue: { k: R().step, i: R().imp.turn, text: t } });
+  },
+  force: () => R().game === "detetive" ? detTick(true) : impTick(true),
+  day: () => setRoom({ phase: "day", dayEnds: Date.now() + 180000 }),
+  toVote: () => setRoom({ phase: "vote" }),
+  nextNight: () => setRoom({ phase: "night", round: (R().round || 1) + 1 }),
+  nextRound: () => impStartRound(),
+  podium: () => setRoom({ phase: "gameEnd" }),
+  lobby: () => setRoom({ phase: "lobby", secrets: null, order: null, winner: null, allRoles: null })
+};
+function clueError(t) {
+  if (!t) return "Escreva uma dica.";
+  if (/\s/.test(t)) return "A dica precisa ser uma palavra só.";
+  if (t.length > 24) return "Dica muito longa (máximo 24 letras).";
+  const n = norm(t);
+  if (R().imp.clues.some(c => norm(c.t) === n)) return "Essa dica já foi usada.";
+  const s = mySecret();
+  if (s?.role === "crew") {
+    const w = norm(s.word);
+    if (n === w || n === w.replace(/[^a-z0-9]/g, "")) return "Não vale dizer a própria palavra.";
+    if (w.split(/[^a-z0-9]+/).some(tok => tok.length >= 3 && n.includes(tok))) return "Não vale usar parte da palavra.";
+  }
+  return "";
+}
+
+/* ---------- views ---------- */
+const btn = (label, act, opts = {}) => `<button class="btn ${opts.cls || ""}" data-act="${act}" ${opts.v != null ? `data-v="${esc(opts.v)}"` : ""} ${opts.dis ? "disabled" : ""}>${label}</button>`;
+const errLine = () => S.err ? `<p class="err" role="alert">${esc(S.err)}</p>` : "";
+const hostBar = inner => isHost() ? `<div class="hostbar"><p class="eyebrow">Só você vê (host)</p>${inner}</div>` : "";
+const waitingFor = (ids, field) => {
+  const missing = ids.filter(id => !(S.players[id]?.[field]?.k === R().step || (field === "seen" && S.players[id]?.seen === R().step)));
+  return `<p class="mut small center">${ids.length - missing.length}/${ids.length} prontos${missing.length && missing.length <= 4 ? " · faltam " + missing.map(id => esc(nameOf(id))).join(", ") : ""}</p>`;
+};
+const forceBtn = label => hostBar(btn(label || "Avançar sem esperar", "force", { cls: "ghost sm" }));
+
+function view() {
+  if (S.fatal) return `<div class="panel center"><h2>Noite de Jogos</h2><p>${esc(S.fatal)}</p></div>`;
+  if (!S.code) return homeView();
+  if (!R()) return `<div class="panel center"><p class="mut">Entrando na sala…</p>${errLine()}</div>`;
+  const r = R();
+  const head = `<div class="top"><button class="chip" data-act="copy" aria-label="Copiar código da sala">Sala <b>${esc(S.code)}</b></button><span class="chip">${r.game === "detetive" ? "Cidade Dorme" : "Impostor"}</span><button class="btn ghost sm" data-act="leave">Sair</button></div>`;
+  const hostGone = r.host && !S.players[r.host] && S.players[uid];
+  const take = hostGone ? `<div class="panel"><p>O host saiu da sala.</p>${btn("Assumir o comando", "takeHost", { cls: "ghost" })}</div>` : "";
+  let body;
+  if (r.phase === "lobby") body = lobbyView();
+  else if (!inGame()) body = `<div class="panel center"><h2>Partida em andamento</h2><p class="mut">Você entra na próxima. Espere o host voltar ao lobby.</p></div>`;
+  else body = r.game === "detetive" ? detView() : impView();
+  return head + take + body + errLine();
+}
+
+function homeView() {
+  const hash = (location.hash || "").replace("#", "").toUpperCase();
+  return `
+  <header class="stack" style="padding-top:12px">
+    <p class="eyebrow">Para jogar junto, cada um no seu celular</p>
+    <h1>Noite de<br>Jogos</h1>
+    <p class="mut">Cidade Dorme e Impostor. Crie uma sala, mande o código e escolha o jogo.</p>
+  </header>
+  <div class="panel">
+    <label class="eyebrow" for="nome">Seu nome</label>
+    <input type="text" id="nome" maxlength="16" autocomplete="nickname" placeholder="Como te chamam" value="${esc(store.get("nome") || "")}">
+  </div>
+  <div class="panel">
+    <h3>Entrar numa sala</h3>
+    <input type="text" id="codigo" class="code" maxlength="4" placeholder="ABCD" value="${esc(hash.slice(0, 4))}" autocapitalize="characters">
+    ${btn(S.joining ? "Entrando…" : "Entrar", "join", { dis: S.joining })}
+  </div>
+  <div class="panel">
+    <h3>Ou crie a sua</h3>
+    <p class="mut small">Você vira o host: escolhe o jogo e as regras.</p>
+    ${btn(S.joining ? "Criando…" : "Criar sala", "create", { cls: "ghost", dis: S.joining })}
+  </div>
+  ${errLine()}`;
+}
+
+function playerRow(id, extra = "") {
+  const r = R();
+  return `<div class="pl"><span class="avatar">${initial(nameOf(id))}</span><span class="nm">${esc(nameOf(id))}${id === uid ? " <span class='mut small'>(você)</span>" : ""}</span>${id === r.host ? "<span class='chip'>host</span>" : ""}${extra}</div>`;
+}
+
+function lobbyView() {
+  const r = R(), ids = lobbyIds(), N = ids.length, host = isHost();
+  const games = `<div class="games">
+    <button class="game ${r.game === "detetive" ? "on" : ""}" data-act="game" data-v="detetive" ${host ? "" : "disabled"}><span class="ico" aria-hidden="true">🕵️</span><b>Cidade Dorme</b><span class="mut small">Detetive com narrador. 5+ pessoas</span></button>
+    <button class="game ${r.game === "impostor" ? "on" : ""}" data-act="game" data-v="impostor" ${host ? "" : "disabled"}><span class="ico" aria-hidden="true">🎭</span><b>Impostor</b><span class="mut small">Palavra secreta. 3+ jogadores</span></button>
+  </div>`;
+  let settings = "", err = "";
+  if (r.game === "detetive") {
+    const c = r.settings.det, nar = narratorId(), NP = ids.filter(id => id !== nar).length, civ = NP - c.a - c.d - c.an; err = detValidate(NP, c);
+    const st = (k, label, col) => `<div class="stepper"><span style="color:${col};font-weight:700">${label}</span><div class="ctl">${host ? `<button class="sq" data-act="det" data-v="${k}:-1" aria-label="Menos ${label}">−</button>` : ""}<span class="n">${c[k]}</span>${host ? `<button class="sq" data-act="det" data-v="${k}:1" aria-label="Mais ${label}">+</button>` : ""}</div></div>`;
+    settings = `<div class="panel"><h3>Narrador</h3><p class="mut small">Não recebe papel: vê tudo e conduz o jogo.</p><div class="toggles">${ids.map(id => `<button class="tg ${id === nar ? "on" : ""}" data-act="nar" data-v="${esc(id)}" ${host ? "" : "disabled"}>${esc(nameOf(id))}</button>`).join("")}</div></div>
+      <div class="panel"><div class="spread"><h3>Papéis</h3><span class="chip">${NP} jogadores</span></div>
+      ${st("a", "Assassinos", "var(--red)")}${st("d", "Detetives", "var(--sky)")}${st("an", "Anjos", "var(--teal)")}
+      <div class="stepper"><span style="font-weight:700" class="mut">Civis</span><div class="ctl"><span class="n">${Math.max(0, civ)}</span></div></div>
+      <div class="toggles"><button class="tg ${c.reveal ? "on" : ""}" data-act="det" data-v="reveal:0" ${host ? "" : "disabled"}>Revelar papel de quem sai na votação</button></div>
+      <p class="mut small">Os civis completam o resto automaticamente.</p></div>`;
+  } else {
+    const c = r.settings.imp; err = N < 3 ? "Precisa de pelo menos 3 jogadores." : "";
+    const tg = (act, v, on, label) => `<button class="tg ${on ? "on" : ""}" data-act="${act}" data-v="${v}" ${host ? "" : "disabled"}>${label}</button>`;
+    settings = `<div class="panel"><h3>Temas</h3><div class="toggles">${Object.keys(BANK).map(t => tg("theme", t, c.themes.includes(t), esc(t))).join("")}</div>
+      <h3>Impostores</h3><div class="toggles">${tg("imp", "n:1", c.n === 1, "1")}${tg("imp", "n:2", c.n === 2, "2 (6+ jogadores)")}</div>
+      <h3>Voltas de dicas</h3><div class="toggles">${[1, 2, 3].map(n => tg("imp", "clueRounds:" + n, c.clueRounds === n, n)).join("")}</div>
+      <h3>Rodadas na partida</h3><div class="toggles">${[3, 5, 10].map(n => tg("imp", "rounds:" + n, c.rounds === n, n)).join("")}</div>
+      <div class="toggles">${tg("imp", "seeTheme:0", c.seeTheme, "Impostor vê o tema")}</div></div>`;
+  }
+  return `
+  <div class="panel center"><p class="eyebrow">Código da sala</p><p class="codebig">${esc(S.code)}</p>
+    <p class="mut small">Mande o link ou o código para a galera.</p>${btn("Copiar link", "copy", { cls: "ghost sm" })}</div>
+  <div class="panel"><div class="spread"><h3>Jogadores</h3><span class="chip">${N}</span></div><div class="list">${ids.map(id => playerRow(id)).join("")}</div></div>
+  <div class="stack"><p class="eyebrow">Jogo</p>${games}</div>
+  ${settings}
+  ${host ? `${err ? `<p class="err">${esc(err)}</p>` : ""}${btn("Começar", "start", { dis: !!err })}` : `<p class="mut center">Esperando o host começar…</p>`}`;
+}
+
+function holdCard(front, back, color) {
+  return `<div class="card" data-hold style="--rc:${color}" role="button" aria-label="Segure para ver"><div class="front"><span style="font-size:2rem" aria-hidden="true">🤫</span><b>Segure para ver</b><span class="mut small">Esconda a tela dos outros</span></div><div class="back">${back}</div></div>`;
+}
+
+/* ----- telas Detetive ----- */
+function detView() {
+  if (R().narrator === uid) return narratorView();
+  const r = R(), s = mySecret() || {}, role = ROLES[s.role] || ROLES.civil, alive = r.alive?.[uid];
+  const myCard = () => holdCard("", `<p class="eyebrow">Seu papel</p><p class="role">${role.n}</p><p class="small">${esc(role.d)}</p>${s.allies?.length ? `<p class="small">Parceiros: <b>${s.allies.map(a => esc(nameOf(a))).join(", ")}</b></p>` : ""}${detInvList(s)}`, role.c);
+  const roster = () => `<div class="panel"><h3>Cidade</h3><div class="list">${r.order.map(id => `<div class="pl ${r.alive[id] ? "" : "dead"}"><span class="avatar">${initial(nameOf(id))}</span><span class="nm">${esc(nameOf(id))}${id === uid ? " (você)" : ""}</span></div>`).join("")}</div></div>`;
+
+  if (r.phase === "reveal") {
+    const done = me().seen === r.step;
+    return `<h2>Seu papel</h2>${myCard()}${done ? `<p class="mut center">Esperando os outros…</p>` : btn("Entendi", "seen")}${waitingFor(r.order, "seen")}${forceBtn()}`;
+  }
+  if (r.phase === "night") {
+    const done = me().act?.k === r.step;
+    let inner;
+    if (!alive) inner = `<p class="center">Você está fora. Só observe em silêncio.</p>`;
+    else if (done) inner = `<p class="center big">Escolha feita</p><p class="mut center">Durma. Espere os outros.</p>`;
+    else {
+      let prompt, opts = aliveIds().filter(id => id !== uid), disabled = () => false;
+      if (s.role === "assassino") { prompt = "Quem você vai eliminar?"; opts = opts.filter(id => !(s.allies || []).includes(id)); }
+      else if (s.role === "detetive") prompt = "Quem você quer investigar?";
+      else if (s.role === "anjo") { prompt = "Quem você vai proteger?"; opts = aliveIds(); disabled = id => id === s.last || (id === uid && s.self); }
+      else prompt = "Em quem você desconfia? (só disfarce, não muda nada)";
+      inner = `<p class="center"><b>${prompt}</b></p><div class="list">${opts.map(id => `<button class="pl pick" data-act="act" data-v="${esc(id)}" ${disabled(id) ? "disabled" : ""}><span class="avatar">${initial(nameOf(id))}</span><span class="nm">${esc(nameOf(id))}${id === uid ? " (você)" : ""}</span></button>`).join("")}</div>`;
+    }
+    return `<div class="night"><div class="moon" aria-hidden="true"></div><p class="eyebrow center">Noite ${r.round}</p><p class="big">A cidade dorme</p>${inner}</div>${s.role === "detetive" && alive ? detInvList(s, true) : ""}${waitingFor(aliveIds(), "act")}${forceBtn()}`;
+  }
+  if (r.phase === "dawn") {
+    const k = r.lastNight?.killed;
+    return `<div class="panel center"><p class="eyebrow">Amanheceu · Noite ${r.round}</p><p class="big">${k ? esc(nameOf(k)) + " foi morto" : "Ninguém morreu esta noite"}</p>${k === uid ? "<p>Era você. Agora só observe.</p>" : ""}</div>
+      ${s.role === "detetive" && alive ? detInvList(s, true) : ""}${roster()}${hostBar(btn("Começar a discussão", "day"))}`;
+  }
+  if (r.phase === "day") {
+    return `<div class="panel center"><p class="eyebrow">Dia ${r.round} · Discussão</p><p class="timer" id="timer">${fmtLeft(r.dayEnds)}</p><p class="mut small">Conversem e decidam em quem votar.</p></div>
+      ${roster()}<details class="panel"><summary class="eyebrow">Ver meu papel</summary>${myCard()}</details>${hostBar(btn("Ir para a votação", "toVote"))}`;
+  }
+  if (r.phase === "vote") {
+    const v = me().vote?.k === r.step ? me().vote.t : null;
+    const inner = !alive ? `<p class="center mut">Você está fora e não vota.</p>` :
+      `<div class="list">${aliveIds().filter(id => id !== uid).map(id => `<button class="pl pick ${v === id ? "on" : ""}" data-act="vote" data-v="${esc(id)}"><span class="avatar">${initial(nameOf(id))}</span><span class="nm">${esc(nameOf(id))}</span></button>`).join("")}
+      <button class="pl pick ${v === "skip" ? "on" : ""}" data-act="vote" data-v="skip"><span class="nm">Pular (não eliminar ninguém)</span></button></div>${v ? `<p class="mut center small">Voto registrado. Dá para trocar até todos votarem.</p>` : ""}`;
+    return `<div class="panel"><p class="eyebrow">Votação · Dia ${r.round}</p><h2>Quem sai da cidade?</h2>${inner}</div>${waitingFor(aliveIds(), "vote")}${forceBtn("Encerrar votação")}`;
+  }
+  if (r.phase === "verdict") {
+    const lv = r.lastVote || {};
+    return `<div class="panel center"><p class="eyebrow">Resultado da votação</p><p class="big">${lv.out ? esc(nameOf(lv.out)) + " foi eliminado" : "Ninguém foi eliminado"}</p>${lv.role ? `<p>Era <b style="color:${ROLES[lv.role].c}">${ROLES[lv.role].n}</b></p>` : ""}</div>
+      ${tallyView(lv.tally)}${roster()}${hostBar(btn("Próxima noite", "nextNight"))}`;
+  }
+  if (r.phase === "ended") {
+    const w = r.winner === "cidade";
+    return `<div class="panel center"><p class="eyebrow">Fim de jogo</p><p class="big" style="color:${w ? "var(--teal)" : "var(--red)"}">${w ? "A cidade venceu!" : "Os assassinos venceram!"}</p></div>
+      <div class="panel"><h3>Quem era quem</h3><div class="list">${r.order.map(id => { const ro = ROLES[r.allRoles?.[id]] || ROLES.civil; return `<div class="pl ${r.alive[id] ? "" : "dead"}"><span class="avatar">${initial(nameOf(id))}</span><span class="nm">${esc(nameOf(id))}</span><b style="color:${ro.c}">${ro.n}</b></div>`; }).join("")}</div></div>
+      ${hostBar(btn("Voltar ao lobby", "lobby"))}`;
+  }
+  return "";
+}
+const NARR = {
+  reveal: "“Cada um olhe seu papel em segredo. Quando todos tocarem em Entendi, a noite começa.”",
+  night: "“A cidade dorme… Todos de olhos fechados. Assassinos, acordem e escolham sua vítima. Detetive, acorde e escolha quem investigar. Anjo, acorde e escolha quem proteger.” Quando todos escolherem: “A cidade acorda.”",
+  dawn: "Anuncie o que aconteceu na noite e abra a discussão.",
+  day: "Deixe a cidade discutir. Quando o tempo acabar, chame a votação.",
+  vote: "“Votem em quem deve sair da cidade.” Encerre quando todos votarem.",
+  verdict: "Anuncie o resultado. Depois: “A cidade dorme de novo…”",
+  ended: "Revele quem era quem."
+};
+function narratorView() {
+  const r = R(), step = r.step, roleOf = id => secretOf(id)?.role || "civil";
+  const actOf = id => S.players[id]?.act?.k === step ? S.players[id].act.t : null;
+  const voteOf = id => S.players[id]?.vote?.k === step ? S.players[id].vote.t : null;
+  const alive = aliveIds();
+  const col = id => ROLES[roleOf(id)].c;
+  const nm = id => id === "skip" ? "Pular" : esc(nameOf(id));
+  let live = "";
+  if (r.phase === "night") {
+    const line = (role, label) => alive.filter(id => roleOf(id) === role).map(id => { const t = actOf(id); return `<div class="clue"><span style="color:${col(id)}">${esc(nameOf(id))} ${label}</span><b>${t ? nm(t) + (role === "detetive" ? (roleOf(t) === "assassino" ? " · É assassino" : " · Não é") : "") : "…"}</b></div>`; }).join("");
+    const civDone = alive.filter(id => roleOf(id) === "civil" && actOf(id)).length, civ = alive.filter(id => roleOf(id) === "civil").length;
+    live = `<div class="panel"><p class="eyebrow">Escolhas da noite (ao vivo)</p><div class="clues">${line("assassino", "elimina")}${line("anjo", "protege")}${line("detetive", "investiga")}<div class="clue"><span class="mut">Civis (disfarce)</span><b>${civDone}/${civ}</b></div></div></div>`;
+  }
+  if (r.phase === "vote") {
+    const t = {}; alive.forEach(id => { const v = voteOf(id); if (v) t[v] = (t[v] || 0) + 1; });
+    live = `<div class="panel"><p class="eyebrow">Votos (ao vivo)</p><div class="clues">${alive.map(id => `<div class="clue"><span>${esc(nameOf(id))}</span><b>${voteOf(id) ? "→ " + nm(voteOf(id)) : "…"}</b></div>`).join("")}</div></div>${tallyView(Object.entries(t).sort((a, b) => b[1] - a[1]))}`;
+  }
+  const head = {
+    reveal: "Distribuindo papéis", night: "Noite " + r.round, dawn: r.lastNight?.killed ? esc(nameOf(r.lastNight.killed)) + " foi morto" : "Ninguém morreu",
+    day: "Dia " + r.round, vote: "Votação", verdict: r.lastVote?.out ? esc(nameOf(r.lastVote.out)) + " foi eliminado" : "Ninguém foi eliminado",
+    ended: r.winner === "cidade" ? "A cidade venceu!" : "Os assassinos venceram!"
+  }[r.phase] || "";
+  const actions = {
+    reveal: `${waitingFor(r.order, "seen")}${btn("Começar a noite", "force")}`,
+    night: `${waitingFor(alive, "act")}${btn("Amanhecer", "force")}`,
+    dawn: btn("Começar a discussão", "day"),
+    day: `<p class="timer" id="timer">${fmtLeft(r.dayEnds)}</p>${btn("Ir para a votação", "toVote")}`,
+    vote: `${waitingFor(alive, "vote")}${btn("Encerrar votação", "force")}`,
+    verdict: btn("Próxima noite", "nextNight"),
+    ended: btn("Voltar ao lobby", "lobby")
+  }[r.phase] || "";
+  const roster = `<div class="panel"><p class="eyebrow">Papéis (só você vê)</p><div class="list">${r.order.map(id => `<div class="pl ${r.alive[id] ? "" : "dead"}"><span class="avatar">${initial(nameOf(id))}</span><span class="nm">${esc(nameOf(id))}</span><b style="color:${col(id)}">${ROLES[roleOf(id)].n}</b></div>`).join("")}</div></div>`;
+  return `<div class="${r.phase === "night" ? "night" : "panel"}"><p class="eyebrow">Você é o narrador</p><p class="big">${head}</p><p class="small">${NARR[r.phase] || ""}</p>${actions}</div>${live}${roster}`;
+}
+function detInvList(s, panel) {
+  if (s.role !== "detetive" || !s.inv?.length) return "";
+  const l = s.inv.map(i => `<div class="clue"><span>Noite ${i.r}: ${esc(nameOf(i.t))}</span><b style="color:${i.a ? "var(--red)" : "var(--teal)"}">${i.a ? "É assassino" : "Não é assassino"}</b></div>`).join("");
+  return panel ? `<div class="panel"><p class="eyebrow">Suas investigações (só você vê)</p><div class="clues">${l}</div></div>` : `<div class="clues" style="width:100%">${l}</div>`;
+}
+function tallyView(t) {
+  if (!t?.length) return "";
+  const max = Math.max(...t.map(x => x[1]));
+  return `<div class="panel"><h3>Votos</h3><div class="tally">${t.map(([id, n]) => `<div class="bar"><span style="min-width:96px">${id === "skip" ? "Pular" : esc(nameOf(id))}</span><span class="fill" style="width:${(n / max) * 60}%"></span><span class="score">${n}</span></div>`).join("")}</div></div>`;
+}
+function fmtLeft(t) { const s = Math.max(0, Math.round(((t || 0) - Date.now()) / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+
+/* ----- telas Impostor ----- */
+function impView() {
+  const r = R(), im = r.imp || {}, s = mySecret() || {};
+  const card = () => s.role === "imp"
+    ? holdCard("", `<p class="eyebrow">Rodada ${r.impRound}</p><p class="role">Você é o impostor</p>${s.theme ? `<p>Tema: <b>${esc(s.theme)}</b></p>` : `<p class="mut">Tema secreto</p>`}<p class="small mut">Finja que sabe a palavra e tente descobrir qual é.</p>`, "var(--pink)")
+    : holdCard("", `<p class="eyebrow">Tema: ${esc(s.theme)}</p><p class="role">${esc(s.word)}</p><p class="small mut">Dê dicas sem entregar demais para o impostor.</p>`, "var(--lamp)");
+  const themeChip = `<span class="chip">Tema: ${esc(im.theme || "?")}</span>`;
+  const clueList = (hl) => im.clues?.length ? `<div class="clues">${im.clues.map(c => `<div class="clue"><span>${esc(nameOf(c.p))}</span><b>${esc(c.t)}</b></div>`).join("")}</div>` : `<p class="mut small">Nenhuma dica ainda.</p>`;
+
+  if (r.phase === "deal") {
+    const done = me().seen === r.step;
+    return `<div class="spread"><h2>Rodada ${r.impRound}</h2>${themeChip}</div>${card()}${done ? `<p class="mut center">Esperando os outros…</p>` : btn("Pronto", "seen")}${waitingFor(r.order, "seen")}${forceBtn()}`;
+  }
+  if (r.phase === "clues") {
+    const n = im.turnOrder.length, cur = im.turnOrder[im.turn % n], mine = cur === uid;
+    const sent = me().clue?.k === r.step && me().clue.i === im.turn;
+    const order = `<div class="clues">${im.turnOrder.map((id, i) => `<div class="clue ${id === cur ? "now" : ""}"><span>${i + 1}. ${esc(nameOf(id))}</span><span class="mut small">${id === cur ? "agora" : ""}</span></div>`).join("")}</div>`;
+    return `<div class="spread"><h2>Dicas</h2>${themeChip}</div>
+      <p class="mut">Volta ${Math.floor(im.turn / n) + 1} de ${im.clueRounds} · cada um fala <b>uma palavra</b>.</p>
+      ${mine ? `<div class="panel"><h3>Sua vez!</h3>${sent ? `<p class="mut">Enviando…</p>` : `<input type="text" id="dica" maxlength="24" placeholder="Uma palavra" autocomplete="off"><button class="btn" data-act="clue">Enviar dica</button>`}</div>` : `<div class="panel center"><p>Vez de <b>${esc(nameOf(cur))}</b></p></div>`}
+      <div class="panel"><h3>Dicas dadas</h3>${clueList()}</div>
+      <details class="panel"><summary class="eyebrow">Ordem da rodada</summary>${order}</details>
+      <details class="panel"><summary class="eyebrow">Ver minha carta</summary>${card()}</details>
+      ${forceBtn("Pular a vez de " + esc(nameOf(cur)))}`;
+  }
+  if (r.phase === "vote") {
+    const v = me().vote?.k === r.step ? me().vote.t : null;
+    const byP = id => im.clues.filter(c => c.p === id).map(c => esc(c.t)).join(", ");
+    return `<div class="panel"><p class="eyebrow">Discutam e votem</p><h2>Quem é o impostor?</h2>
+      <div class="list">${r.order.filter(id => id !== uid).map(id => `<button class="pl pick ${v === id ? "on" : ""}" data-act="vote" data-v="${esc(id)}"><span class="avatar">${initial(nameOf(id))}</span><span class="nm">${esc(nameOf(id))}<br><span class="mut small">${byP(id) || "—"}</span></span></button>`).join("")}</div>
+      ${v ? `<p class="mut small center">Voto registrado. Dá para trocar até todos votarem.</p>` : ""}</div>
+      ${waitingFor(r.order, "vote")}<details class="panel"><summary class="eyebrow">Ver minha carta</summary>${card()}</details>${forceBtn("Encerrar votação")}`;
+  }
+  if (r.phase === "guess") {
+    const mine = im.accused === uid;
+    return `<div class="panel center"><p class="eyebrow">Pego!</p><p class="big">${esc(nameOf(im.accused))} era o impostor</p><p class="mut">${mine ? "Última chance: qual é a palavra?" : "Agora ele tenta adivinhar a palavra…"}</p></div>
+      <div class="list">${(im.choices || []).map(w => mine ? `<button class="pl pick" data-act="guess" data-v="${esc(w)}"><span class="nm">${esc(w)}</span></button>` : `<div class="pl"><span class="nm">${esc(w)}</span></div>`).join("")}</div>
+      ${forceBtn("Encerrar palpite")}`;
+  }
+  if (r.phase === "roundEnd") {
+    const res = { early: ["Impostor venceu!", "Falou a palavra secreta durante as dicas."], escaped: ["Impostor venceu!", im.accused ? esc(nameOf(im.accused)) + " não era o impostor." : "Ninguém foi acusado (empate)."], guessed: ["Impostor venceu!", "Foi pego, mas acertou a palavra."], caught: ["Tripulantes venceram!", "Pegaram o impostor e ele errou a palavra."] }[im.result] || ["", ""];
+    const last = r.impRound >= r.settings.imp.rounds;
+    return `<div class="panel center"><p class="eyebrow">Fim da rodada ${r.impRound}</p><p class="big" style="color:${im.result === "caught" ? "var(--teal)" : "var(--pink)"}">${res[0]}</p><p class="mut">${res[1]}</p>
+      <p>A palavra era <b>${esc(im.word)}</b> <span class="mut small">(${esc(im.theme)})</span></p>
+      <p>Impostor: <b>${(im.impIds || []).map(id => esc(nameOf(id))).join(" e ")}</b>${im.guessWord ? ` · chutou <b>${esc(im.guessWord)}</b>` : ""}</p></div>
+      ${scoreboard(im.delta)}
+      ${hostBar(last ? btn("Ver pódio", "podium") : btn("Próxima rodada", "nextRound"))}`;
+  }
+  if (r.phase === "gameEnd") {
+    const sc = r.scores || {}, best = Math.max(0, ...r.order.map(id => sc[id] || 0));
+    const champs = r.order.filter(id => (sc[id] || 0) === best);
+    return `<div class="panel center"><p class="eyebrow">Fim da partida</p><p class="big">🏆 ${champs.map(id => esc(nameOf(id))).join(" e ")}</p><p class="mut">${best} pontos</p></div>${scoreboard()}${hostBar(btn("Jogar de novo", "lobby"))}`;
+  }
+  return "";
+}
+function scoreboard(delta) {
+  const r = R(), sc = r.scores || {};
+  const ids = [...r.order].sort((a, b) => (sc[b] || 0) - (sc[a] || 0));
+  return `<div class="panel"><h3>Placar</h3><div class="list">${ids.map(id => playerRow(id, `${delta?.[id] ? `<span class="mut small">+${delta[id]}</span>` : ""}<span class="score">${sc[id] || 0}</span>`)).join("")}</div></div>`;
+}
+
+/* ---------- render ---------- */
+let lastHtml = "";
+function render() {
+  const a = document.activeElement, fid = a && a.id, val = a && "value" in a ? a.value : null;
+  const saved = {}; ["nome", "codigo", "dica"].forEach(id => { const el = document.getElementById(id); if (el) saved[id] = el.value; });
+  const html = view();
+  if (html === lastHtml) return;
+  lastHtml = html;
+  $app.innerHTML = html;
+  Object.entries(saved).forEach(([id, v]) => { const el = document.getElementById(id); if (el && v) el.value = v; });
+  if (fid) { const el = document.getElementById(fid); if (el) { el.focus(); if (val != null) try { el.setSelectionRange(val.length, val.length); } catch {} } }
+}
+let toastT;
+function toast(msg) {
+  document.querySelector(".toast")?.remove();
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
+  clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 2600);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
+  const f = ACT[b.dataset.act]; if (f) { S.err = ""; f(b.dataset.v, b); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const id = e.target.id;
+  if (id === "dica") ACT.clue(); else if (id === "codigo") ACT.join();
+});
+const holdOn = e => { const c = e.target.closest("[data-hold]"); if (c) { c.classList.add("show"); e.preventDefault(); } };
+const holdOff = () => document.querySelectorAll("[data-hold].show").forEach(c => c.classList.remove("show"));
+document.addEventListener("pointerdown", holdOn);
+["pointerup", "pointercancel", "pointerleave", "blur"].forEach(ev => document.addEventListener(ev, holdOff));
+document.addEventListener("contextmenu", e => { if (e.target.closest("[data-hold]")) e.preventDefault(); });
+setInterval(() => { const t = document.getElementById("timer"); if (t && R()) t.textContent = fmtLeft(R().dayEnds); }, 1000);
+
+/* ---------- início ---------- */
+/* Backend Firebase (site próprio): mesma interface que o banco do Claude usa. */
+async function firebaseBackend() {
+  const [appM, authM, fs] = await Promise.all([import(FB + "firebase-app.js"), import(FB + "firebase-auth.js"), import(FB + "firebase-firestore.js")]);
+  const app = appM.initializeApp(FIREBASE_CONFIG);
+  const auth = authM.getAuth(app);
+  const user = await new Promise((res, rej) => {
+    const off = authM.onAuthStateChanged(auth, u => { if (u) { off(); res(u); } });
+    authM.signInAnonymously(auth).catch(rej);
+  });
+  const fdb = fs.initializeFirestore(app, { ignoreUndefinedProperties: true });
+  const wrap = s => ({ id: s.id, exists: s.exists(), data: () => s.data(), metadata: s.metadata });
+  const doc = path => {
+    const r = fs.doc(fdb, path);
+    return { get: async () => wrap(await fs.getDoc(r)), set: d => fs.setDoc(r, d), update: d => fs.updateDoc(r, d), delete: () => fs.deleteDoc(r), onSnapshot: (n, e) => fs.onSnapshot(r, s => n(wrap(s)), e) };
+  };
+  const collection = path => {
+    const c = fs.collection(fdb, path);
+    return { onSnapshot: (n, e) => fs.onSnapshot(c, q => n({ docs: q.docs.map(wrap), size: q.size, empty: q.empty }), e) };
+  };
+  return { db: { doc, collection }, uid: user.uid };
+}
+async function claudeBackend() {
+  const [d, u] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+  const id = u ? await u.id() : null;
+  if (!d || !id) throw { fatal: "Entre na sua conta do claude.ai para jogar." };
+  if (u && (await u.can("data.write")) === false) throw { fatal: "Você só tem acesso de visualização. Peça para quem compartilhou te dar acesso de Editor." };
+  return { db: d, uid: id };
+}
+async function boot() {
+  render();
+  for (let i = 0; i < 15 && !window.claude?.use; i++) await sleep(100);
+  let be = null;
+  try {
+    if (window.claude?.use) be = await claudeBackend();
+    else {
+      try { be = await firebaseBackend(); STANDALONE = true; }
+      catch (e) {
+        console.warn("Firebase indisponível", e);
+        for (let i = 0; i < 85 && !window.claude?.use; i++) await sleep(100);
+        if (!window.claude?.use) throw { fatal: e?.code === "auth/admin-restricted-operation" || e?.code === "auth/operation-not-allowed" ? "O login anônimo do Firebase está desligado. Ative em Authentication → Método de login → Anônimo." : "Não consegui conectar ao servidor do jogo. Verifique a internet e recarregue a página." };
+        be = await claudeBackend();
+      }
+    }
+  } catch (e) { S.fatal = e?.fatal || "Não consegui iniciar o jogo."; return render(); }
+  db = be.db; uid = be.uid;
+  const saved = store.get("sala"), hash = (location.hash || "").replace("#", "").toUpperCase();
+  const code = /^[A-Z0-9]{4}$/.test(hash) ? hash : saved;
+  if (code && store.get("nome")) {
+    const p = await db.doc(`rooms/${code}/players/${uid}`).get().catch(() => null);
+    if (p?.exists) { S.code = code; subscribe(); return; }
+  }
+  render();
+}
+boot();
+</script>
+
+</body>
+</html>

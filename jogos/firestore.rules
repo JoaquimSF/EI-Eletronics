@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rooms/{code} {
+      // Só quem abriu o jogo (login anônimo) lê e cria salas.
+      allow read, create: if request.auth != null;
+      // Só o host muda a sala; qualquer um pode "assumir o comando".
+      allow update: if request.auth != null && (
+        resource.data.host == request.auth.uid ||
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['host', 'rev'])
+      );
+      allow delete: if false;
+      match /players/{pid} {
+        allow read: if request.auth != null;
+        // Cada jogador só escreve o próprio documento.
+        allow write: if request.auth != null && request.auth.uid == pid;
+      }
+    }
+  }
+}

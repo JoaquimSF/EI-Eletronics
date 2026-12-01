@@ -91,7 +91,18 @@ input.code{text-transform:uppercase;letter-spacing:.3em;font-family:var(--fd);te
 <div id="app"><p class="mut">Carregando…</p></div>
 
 <script>
-const ARTIFACT_URL = "https://claude.ai/artifact/EQjypyu7bqCbP1TnQgWaBe";
+const CLAUDE_URL = "https://claude.ai/artifact/EQjypyu7bqCbP1TnQgWaBe";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAgukt8braXGHbD8cILdTTsXhdUvXxuboQ",
+  authDomain: "noitedejogos26-12437.firebaseapp.com",
+  projectId: "noitedejogos26-12437",
+  storageBucket: "noitedejogos26-12437.firebasestorage.app",
+  messagingSenderId: "122374630966",
+  appId: "1:122374630966:web:42a3697fb73a01e54af297"
+};
+const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
+let STANDALONE = false;
+const shareUrl = () => STANDALONE ? location.origin + location.pathname : CLAUDE_URL;
 
 /* ---------- dados ---------- */
 const ROLES = {
@@ -409,8 +420,8 @@ const ACT = {
   join: () => joinRoom().catch(e => { S.joining = false; S.err = "Não consegui entrar (" + (e?.code || e) + ")."; render(); }),
   leave: () => leaveRoom(),
   copy: async () => {
-    const t = ARTIFACT_URL ? ARTIFACT_URL + "#" + S.code : S.code;
-    try { await navigator.clipboard.writeText(t); toast(ARTIFACT_URL ? "Link copiado" : "Código copiado"); } catch { toast("Copie: " + t); }
+    const t = shareUrl() + "#" + S.code;
+    try { await navigator.clipboard.writeText(t); toast("Link copiado"); } catch { toast("Copie: " + t); }
   },
   takeHost: () => setRoom({ host: uid }),
   game: v => isHost() && setRoom({ game: v }),
@@ -547,7 +558,7 @@ function lobbyView() {
   }
   return `
   <div class="panel center"><p class="eyebrow">Código da sala</p><p class="codebig">${esc(S.code)}</p>
-    <p class="mut small">${ARTIFACT_URL ? "Mande o link ou o código para a galera." : "Mande este código para a galera."}</p>${btn(ARTIFACT_URL ? "Copiar link" : "Copiar código", "copy", { cls: "ghost sm" })}</div>
+    <p class="mut small">Mande o link ou o código para a galera.</p>${btn("Copiar link", "copy", { cls: "ghost sm" })}</div>
   <div class="panel"><div class="spread"><h3>Jogadores</h3><span class="chip">${N}</span></div><div class="list">${ids.map(id => playerRow(id)).join("")}</div></div>
   <div class="stack"><p class="eyebrow">Jogo</p>${games}</div>
   ${settings}
@@ -764,14 +775,51 @@ document.addEventListener("contextmenu", e => { if (e.target.closest("[data-hold
 setInterval(() => { const t = document.getElementById("timer"); if (t && R()) t.textContent = fmtLeft(R().dayEnds); }, 1000);
 
 /* ---------- início ---------- */
+/* Backend Firebase (site próprio): mesma interface que o banco do Claude usa. */
+async function firebaseBackend() {
+  const [appM, authM, fs] = await Promise.all([import(FB + "firebase-app.js"), import(FB + "firebase-auth.js"), import(FB + "firebase-firestore.js")]);
+  const app = appM.initializeApp(FIREBASE_CONFIG);
+  const auth = authM.getAuth(app);
+  const user = await new Promise((res, rej) => {
+    const off = authM.onAuthStateChanged(auth, u => { if (u) { off(); res(u); } });
+    authM.signInAnonymously(auth).catch(rej);
+  });
+  const fdb = fs.initializeFirestore(app, { ignoreUndefinedProperties: true });
+  const wrap = s => ({ id: s.id, exists: s.exists(), data: () => s.data(), metadata: s.metadata });
+  const doc = path => {
+    const r = fs.doc(fdb, path);
+    return { get: async () => wrap(await fs.getDoc(r)), set: d => fs.setDoc(r, d), update: d => fs.updateDoc(r, d), delete: () => fs.deleteDoc(r), onSnapshot: (n, e) => fs.onSnapshot(r, s => n(wrap(s)), e) };
+  };
+  const collection = path => {
+    const c = fs.collection(fdb, path);
+    return { onSnapshot: (n, e) => fs.onSnapshot(c, q => n({ docs: q.docs.map(wrap), size: q.size, empty: q.empty }), e) };
+  };
+  return { db: { doc, collection }, uid: user.uid };
+}
+async function claudeBackend() {
+  const [d, u] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+  const id = u ? await u.id() : null;
+  if (!d || !id) throw { fatal: "Entre na sua conta do claude.ai para jogar." };
+  if (u && (await u.can("data.write")) === false) throw { fatal: "Você só tem acesso de visualização. Peça para quem compartilhou te dar acesso de Editor." };
+  return { db: d, uid: id };
+}
 async function boot() {
   render();
-  for (let i = 0; i < 100 && !window.claude?.use; i++) await sleep(100);
-  if (!window.claude?.use) { S.fatal = "Abra este jogo pelo link do claude.ai para jogar online."; return render(); }
-  const [d, u] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
-  db = d; uid = u ? await u.id() : null;
-  if (!db || !uid) { S.fatal = "Entre na sua conta do claude.ai para jogar."; return render(); }
-  if (u && (await u.can("data.write")) === false) { S.fatal = "Você só tem acesso de visualização. Peça para quem compartilhou te dar acesso de Editor."; return render(); }
+  for (let i = 0; i < 15 && !window.claude?.use; i++) await sleep(100);
+  let be = null;
+  try {
+    if (window.claude?.use) be = await claudeBackend();
+    else {
+      try { be = await firebaseBackend(); STANDALONE = true; }
+      catch (e) {
+        console.warn("Firebase indisponível", e);
+        for (let i = 0; i < 85 && !window.claude?.use; i++) await sleep(100);
+        if (!window.claude?.use) throw { fatal: e?.code === "auth/admin-restricted-operation" || e?.code === "auth/operation-not-allowed" ? "O login anônimo do Firebase está desligado. Ative em Authentication → Método de login → Anônimo." : "Não consegui conectar ao servidor do jogo. Verifique a internet e recarregue a página." };
+        be = await claudeBackend();
+      }
+    }
+  } catch (e) { S.fatal = e?.fatal || "Não consegui iniciar o jogo."; return render(); }
+  db = be.db; uid = be.uid;
   const saved = store.get("sala"), hash = (location.hash || "").replace("#", "").toUpperCase();
   const code = /^[A-Z0-9]{4}$/.test(hash) ? hash : saved;
   if (code && store.get("nome")) {
