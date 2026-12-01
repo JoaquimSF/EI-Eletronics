@@ -1,0 +1,723 @@
+<title>Identidade Impostor 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Três variações de UMA identidade: a tela de entrada escura do fim da transição "Holofote".
+   Tokens --ie-* e tipos (Bricolage Grotesque, DM Sans, Space Grotesk) vêm do bloco "END · Impostor entry".
+   Regra comum: creme = luz/atenção, coral = suspeita/impostor. */
+:root{
+  --ol:#0a0a0a;--sw:3.5px;
+  --k-skin:#f2c29b;--k-cheek:#e8907a;--k-eye:#ffffff;--k-pupil:#141414;--k-dark:#262626;--k-stripe:#e9e3d6;--k-mask:#111;
+  --k-blade:#d9dde3;--k-acc:#b11226;--k-shoe:#3a3a3a;--k-coat:#b8874f;--k-hat:#5b3a22;--k-pants:#3b4252;
+  --k-robe:#f7f3ea;--k-wing:#ffffff;--k-halo:#ffcf4a;--k-hair:#f0c35a;--k-pj:#6f9fd8;--k-pjdot:#e6f0ff;--k-cap:#4f7fc0;
+  --p1:#d0453b;--p2:#3f8f6a;--p3:#d9a13b;--p4:#4a78c2;--p5:#b11226;
+  --fd:"Bricolage Grotesque",system-ui,sans-serif;--acc:#ff6b57;
+  --ie-bg:#121216;--ie-fg:#f4f1ea;--ie-mut:#9b97a3;--ie-acc:#ff6b57;--ie-line:#2c2b33;--ie-sil:#2a2932;--ie-lite:255,238,170;
+  --gut:max(16px,env(safe-area-inset-left,0px));--gutr:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#0b0b0e;color:var(--ie-fg);font-family:"DM Sans",system-ui,sans-serif;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ie-acc);outline-offset:3px}
+h2,h3,h4,p{margin:0}
+
+/* ---------- abas ---------- */
+.tabs{position:sticky;top:0;z-index:50;display:flex;gap:6px;padding:8px var(--gutr) 8px var(--gut);background:rgba(11,11,14,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #1f1e25}
+.tab{flex:1 1 0;min-width:0;min-height:48px;padding:6px 8px;border:1.5px solid var(--ie-line);border-radius:12px;background:#15141a;color:var(--ie-mut);font:700 15px/1.1 var(--fd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .15s,border-color .15s,background .15s,transform .1s}
+.tab:hover{color:var(--ie-fg);border-color:#4a4853}
+.tab:active{transform:scale(.98)}
+.tab[aria-selected=true]{color:var(--ie-fg);border-color:var(--ie-acc);background:#1b1a21;box-shadow:inset 0 -3px 0 var(--ie-acc)}
+
+/* ---------- bloco da opção ---------- */
+.opt{display:none;padding:30px var(--gutr) 64px var(--gut);min-height:100vh}
+.opt.on{display:block}
+.ohead{max-width:1180px;margin:0 auto 28px}
+.ohead .k{font:700 12px "Space Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ie-mut);margin-bottom:10px}
+.ohead h2{font:800 clamp(38px,8vw,60px)/.95 var(--fd);letter-spacing:-.03em;margin-bottom:12px}
+.ohead h2 span{color:var(--ie-acc)}
+.ohead p.d{max-width:60ch;font-size:17px;line-height:1.45;color:#c4c0cb}
+.o1{background:radial-gradient(60% 420px at 50% 0,rgba(var(--ie-lite),.07),transparent 70%),#0b0b0e}
+.o2{background:#0b0b0e}
+.o3{background:radial-gradient(50% 380px at 50% 0,rgba(255,107,87,.08),transparent 70%),#0b0b0e}
+
+.phones{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--gutr)) 0 calc(-1 * var(--gut));padding:4px var(--gutr) 18px var(--gut);scroll-padding:0 var(--gut);overscroll-behavior-x:contain}
+.ph{flex:0 0 min(360px,calc(100vw - 56px));scroll-snap-align:start;margin:0;min-width:0}
+.ph>figcaption{font:700 12px "Space Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ie-mut);margin:0 0 10px 8px}
+.dev{position:relative;border-radius:44px;padding:8px;background:#050507;box-shadow:0 0 0 1px #24232b,0 26px 50px -22px #000}
+.dev::before{content:"";position:absolute;top:16px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#050507;z-index:20}
+@media(min-width:900px){
+  .phones{flex-wrap:wrap;justify-content:center;overflow:visible;margin:0 auto;padding:0;gap:44px 32px;max-width:1180px}
+  .ph{flex:0 0 360px}
+}
+
+/* ---------- a identidade (bloco END · Impostor entry, refinado) ---------- */
+.ient{position:relative;overflow:hidden;isolation:isolate;border-radius:36px;min-height:740px;
+  background:radial-gradient(90% 55% at 50% 0%,#24222c,transparent 70%),radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.5px) 0 0/14px 14px,var(--ie-bg);
+  color:var(--ie-fg);font-family:"DM Sans",sans-serif;padding:52px 22px 24px;display:flex;flex-direction:column;gap:14px}
+.ie-eyebrow{font:700 12px "Space Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ie-mut)}
+.ient h1,.ient h3.t{font:800 58px/.95 var(--fd);letter-spacing:-.03em;margin:0}
+.ient h1 span,.ient h3.t span,.acc{color:var(--ie-acc)}
+.ient h3.t{font-size:36px;line-height:1}
+.ie-line{color:var(--ie-mut);font-size:16px;line-height:1.4;max-width:28ch}
+.ie-crowd{display:flex;gap:10px;align-items:end;margin:34px 0 4px}
+.ie-form{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.ient label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13px;color:var(--ie-mut)}
+.ient input{min-height:52px;border-radius:12px;border:1.5px solid var(--ie-line);background:#1b1a21;color:var(--ie-fg);padding:0 14px;font:500 16px "DM Sans",sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}
+.ient input::placeholder{color:#77737f}
+.ient input:focus{border-color:#6a6773;box-shadow:0 0 0 4px rgba(244,241,234,.06)}
+.ie-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:12px;border:0;background:var(--ie-fg);color:var(--ie-bg);font:800 17px var(--fd);transition:transform .1s,background .15s,box-shadow .15s,border-color .15s}
+.ie-btn:hover{background:#fffdf7;transform:translateY(-1px);box-shadow:0 8px 22px -10px rgba(244,241,234,.45)}
+.ie-btn:active{transform:translateY(1px) scale(.985);box-shadow:none}
+.ie-btn.o{background:transparent;color:var(--ie-fg);border:1.5px solid #4a4853}
+.ie-btn.o:hover{border-color:var(--ie-fg);background:rgba(244,241,234,.04)}
+.ie-or{text-align:center;font-size:12px;color:var(--ie-mut);letter-spacing:.1em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{font:700 12px "Space Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ie-fg);border:1.5px solid var(--ie-line);border-radius:99px;padding:6px 10px;white-space:nowrap}
+.hint{color:var(--ie-mut);font-size:15px;line-height:1.4;text-align:center;text-wrap:balance}
+.center{text-align:center}
+
+/* silhueta da entrada: cabeça + corpo; .q = coral com "?" */
+.sil{position:relative;flex:none;font-size:var(--s,38px);width:1em;height:1.42em;margin-top:.66em;border-radius:.5em .5em .21em .21em;background:var(--ie-sil);transition:background .2s,transform .2s}
+.sil::before{content:"";position:absolute;left:50%;top:-.63em;width:.68em;height:.68em;margin-left:-.34em;border-radius:50%;background:inherit}
+.sil b{position:absolute;inset:0;display:grid;place-items:center;font:800 .36em/1 var(--fd);color:#6b6874}
+.sil.q{background:var(--ie-acc)}
+.sil.q::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:800 .68em/1 var(--fd);color:var(--ie-bg)}
+.sil.me{background:var(--ie-fg)}
+.sil.me b{color:var(--ie-bg)}
+.ie-crowd .sil{animation:breathe 3.2s ease-in-out infinite}
+.ie-crowd .sil:nth-child(2){animation-delay:-.6s}.ie-crowd .sil:nth-child(3){animation-delay:-1.2s}.ie-crowd .sil:nth-child(4){animation-delay:-1.8s}.ie-crowd .sil:nth-child(5){animation-delay:-2.4s}
+@keyframes breathe{50%{transform:translateY(-3px)}}
+
+/* listas comuns */
+.rows{display:flex;flex-direction:column}
+.rows>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--ie-line);font-size:15px;color:var(--ie-mut)}
+.rows>div b{font:700 20px var(--fd);color:var(--ie-fg);letter-spacing:-.01em}
+.score>div{display:grid;grid-template-columns:1fr auto 34px;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--ie-line);font:500 16px "DM Sans",sans-serif}
+.score .pl{font:700 13px "Space Grotesk",sans-serif;color:var(--ie-fg);background:#24232b;border-radius:99px;padding:3px 8px}
+.score .pl.z{color:var(--ie-mut);background:transparent;border:1px solid var(--ie-line)}
+.score .sc{font:800 22px var(--fd);text-align:right}
+.score .imp{color:var(--ie-acc)}
+.score .imp .pl{color:var(--ie-acc);background:rgba(255,107,87,.12)}
+
+/* personagens */
+.ch svg{display:block;width:100%;height:auto}
+svg.chr{overflow:visible}
+svg.crop{overflow:hidden}
+.ol{stroke:var(--ol);stroke-width:var(--sw);stroke-linejoin:round}
+.line{fill:none;stroke:var(--k-pupil);stroke-width:3px;stroke-linecap:round}
+.lo{fill:none;stroke:var(--ol);stroke-width:calc(14px + var(--sw) * 2);stroke-linecap:round}
+.li{fill:none;stroke-width:14px;stroke-linecap:round}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.eyes{animation:look 3.2s ease-in-out infinite}
+@keyframes look{0%,20%{transform:translateX(0)}30%,50%{transform:translateX(-3px)}60%,80%{transform:translateX(3px)}}
+.sweat{animation:swt 1.6s ease-in infinite}
+@keyframes swt{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+.bubble{animation:bub 3s ease-in-out infinite}
+@keyframes bub{50%{transform:translateY(-3px)}}
+.walk{animation:wbob .45s ease-in-out infinite alternate}
+@keyframes wbob{to{transform:translateY(-3px)}}
+.leg{animation:leg .45s ease-in-out infinite alternate;transform-box:view-box;transform-origin:68px 150px}
+.leg2{animation-direction:alternate-reverse;transform-origin:92px 150px}
+@keyframes leg{from{transform:rotate(12deg)}to{transform:rotate(-12deg)}}
+.arm{animation:arm .45s ease-in-out infinite alternate-reverse;transform-box:view-box;transform-origin:50px 118px}
+.arm2{animation-direction:alternate;transform-origin:110px 118px}
+@keyframes arm{from{transform:rotate(10deg)}to{transform:rotate(-10deg)}}
+.still .walk,.still .leg,.still .arm{animation:none}
+/* na sombra, o personagem vira silhueta da mesma cor das silhuetas da entrada */
+.shade svg{filter:brightness(0) invert(.16);transition:filter .35s}
+
+/* =====================================================================
+   1 · HOLOFOTE
+   ===================================================================== */
+.lamp{position:absolute;top:0;left:50%;width:62px;height:26px;margin-left:-31px;background:#2a2932;border-radius:0 0 30px 30px;box-shadow:inset 0 -3px 0 #3a3942;z-index:3}
+.lamp::after{content:"";position:absolute;left:50%;bottom:-5px;width:26px;height:8px;margin-left:-13px;border-radius:50%;background:rgb(var(--ie-lite));box-shadow:0 0 16px 4px rgba(var(--ie-lite),.7)}
+.cone{position:absolute;top:18px;left:50%;width:var(--cw,300px);height:var(--chh,560px);margin-left:calc(var(--cw,300px) / -2);background:linear-gradient(180deg,rgba(var(--ie-lite),.03),rgba(var(--ie-lite),.15));clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);transform-origin:50% 0;z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(180deg,#000 72%,transparent);mask:linear-gradient(180deg,#000 72%,transparent)}
+.pool{position:absolute;left:50%;width:var(--pw,260px);height:60px;margin-left:calc(var(--pw,260px) / -2);border-radius:50%;background:radial-gradient(closest-side,rgba(var(--ie-lite),.30),rgba(var(--ie-lite),.08) 70%,transparent);z-index:-1;pointer-events:none}
+.o1 .ient.dim{background:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1.5px) 0 0/14px 14px,#0c0c10}
+.on-air{animation:lampon .9s steps(1) both}
+@keyframes lampon{0%{opacity:0}20%{opacity:1}30%{opacity:.2}45%{opacity:1}55%{opacity:.4}70%,100%{opacity:1}}
+.h-word{position:relative;margin:auto 0 0;text-align:center;animation:irisin 1.1s cubic-bezier(.6,0,.3,1) .7s both}
+@keyframes irisin{from{clip-path:circle(0 at 50% 60%)}to{clip-path:circle(75% at 50% 60%)}}
+.h-word small{display:block;font:700 12px "Space Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c9c3b2}
+.h-word strong{display:block;font:800 70px/.95 var(--fd);letter-spacing:-.03em;color:#fffaf0;text-shadow:0 0 30px rgba(var(--ie-lite),.35);margin-top:6px}
+.h-word .theme{display:inline-block;margin-top:12px}
+.h-stage{position:relative;display:flex;justify-content:center;margin-top:8px}
+.h-stage .ch{width:132px}
+.h-stage .pool{bottom:-14px}
+/* impostor: o holofote procura e só encontra um "?" */
+.cone.search{animation:search 2.6s cubic-bezier(.5,0,.4,1) .4s both,flick 4s steps(1) 3s infinite}
+@keyframes search{0%{transform:rotate(-30deg);opacity:0}8%{opacity:1}30%{transform:rotate(26deg)}55%{transform:rotate(-16deg)}75%{transform:rotate(8deg)}100%{transform:rotate(0)}}
+@keyframes flick{0%,100%{opacity:1}8%{opacity:.35}10%{opacity:1}52%{opacity:.6}53%{opacity:1}}
+.h-q{position:relative;display:flex;justify-content:center;margin-top:auto;padding-top:16px}
+.h-q .sil{--s:74px;animation:qlit .5s ease-out 2.8s both}
+@keyframes qlit{from{background:var(--ie-sil);filter:none}to{filter:drop-shadow(0 0 24px rgba(255,107,87,.45))}}
+.h-q .sil::after{animation:qmark .4s ease-out 2.9s both}
+@keyframes qmark{from{opacity:0;transform:scale(.4)}}
+.h-q .pool{bottom:-16px;--pw:220px;animation:fadein .6s ease 2.7s both}
+@keyframes fadein{from{opacity:0}}
+.h-imp{text-align:center;animation:fadein .6s ease 3s both}
+.h-imp h3.t{font-size:40px}
+.h-row{display:flex;justify-content:space-between;align-items:flex-end;position:relative;margin:8px -4px 0;min-height:140px}
+.h-row>div{position:relative;width:20%;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 13px "DM Sans",sans-serif;color:#6f6b78}
+.h-row .ch{width:100%}
+.h-row .said{font:700 13px var(--fd);color:var(--ie-mut);min-height:16px}
+.h-row .now{color:var(--ie-fg)}
+.h-row .now .said{color:#fff3cc}
+.h-row .now .cone{--cw:120px;--chh:220px;top:-118px;z-index:-1}
+.h-row .now .pool{--pw:90px;height:26px;bottom:20px}
+.turn{position:relative;margin-top:6px;border:1.5px solid var(--ie-line);border-radius:16px;padding:14px;background:rgba(27,26,33,.75);display:flex;flex-direction:column;gap:10px}
+.turn .lbl{font:800 20px var(--fd)}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vt{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;padding:12px 8px 12px;min-height:44px;border:1.5px solid var(--ie-line);border-radius:16px;background:#15141a;text-align:center;transition:transform .15s,border-color .15s}
+.vt:hover{transform:translateY(-2px);border-color:#4a4853}
+.vt:active{transform:translateY(1px)}
+.vt .ch{width:76px}
+.vt:hover .shade svg{filter:brightness(.55) invert(0)}
+.vt .nm{font:800 18px var(--fd);margin-top:6px}
+.vt .cl{font-size:14px;color:var(--ie-mut);margin-top:2px}
+.vt.sel{border-color:var(--ie-acc);background:#1b1a21}
+.vt.sel .cone{--cw:190px;--chh:200px;top:-20px}
+.vt.sel .pool{--pw:130px;height:30px;top:104px}
+.tagq{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ie-acc);color:var(--ie-bg);font:800 16px/1 var(--fd)}
+.h-end{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-top:4px}
+.h-end .ch{width:70px}
+.h-end .caught{width:96px}
+.h-end .cone{--cw:200px;--chh:250px;top:-150px;background:linear-gradient(180deg,rgba(255,107,87,.02),rgba(255,107,87,.18))}
+.h-end .pool{--pw:150px;bottom:-12px;background:radial-gradient(closest-side,rgba(255,107,87,.35),transparent)}
+.res{font:800 30px/1 var(--fd);letter-spacing:-.02em;text-align:center}
+
+/* =====================================================================
+   2 · SILHUETAS
+   ===================================================================== */
+.o2 .ient{background:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1.5px) 0 0/14px 14px,var(--ie-bg)}
+.s-huge{font:800 86px/.86 var(--fd);letter-spacing:-.045em;color:var(--ie-fg)}
+.s-huge span{display:inline-block;animation:riseL .55s cubic-bezier(.2,.9,.3,1.2) both}
+.s-huge span:nth-child(1){animation-delay:.25s}.s-huge span:nth-child(2){animation-delay:.33s}.s-huge span:nth-child(3){animation-delay:.41s}.s-huge span:nth-child(4){animation-delay:.49s}.s-huge span:nth-child(5){animation-delay:.57s}
+@keyframes riseL{from{transform:translateY(40px);opacity:0}}
+.s-lab{font:700 12px "Space Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ie-mut)}
+.s-me{display:flex;justify-content:flex-start;align-items:flex-end;gap:14px;margin-top:auto}
+.s-me .sil{--s:96px}
+.s-me p{font-size:15px;color:var(--ie-mut);line-height:1.35;padding-bottom:6px}
+.s-me p b{color:var(--ie-fg)}
+/* o "?" se forma a partir da silhueta */
+.morph{position:relative;height:300px;margin-top:auto;display:flex;justify-content:center;align-items:flex-end}
+.morph .sil{--s:120px;position:absolute;bottom:0;left:50%;margin-left:-60px;animation:melt 1.2s cubic-bezier(.6,0,.3,1) .5s both}
+@keyframes melt{0%{transform:none;background:var(--ie-sil)}45%{background:var(--ie-acc);transform:none}100%{background:var(--ie-acc);transform:scale(.2,.15) translateY(40px);opacity:0}}
+.bigq{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);font:800 330px/1 var(--fd);color:var(--ie-acc);letter-spacing:-.05em;animation:qform .9s cubic-bezier(.2,1.2,.4,1) 1.25s both,qbreath 3.5s ease-in-out 2.2s infinite}
+@keyframes qform{from{transform:translateX(-50%) scale(.1,.6);opacity:0}}
+@keyframes qbreath{50%{transform:translateX(-50%) translateY(-6px)}}
+.s-order{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 0 0}
+.s-order>div{display:flex;flex-direction:column;align-items:center;gap:6px;font:700 12px "DM Sans",sans-serif;color:#6f6b78}
+.s-order .sil{--s:40px}
+.s-order .done .sil{background:#3a3942}
+.s-order .done .sil b{color:var(--ie-fg)}
+.s-order .now{color:var(--ie-fg)}
+.s-order .now .sil{--s:48px;animation:breathe 2.4s ease-in-out infinite}
+.s-clues{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.s-clues div{display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--ie-line);padding:6px 0 4px}
+.s-clues small{width:40px;flex:none;font:700 12px "Space Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ie-mut)}
+.s-clues b{font:800 36px/1 var(--fd);letter-spacing:-.03em}
+.s-in input{font:800 26px var(--fd)!important;letter-spacing:-.02em;min-height:60px!important}
+.s-in input::placeholder{color:#55525d}
+.svote{display:grid;grid-template-columns:1fr 1fr;gap:10px 10px}
+.sv{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;min-height:44px;border:1.5px solid var(--ie-line);border-radius:16px;background:transparent;text-align:left;transition:border-color .15s,transform .15s,background .15s}
+.sv:hover{border-color:#4a4853;transform:translateY(-2px)}
+.sv:hover .sil{background:#3a3942}
+.sv:active{transform:translateY(1px)}
+.sv .sil{--s:44px}
+.sv .nm{font:800 22px/1 var(--fd)}
+.sv .cl{font-size:14px;color:var(--ie-mut);line-height:1.3}
+.sv.sel{border-color:var(--ie-acc);background:rgba(255,107,87,.06)}
+.sv.sel .sil{background:var(--ie-acc);animation:pulse 1.6s ease-in-out infinite}
+.sv.sel .sil b{display:none}
+.sv.sel .sil::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:800 .68em/1 var(--fd);color:var(--ie-bg)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,107,87,.15)}}
+.s-crowd{display:flex;justify-content:space-between;align-items:flex-end;margin:4px 0}
+.s-crowd .sil{--s:40px}
+.s-crowd .sil.q{--s:54px;animation:jump 1.4s ease-in-out infinite}
+@keyframes jump{0%,60%,100%{transform:none}30%{transform:translateY(-8px)}}
+
+/* =====================================================================
+   3 · NEON
+   ===================================================================== */
+.o3 .ient::after{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.neon{color:#ffd9d2;text-shadow:0 0 2px #fff0ec,0 0 8px var(--ie-acc),0 0 18px var(--ie-acc),0 0 36px rgba(255,107,87,.6)}
+.neonw{color:#fffaf0;text-shadow:0 0 2px #fff,0 0 8px rgba(var(--ie-lite),.9),0 0 22px rgba(var(--ie-lite),.6),0 0 40px rgba(var(--ie-lite),.35)}
+.buzz{animation:buzz 5s steps(1) infinite}
+@keyframes buzz{0%,100%{opacity:1}3%{opacity:.4}4%{opacity:1}6%{opacity:.6}7%{opacity:1}61%{opacity:.75}62%{opacity:1}}
+.o3 h1 span.neon,.o3 h3.t span.neon{color:#ffd9d2}
+.tube{border:1.5px solid var(--ie-acc);box-shadow:0 0 8px rgba(255,107,87,.55),inset 0 0 8px rgba(255,107,87,.35)}
+.tubew{border:1.5px solid rgba(var(--ie-lite),.9);box-shadow:0 0 8px rgba(var(--ie-lite),.45),inset 0 0 8px rgba(var(--ie-lite),.25)}
+.sil.out{background:transparent;box-shadow:inset 0 0 0 1.5px #4a4853}
+.sil.out::before{background:transparent;box-shadow:inset 0 0 0 1.5px #4a4853}
+.sil.out b{color:#77737f}
+.sil.out.q{box-shadow:inset 0 0 0 1.5px var(--ie-acc),0 0 10px rgba(255,107,87,.6),inset 0 0 8px rgba(255,107,87,.5)}
+.sil.out.q::before{box-shadow:inset 0 0 0 1.5px var(--ie-acc),0 0 10px rgba(255,107,87,.6),inset 0 0 8px rgba(255,107,87,.5)}
+.sil.out.q::after{color:#ffd9d2;text-shadow:0 0 6px var(--ie-acc),0 0 14px var(--ie-acc);animation:buzz 4s steps(1) infinite}
+.sil.out.lit{box-shadow:inset 0 0 0 1.5px rgba(var(--ie-lite),.95),0 0 10px rgba(var(--ie-lite),.5)}
+.sil.out.lit::before{box-shadow:inset 0 0 0 1.5px rgba(var(--ie-lite),.95),0 0 10px rgba(var(--ie-lite),.5)}
+.sil.out.lit b{color:#fff6e0;text-shadow:0 0 6px rgba(var(--ie-lite),.8)}
+.sign{position:relative;margin:auto 0 0;padding:22px 14px 20px;border-radius:22px;text-align:center}
+.sign small{display:block;font:700 12px "Space Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ie-mut)}
+.sign .w{display:block;font:600 68px/1 var(--fd);letter-spacing:.02em;margin-top:10px}
+.sign .w span{display:inline-block;animation:tubeon 1.4s steps(1) both}
+.sign .w span:nth-child(1){animation-delay:.3s}.sign .w span:nth-child(2){animation-delay:.55s}.sign .w span:nth-child(3){animation-delay:.42s}.sign .w span:nth-child(4){animation-delay:.7s}.sign .w span:nth-child(5){animation-delay:.6s}
+@keyframes tubeon{0%{opacity:.08;text-shadow:none}10%{opacity:1}18%{opacity:.15;text-shadow:none}30%{opacity:1}36%{opacity:.3;text-shadow:none}48%,100%{opacity:1}}
+.sign .pill{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:99px;font:700 12px "Space Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff6e0}
+.sign::before,.sign::after{content:"";position:absolute;top:-30px;width:2px;height:30px;background:#3a3942}
+.sign::before{left:28%}.sign::after{right:28%}
+.brokenq{position:relative;display:block;margin:0 auto;width:170px;height:230px}
+.brokenq svg{width:100%;height:100%;overflow:visible}
+.brokenq .tubeq{fill:none;stroke:#ffd9d2;stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--ie-acc)) drop-shadow(0 0 10px var(--ie-acc)) drop-shadow(0 0 22px rgba(255,107,87,.7))}
+.brokenq .bg{fill:none;stroke:#2a2932;stroke-width:9;stroke-linecap:round}
+.brokenq .a{animation:fail 3.2s steps(1) infinite}
+.brokenq .b{animation:fail2 2.3s steps(1) infinite}
+.brokenq .dot{animation:fail3 1.7s steps(1) infinite}
+@keyframes fail{0%,100%{opacity:1}12%{opacity:.1}14%{opacity:1}40%{opacity:.2}41%{opacity:1}43%{opacity:.1}46%{opacity:1}}
+@keyframes fail2{0%,100%{opacity:1}22%{opacity:0}30%{opacity:1}70%{opacity:.15}74%{opacity:1}}
+@keyframes fail3{0%,55%{opacity:1}56%,64%{opacity:0}65%,80%{opacity:1}81%,84%{opacity:.1}85%{opacity:1}}
+.n-order{display:flex;justify-content:space-between;align-items:flex-end}
+.n-order>div{display:flex;flex-direction:column;align-items:center;gap:6px;font:700 12px "DM Sans",sans-serif;color:#77737f}
+.n-order .sil{--s:38px}
+.n-order .now{color:#fff6e0}
+.n-clues>div{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-top:1px dashed #33323b;color:var(--ie-mut);font-size:15px}
+.n-clues b{font:600 22px var(--fd);letter-spacing:.01em}
+.n-turn{border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;background:rgba(18,18,22,.6)}
+.n-turn .lbl{font:600 22px var(--fd)}
+.n-turn input{border-color:#4a4853!important}
+.nvote{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nv{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;min-height:44px;border:1.5px solid #33323b;border-radius:16px;background:transparent;text-align:center;transition:border-color .15s,box-shadow .2s,transform .15s}
+.nv:hover{border-color:rgba(var(--ie-lite),.7);box-shadow:0 0 10px rgba(var(--ie-lite),.25);transform:translateY(-2px)}
+.nv:active{transform:translateY(1px)}
+.nv .sil{--s:40px}
+.nv .nm{font:600 20px/1 var(--fd)}
+.nv .cl{font-size:14px;color:var(--ie-mut);line-height:1.3}
+.nv.sel{border-color:var(--ie-acc);box-shadow:0 0 10px rgba(255,107,87,.55),inset 0 0 10px rgba(255,107,87,.25)}
+.nv.sel .nm{color:#ffd9d2;text-shadow:0 0 8px var(--ie-acc)}
+.nv .vq{position:absolute;top:8px;right:10px;font:700 22px/1 var(--fd)}
+.n-word{font:600 60px/1 var(--fd);text-align:center;letter-spacing:.02em}
+.n-res{text-align:center;font:600 26px/1.05 var(--fd);padding:12px;border-radius:14px}
+.n-score>div{display:grid;grid-template-columns:1fr auto 34px;align-items:center;gap:10px;padding:9px 0;border-top:1px dashed #33323b;font-size:16px}
+.n-score .pl{font:700 13px "Space Grotesk",sans-serif;color:#fff6e0;text-shadow:0 0 6px rgba(var(--ie-lite),.7)}
+.n-score .pl.z{color:var(--ie-mut);text-shadow:none}
+.n-score .sc{font:600 22px var(--fd);text-align:right}
+.n-score .imp{color:#ffd9d2}
+.n-score .imp span:first-child::after{content:" ?";color:var(--ie-acc);text-shadow:0 0 6px var(--ie-acc)}
+.replay{cursor:pointer}
+</style>
+
+<nav class="tabs" role="tablist" aria-label="Variações da identidade">
+  <button class="tab" role="tab" data-o="1" aria-selected="true">1 · Holofote</button>
+  <button class="tab" role="tab" data-o="2" aria-selected="false">2 · Silhuetas</button>
+  <button class="tab" role="tab" data-o="3" aria-selected="false">3 · Neon</button>
+</nav>
+
+<!-- ============================ 1 · HOLOFOTE ============================ -->
+<section class="opt o1 on" id="opt-1" role="tabpanel">
+  <header class="ohead">
+    <p class="k">Variação 1 · mesma identidade</p>
+    <h2>Holofote<span>?</span></h2>
+    <p class="d">O holofote da transição continua em cena. Uma luz quente cai em quem está agindo: quem dá a dica, o voto escolhido, a carta revelada. Na sombra, todo mundo vira silhueta. Para o impostor, a luz pisca, procura e só encontra o “?” coral.</p>
+  </header>
+  <div class="phones">
+    <figure class="ph"><figcaption>1 · Entrada</figcaption><div class="dev"><div class="ient">
+      <div class="lamp on-air" style="left:137px"></div>
+      <div class="cone on-air" style="--cw:150px;--chh:380px;left:137px"></div>
+      <p class="ie-eyebrow">3 a 12 pessoas · 10 temas</p>
+      <h1>Impostor<span>?</span></h1>
+      <p class="ie-line">Todo mundo sabe a palavra. Menos um. Ele vai ter que blefar bonito.</p>
+      <div class="ie-crowd" aria-hidden="true"><i class="sil"></i><i class="sil"></i><i class="sil q"></i><i class="sil"></i><i class="sil"></i></div>
+      <div class="ie-form">
+        <label>Seu nome<input type="text" maxlength="16" placeholder="Como te chamam" autocomplete="nickname"></label>
+        <button class="ie-btn">Criar sala</button>
+        <p class="ie-or">OU</p>
+        <button class="ie-btn o">Entrar com código</button>
+      </div>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>2 · Carta: tripulante</figcaption><div class="dev"><div class="ient dim replay" data-replay>
+      <div class="lamp on-air"></div>
+      <div class="cone on-air" style="--cw:330px;--chh:600px"></div>
+      <div class="top"><span class="ie-eyebrow">Rodada 1 de 3</span><span class="chip">Comidas</span></div>
+      <div class="h-word"><small>A palavra é</small><strong>PIZZA</strong><span class="chip theme">Tema: Comidas</span></div>
+      <div class="h-stage"><div class="pool"></div><div class="ch" data-p="3" data-nobubble data-vb="0 20 160 172"></div></div>
+      <p class="hint">Dê dicas sem entregar demais para o impostor.</p>
+      <button class="ie-btn">Pronto</button>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>2 · Carta: impostor</figcaption><div class="dev"><div class="ient dim replay" data-replay>
+      <div class="lamp"></div>
+      <div class="cone search" style="--cw:300px;--chh:560px"></div>
+      <div class="top"><span class="ie-eyebrow">Rodada 1 de 3</span><span class="chip">Comidas</span></div>
+      <div class="h-q"><div class="pool"></div><i class="sil q"></i></div>
+      <div class="h-imp"><p class="ie-eyebrow" style="margin-bottom:8px">A luz não achou palavra nenhuma</p><h3 class="t">Você é o <span>impostor</span></h3><span class="chip" style="display:inline-block;margin-top:12px">Tema: Comidas</span></div>
+      <p class="hint" style="margin-top:auto">Finja que sabe a palavra e tente descobrir qual é.</p>
+      <button class="ie-btn">Pronto</button>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>3 · Rodada de dicas</figcaption><div class="dev"><div class="ient dim">
+      <div class="top"><span class="ie-eyebrow">Dicas · volta 1 de 2</span><span class="chip">Comidas</span></div>
+      <h3 class="t">Uma palavra cada.</h3>
+      <div class="h-row" aria-label="Ordem da rodada">
+        <div><span class="said">queijo</span><div class="ch shade still" data-p="1" data-nobubble data-vb="0 20 160 172"></div>Bia</div>
+        <div><span class="said">forno</span><div class="ch shade still" data-p="2" data-nobubble data-vb="0 20 160 172"></div>Caio</div>
+        <div><span class="said">massa</span><div class="ch shade still" data-p="0" data-nobubble data-vb="0 20 160 172"></div>Ana</div>
+        <div class="now"><div class="cone"></div><div class="pool"></div><span class="said">agora</span><div class="ch" data-p="3" data-nobubble data-vb="0 20 160 172"></div>Você</div>
+        <div><span class="said"></span><div class="ch shade still" data-p="4" data-nobubble data-vb="0 20 160 172"></div>Edu</div>
+      </div>
+      <div class="turn">
+        <span class="lbl">Sua vez</span>
+        <label>Uma palavra só<input type="text" maxlength="24" placeholder="Sua dica" autocomplete="off"></label>
+        <button class="ie-btn">Enviar dica</button>
+      </div>
+      <div class="rows"><div><span>Bia</span><b>queijo</b></div><div><span>Caio</span><b>forno</b></div><div><span>Ana</span><b>massa</b></div></div>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>4 · Votação</figcaption><div class="dev"><div class="ient dim">
+      <div class="top"><span class="ie-eyebrow">Votação</span><span class="chip">Comidas</span></div>
+      <h3 class="t">Quem é o impostor<span>?</span></h3>
+      <p class="ie-line">Discutam e toquem num suspeito. Dá para trocar até todos votarem.</p>
+      <div class="vgrid">
+        <button class="vt"><div class="ch shade still" data-p="0" data-nobubble data-vb="10 20 140 160"></div><span class="nm">Ana</span><span class="cl">massa · redonda</span></button>
+        <button class="vt"><div class="ch shade still" data-p="1" data-nobubble data-vb="10 20 140 160"></div><span class="nm">Bia</span><span class="cl">queijo · fatia</span></button>
+        <button class="vt sel" aria-pressed="true"><div class="cone"></div><div class="pool"></div><span class="tagq">?</span><div class="ch still" data-p="2" data-nobubble data-vb="10 20 140 160"></div><span class="nm">Caio</span><span class="cl">forno · quente</span></button>
+        <button class="vt"><div class="ch shade still" data-p="4" data-nobubble data-vb="10 20 140 160"></div><span class="nm">Edu</span><span class="cl">molho · domingo</span></button>
+      </div>
+      <p class="hint">Seu voto: <b style="color:var(--ie-fg)">Caio</b>. Esperando Bia e Edu…</p>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>5 · Fim da rodada</figcaption><div class="dev"><div class="ient dim">
+      <div class="top"><span class="ie-eyebrow">Fim da rodada 1</span><span class="chip">Comidas</span></div>
+      <div class="center"><p class="ie-eyebrow">A palavra era</p><p style="font:800 54px/1 var(--fd);letter-spacing:-.03em;margin-top:4px;text-shadow:0 0 26px rgba(255,238,170,.3)">PIZZA</p></div>
+      <div class="h-end"><div class="ch shade still" data-p="0" data-nobubble data-vb="0 20 160 172"></div><div class="cone"></div><div class="pool"></div><div class="ch caught" data-p="2" data-imp data-nobubble data-vb="0 20 160 172"></div><div class="ch shade still" data-p="1" data-nobubble data-vb="0 20 160 172"></div></div>
+      <p class="res">Tripulantes venceram!</p>
+      <p class="hint" style="margin-top:-6px">Pegaram o Caio, e ele chutou <b style="color:var(--ie-fg)">lasanha</b>.</p>
+      <div class="score">
+        <div><span>Ana</span><span class="pl">+2</span><span class="sc">4</span></div>
+        <div><span>Bia</span><span class="pl">+2</span><span class="sc">4</span></div>
+        <div><span>Duda</span><span class="pl">+2</span><span class="sc">3</span></div>
+        <div><span>Edu</span><span class="pl">+2</span><span class="sc">3</span></div>
+        <div class="imp"><span>Caio</span><span class="pl z">+0</span><span class="sc">1</span></div>
+      </div>
+      <button class="ie-btn">Próxima rodada</button>
+    </div></div></figure>
+  </div>
+</section>
+
+<!-- ============================ 2 · SILHUETAS ============================ -->
+<section class="opt o2" id="opt-2" role="tabpanel">
+  <header class="ohead">
+    <p class="k">Variação 2 · mesma identidade</p>
+    <h2>Silhuetas<span>?</span></h2>
+    <p class="d">Mínima e tipográfica. Os jogadores são as silhuetas escuras da entrada, com iniciais. Letra grande, muito preto e o coral só onde mora a suspeita. Para o impostor, a própria silhueta se desfaz num “?” enorme.</p>
+  </header>
+  <div class="phones">
+    <figure class="ph"><figcaption>1 · Entrada</figcaption><div class="dev"><div class="ient">
+      <p class="ie-eyebrow">3 a 12 pessoas · 10 temas</p>
+      <h1>Impostor<span>?</span></h1>
+      <p class="ie-line">Todo mundo sabe a palavra. Menos um. Ele vai ter que blefar bonito.</p>
+      <div class="ie-crowd" aria-hidden="true"><i class="sil"></i><i class="sil"></i><i class="sil q"></i><i class="sil"></i><i class="sil"></i></div>
+      <div class="ie-form">
+        <label>Seu nome<input type="text" maxlength="16" placeholder="Como te chamam" autocomplete="nickname"></label>
+        <button class="ie-btn">Criar sala</button>
+        <p class="ie-or">OU</p>
+        <button class="ie-btn o">Entrar com código</button>
+      </div>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>2 · Carta: tripulante</figcaption><div class="dev"><div class="ient replay" data-replay>
+      <div class="top"><span class="ie-eyebrow">Rodada 1 de 3</span><span class="chip">Comidas</span></div>
+      <p class="s-lab" style="margin-top:40px">A palavra é</p>
+      <p class="s-huge" aria-label="PIZZA"><span>P</span><span>I</span><span>Z</span><span>Z</span><span>A</span></p>
+      <p class="s-lab">Tema: <b style="color:var(--ie-fg)">Comidas</b></p>
+      <div class="s-me"><i class="sil me"><b>D</b></i><p><b>Você sabe.</b><br>Dê dicas sem entregar demais para o impostor.</p></div>
+      <button class="ie-btn">Pronto</button>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>2 · Carta: impostor</figcaption><div class="dev"><div class="ient replay" data-replay>
+      <div class="top"><span class="ie-eyebrow">Rodada 1 de 3</span><span class="chip">Comidas</span></div>
+      <h3 class="t" style="font-size:44px;margin-top:28px">Você é o <span>impostor</span>.</h3>
+      <p class="s-lab">Tema: <b style="color:var(--ie-fg)">Comidas</b></p>
+      <div class="morph"><i class="sil"><b>D</b></i><span class="bigq">?</span></div>
+      <p class="hint" style="margin-top:18px">Finja que sabe a palavra e tente descobrir qual é.</p>
+      <button class="ie-btn">Pronto</button>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>3 · Rodada de dicas</figcaption><div class="dev"><div class="ient">
+      <div class="top"><span class="ie-eyebrow">Dicas · volta 1 de 2</span><span class="chip">Comidas</span></div>
+      <div class="s-order" aria-label="Ordem da rodada">
+        <div class="done"><i class="sil"><b>B</b></i>Bia</div>
+        <div class="done"><i class="sil"><b>C</b></i>Caio</div>
+        <div class="done"><i class="sil"><b>A</b></i>Ana</div>
+        <div class="now"><i class="sil me"><b>D</b></i>Você</div>
+        <div><i class="sil"><b>E</b></i>Edu</div>
+      </div>
+      <div class="s-clues"><div><small>Bia</small><b>queijo</b></div><div><small>Caio</small><b>forno</b></div><div><small>Ana</small><b>massa</b></div></div>
+      <div class="ie-form s-in" style="margin-top:auto">
+        <label>Sua vez · uma palavra só<input type="text" maxlength="24" placeholder="sua dica" autocomplete="off"></label>
+        <button class="ie-btn">Enviar dica</button>
+      </div>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>4 · Votação</figcaption><div class="dev"><div class="ient">
+      <div class="top"><span class="ie-eyebrow">Votação</span><span class="chip">Comidas</span></div>
+      <h3 class="t" style="font-size:44px">Quem é o impostor<span>?</span></h3>
+      <div class="svote">
+        <button class="sv"><i class="sil"><b>A</b></i><span class="nm">Ana</span><span class="cl">massa, redonda</span></button>
+        <button class="sv"><i class="sil"><b>B</b></i><span class="nm">Bia</span><span class="cl">queijo, fatia</span></button>
+        <button class="sv sel" aria-pressed="true"><i class="sil"><b>C</b></i><span class="nm">Caio</span><span class="cl">forno, quente</span></button>
+        <button class="sv"><i class="sil"><b>E</b></i><span class="nm">Edu</span><span class="cl">molho, domingo</span></button>
+      </div>
+      <p class="hint" style="margin-top:auto">Toque para marcar seu suspeito. Dá para trocar até todos votarem.</p>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>5 · Fim da rodada</figcaption><div class="dev"><div class="ient">
+      <div class="top"><span class="ie-eyebrow">Fim da rodada 1</span><span class="chip">Comidas</span></div>
+      <p class="s-lab" style="margin-top:10px">A palavra era</p>
+      <p class="s-huge" style="font-size:72px"><span>P</span><span>I</span><span>Z</span><span>Z</span><span>A</span></p>
+      <h3 class="t" style="font-size:32px">Tripulantes venceram!</h3>
+      <p class="ie-line" style="max-width:none">Pegaram o Caio, e ele chutou <b style="color:var(--ie-fg)">lasanha</b>.</p>
+      <div class="s-crowd" aria-hidden="true"><i class="sil"><b>A</b></i><i class="sil"><b>B</b></i><i class="sil q"></i><i class="sil"><b>D</b></i><i class="sil"><b>E</b></i></div>
+      <div class="score">
+        <div><span>Ana</span><span class="pl">+2</span><span class="sc">4</span></div>
+        <div><span>Bia</span><span class="pl">+2</span><span class="sc">4</span></div>
+        <div><span>Duda</span><span class="pl">+2</span><span class="sc">3</span></div>
+        <div><span>Edu</span><span class="pl">+2</span><span class="sc">3</span></div>
+        <div class="imp"><span>Caio</span><span class="pl z">+0</span><span class="sc">1</span></div>
+      </div>
+      <button class="ie-btn">Próxima rodada</button>
+    </div></div></figure>
+  </div>
+</section>
+
+<!-- ============================ 3 · NEON ============================ -->
+<section class="opt o3" id="opt-3" role="tabpanel">
+  <header class="ohead">
+    <p class="k">Variação 3 · mesma identidade</p>
+    <h2>Neon<span class="neon buzz">?</span></h2>
+    <p class="d">O mesmo preto, agora com o “?” coral aceso como um letreiro pequeno que zumbe ao ligar. Contornos finos, um grão leve. A palavra secreta acende tubo por tubo; para o impostor, o letreiro do “?” está quebrado e pisca.</p>
+  </header>
+  <div class="phones">
+    <figure class="ph"><figcaption>1 · Entrada</figcaption><div class="dev"><div class="ient">
+      <p class="ie-eyebrow">3 a 12 pessoas · 10 temas</p>
+      <h1>Impostor<span class="neon buzz">?</span></h1>
+      <p class="ie-line">Todo mundo sabe a palavra. Menos um. Ele vai ter que blefar bonito.</p>
+      <div class="ie-crowd" aria-hidden="true"><i class="sil"></i><i class="sil"></i><i class="sil out q"></i><i class="sil"></i><i class="sil"></i></div>
+      <div class="ie-form">
+        <label>Seu nome<input type="text" maxlength="16" placeholder="Como te chamam" autocomplete="nickname"></label>
+        <button class="ie-btn">Criar sala</button>
+        <p class="ie-or">OU</p>
+        <button class="ie-btn o">Entrar com código</button>
+      </div>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>2 · Carta: tripulante</figcaption><div class="dev"><div class="ient replay" data-replay>
+      <div class="top"><span class="ie-eyebrow">Rodada 1 de 3</span><span class="chip">Comidas</span></div>
+      <div class="sign tubew" style="margin-top:auto">
+        <small>A palavra é</small>
+        <span class="w neonw" aria-label="PIZZA"><span>P</span><span>I</span><span>Z</span><span>Z</span><span>A</span></span>
+        <span class="pill tubew">Tema: Comidas</span>
+      </div>
+      <div style="display:flex;justify-content:center;gap:10px;align-items:flex-end;margin-top:28px" aria-hidden="true"><i class="sil" style="--s:30px"></i><i class="sil out lit" style="--s:44px"><b>D</b></i><i class="sil" style="--s:30px"></i></div>
+      <p class="hint" style="margin-top:auto">Dê dicas sem entregar demais para o impostor.</p>
+      <button class="ie-btn">Pronto</button>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>2 · Carta: impostor</figcaption><div class="dev"><div class="ient replay" data-replay>
+      <div class="top"><span class="ie-eyebrow">Rodada 1 de 3</span><span class="chip">Comidas</span></div>
+      <div class="brokenq" style="margin-top:auto" aria-hidden="true"><svg viewBox="0 0 170 230">
+        <path class="bg" d="M40 66 Q40 22 85 22 Q130 22 130 66 Q130 96 100 112 Q85 120 85 148"/><circle class="bg" cx="85" cy="196" r="7"/>
+        <path class="tubeq a" d="M40 66 Q40 22 85 22 Q130 22 130 66"/>
+        <path class="tubeq b" d="M130 66 Q130 96 100 112 Q85 120 85 148"/>
+        <circle class="tubeq dot" cx="85" cy="196" r="7"/>
+      </svg></div>
+      <div class="center"><h3 class="t" style="font-size:38px">Você é o <span class="neon">impostor</span></h3><span class="chip tube" style="display:inline-block;margin-top:14px;color:#ffd9d2">Tema: Comidas</span></div>
+      <p class="hint" style="margin-top:auto">Finja que sabe a palavra e tente descobrir qual é.</p>
+      <button class="ie-btn">Pronto</button>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>3 · Rodada de dicas</figcaption><div class="dev"><div class="ient">
+      <div class="top"><span class="ie-eyebrow">Dicas · volta 1 de 2</span><span class="chip">Comidas</span></div>
+      <h3 class="t">Uma palavra cada.</h3>
+      <div class="n-order" aria-label="Ordem da rodada">
+        <div><i class="sil out"><b>B</b></i>Bia</div>
+        <div><i class="sil out"><b>C</b></i>Caio</div>
+        <div><i class="sil out"><b>A</b></i>Ana</div>
+        <div class="now"><i class="sil out lit" style="--s:46px"><b>D</b></i>Você</div>
+        <div><i class="sil"><b>E</b></i>Edu</div>
+      </div>
+      <div class="n-turn tubew">
+        <span class="lbl neonw">Sua vez</span>
+        <label>Uma palavra só<input type="text" maxlength="24" placeholder="Sua dica" autocomplete="off"></label>
+        <button class="ie-btn">Enviar dica</button>
+      </div>
+      <div class="n-clues"><div><span>Bia</span><b>queijo</b></div><div><span>Caio</span><b>forno</b></div><div><span>Ana</span><b>massa</b></div></div>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>4 · Votação</figcaption><div class="dev"><div class="ient">
+      <div class="top"><span class="ie-eyebrow">Votação</span><span class="chip">Comidas</span></div>
+      <h3 class="t">Quem é o impostor<span class="neon buzz">?</span></h3>
+      <p class="ie-line">Discutam e toquem num suspeito. Dá para trocar até todos votarem.</p>
+      <div class="nvote">
+        <button class="nv"><i class="sil out"><b>A</b></i><span class="nm">Ana</span><span class="cl">massa, redonda</span></button>
+        <button class="nv"><i class="sil out"><b>B</b></i><span class="nm">Bia</span><span class="cl">queijo, fatia</span></button>
+        <button class="nv sel" aria-pressed="true"><span class="vq neon buzz">?</span><i class="sil out q"></i><span class="nm">Caio</span><span class="cl">forno, quente</span></button>
+        <button class="nv"><i class="sil out"><b>E</b></i><span class="nm">Edu</span><span class="cl">molho, domingo</span></button>
+      </div>
+      <p class="hint" style="margin-top:auto">Esperando o voto de Bia e Edu…</p>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>5 · Fim da rodada</figcaption><div class="dev"><div class="ient">
+      <div class="top"><span class="ie-eyebrow">Fim da rodada 1</span><span class="chip">Comidas</span></div>
+      <p class="ie-eyebrow center" style="margin-top:10px">A palavra era</p>
+      <p class="n-word neonw">PIZZA</p>
+      <p class="n-res tubew neonw">Tripulantes venceram!</p>
+      <p class="hint">Pegaram o Caio, e ele chutou <b style="color:var(--ie-fg)">lasanha</b>.</p>
+      <div class="n-score">
+        <div><span>Ana</span><span class="pl">+2</span><span class="sc">4</span></div>
+        <div><span>Bia</span><span class="pl">+2</span><span class="sc">4</span></div>
+        <div><span>Duda</span><span class="pl">+2</span><span class="sc">3</span></div>
+        <div><span>Edu</span><span class="pl">+2</span><span class="sc">3</span></div>
+        <div class="imp"><span>Caio</span><span class="pl z">+0</span><span class="sc">1</span></div>
+      </div>
+      <button class="ie-btn" style="margin-top:auto">Próxima rodada</button>
+    </div></div></figure>
+  </div>
+</section>
+
+<script>
+/* ---------- personagens (copiado de modelos2.html) ---------- */
+const F = n => `style="fill:var(--k-${n})"`;
+const O = 'class="ol"';
+const limb = (d, c) => `<path d="${d}" class="lo"/><path d="${d}" class="li" style="stroke:var(--k-${c})"/>`;
+const legs = c => `<rect ${O} x="61" y="150" width="15" height="32" rx="6" ${F(c)}/><rect ${O} x="84" y="150" width="15" height="32" rx="6" ${F(c)}/><ellipse ${O} cx="66" cy="184" rx="13" ry="6" ${F("shoe")}/><ellipse ${O} cx="94" cy="184" rx="13" ry="6" ${F("shoe")}/>`;
+const TORSO = "M42 162 Q40 106 80 104 Q120 106 118 162 Z";
+const head = `<circle ${O} cx="80" cy="66" r="34" ${F("skin")}/>`;
+const cheeks = `<circle cx="61" cy="78" r="5" ${F("cheek")} opacity=".6"/><circle cx="99" cy="78" r="5" ${F("cheek")} opacity=".6"/>`;
+let uid = 0;
+const star = (x, y, s, d) => `<path class="twinkle" style="animation-delay:${d}s;fill:var(--k-halo)" d="M${x} ${y - s}L${x + s * .3} ${y - s * .3}L${x + s} ${y}L${x + s * .3} ${y + s * .3}L${x} ${y + s}L${x - s * .3} ${y + s * .3}L${x - s} ${y}L${x - s * .3} ${y - s * .3}Z"/>`;
+
+const CH = {
+  assassino() {
+    const id = "cl" + (uid++);
+    return `<g class="sneak">${legs("dark")}
+      <clipPath id="${id}"><path d="${TORSO}"/></clipPath>
+      <path ${O} d="${TORSO}" ${F("dark")}/>
+      <g clip-path="url(#${id})"><rect x="30" y="116" width="100" height="8" ${F("stripe")}/><rect x="30" y="132" width="100" height="8" ${F("stripe")}/><rect x="30" y="148" width="100" height="8" ${F("stripe")}/></g>
+      ${limb("M50 118 Q32 136 46 150", "dark")}<circle ${O} cx="46" cy="152" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q132 116 132 96", "dark")}
+      <polygon ${O} points="127,86 137,86 132,52" ${F("blade")}/><rect ${O} x="122" y="84" width="20" height="6" rx="3" ${F("acc")}/>
+      <circle ${O} cx="132" cy="94" r="8" ${F("skin")}/>
+      ${head}
+      <path ${O} d="M46 58 Q46 22 80 22 Q114 22 114 58 Z" ${F("dark")}/><rect ${O} x="43" y="50" width="74" height="11" rx="5" ${F("stripe")}/>
+      <rect ${O} x="45" y="61" width="70" height="17" rx="8" ${F("mask")}/>
+      <ellipse cx="67" cy="69" rx="8" ry="5.5" ${F("eye")}/><ellipse cx="93" cy="69" rx="8" ry="5.5" ${F("eye")}/>
+      <g class="eyes"><circle cx="67" cy="69" r="3.4" ${F("pupil")}/><circle cx="93" cy="69" r="3.4" ${F("pupil")}/></g>
+      <path class="line" d="M68 88 Q82 95 95 85"/>
+    </g>`;
+  },
+  detetive() {
+    return `<g class="bob">${legs("pants")}
+      <path ${O} d="M40 166 Q38 106 80 104 Q122 106 120 166 Z" ${F("coat")}/>
+      <path class="line" style="stroke:var(--ol);stroke-width:2.5px" d="M80 106 L80 164 M66 108 L80 128 L94 108"/>
+      <rect ${O} x="41" y="136" width="78" height="9" ${F("hat")}/><circle cx="72" cy="150" r="2.5" ${F("hat")}/><circle cx="72" cy="158" r="2.5" ${F("hat")}/>
+      ${limb("M50 118 Q34 136 48 152", "coat")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${head}
+      <g class="eyes"><circle cx="68" cy="68" r="4.2" ${F("pupil")}/><circle cx="92" cy="68" r="4.2" ${F("pupil")}/></g>
+      <path class="line" d="M60 56 L74 58 M86 54 Q94 50 101 54"/>
+      <path ${O} d="M64 84 Q72 77 80 83 Q88 77 96 84 Q88 90 80 86 Q72 90 64 84Z" ${F("hat")}/>
+      <ellipse ${O} cx="80" cy="40" rx="47" ry="9" ${F("hat")}/><path ${O} d="M54 40 Q53 12 80 12 Q107 12 106 40 Z" ${F("hat")}/><rect x="55" y="30" width="50" height="7" ${F("acc")}/>
+      <g class="scan">${limb("M110 120 L120 124", "coat")}<circle ${O} cx="120" cy="124" r="8" ${F("skin")}/>
+        <path d="M124 118 L136 100" style="stroke:var(--k-hat);stroke-width:7px;stroke-linecap:round"/>
+        <circle cx="146" cy="86" r="17" style="fill:rgba(220,240,255,.28)"/><circle cx="146" cy="86" r="17" style="fill:none;stroke:var(--k-acc);stroke-width:5px"/>
+        <path d="M138 80 Q142 75 148 76" style="fill:none;stroke:#fff;stroke-width:2.5px;stroke-linecap:round;opacity:.8"/></g>
+    </g>`;
+  },
+  anjo() {
+    return `<g class="bob">
+      <path ${O} class="ol flap-l" d="M54 118 Q8 92 16 142 Q34 154 58 138 Z" ${F("wing")}/>
+      <path ${O} class="ol flap-r" d="M106 118 Q152 92 144 142 Q126 154 102 138 Z" ${F("wing")}/>
+      <ellipse ${O} cx="68" cy="184" rx="11" ry="5" ${F("skin")}/><ellipse ${O} cx="92" cy="184" rx="11" ry="5" ${F("skin")}/>
+      <path ${O} d="M44 184 Q46 108 80 104 Q114 108 116 184 Z" ${F("robe")}/>
+      <path d="M70 150 Q80 156 90 150" style="fill:none;stroke:var(--k-halo);stroke-width:3px"/>
+      ${limb("M54 120 Q60 140 76 140", "robe")}${limb("M106 120 Q100 140 84 140", "robe")}<circle ${O} cx="80" cy="140" r="8" ${F("skin")}/>
+      ${head}
+      <circle ${O} cx="58" cy="44" r="10" ${F("hair")}/><circle ${O} cx="74" cy="36" r="11" ${F("hair")}/><circle ${O} cx="90" cy="36" r="11" ${F("hair")}/><circle ${O} cx="104" cy="45" r="10" ${F("hair")}/>
+      <path class="line" d="M62 68 Q68 62 74 68 M86 68 Q92 62 98 68"/><path class="line" d="M70 82 Q80 90 90 82"/>${cheeks}
+      <ellipse class="halo" cx="80" cy="16" rx="24" ry="7" style="fill:none;stroke:var(--k-halo);stroke-width:5px"/>
+      ${star(24, 70, 7, 0)}${star(140, 60, 6, .6)}${star(132, 168, 5, 1.1)}${star(22, 160, 5, .3)}
+    </g>`;
+  },
+  civil() {
+    return `<g class="bob">${legs("pj")}
+      <path ${O} d="${TORSO}" ${F("pj")}/>
+      <circle cx="62" cy="124" r="3" ${F("pjdot")}/><circle cx="96" cy="120" r="3" ${F("pjdot")}/><circle cx="80" cy="140" r="3" ${F("pjdot")}/><circle cx="58" cy="150" r="3" ${F("pjdot")}/><circle cx="102" cy="148" r="3" ${F("pjdot")}/>
+      ${limb("M50 118 Q36 136 48 152", "pj")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q124 136 112 152", "pj")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/>
+      ${head}
+      <path ${O} d="M46 56 Q58 14 122 6 Q102 30 114 56 Z" ${F("cap")}/><rect ${O} x="44" y="50" width="72" height="10" rx="5" ${F("pjdot")}/><circle ${O} cx="122" cy="7" r="7" ${F("pjdot")}/>
+      <path class="line" d="M62 70 Q68 75 74 70 M86 70 Q92 75 98 70"/><ellipse cx="80" cy="86" rx="5" ry="4" ${F("pupil")}/>${cheeks}
+      <g style="font:800 18px var(--fd);fill:var(--ink)"><text class="zzz" x="116" y="44">z</text><text class="zzz" x="128" y="28" style="animation-delay:1s;font-size:22px">z</text><text class="zzz" x="142" y="12" style="animation-delay:2s;font-size:26px">Z</text></g>
+    </g>`;
+  },
+  pessoa(shirt, hair, word, imp, i) {
+    return `<g class="bob" style="animation-delay:${i * .25}s">${legs("pants")}
+      <path ${O} d="${TORSO}" style="fill:${shirt}"/>
+      ${imp ? `<text x="80" y="138" text-anchor="middle" style="font:800 13px var(--fd);fill:#fff;letter-spacing:.02em">IMPOSTOR</text>` : ""}
+      ${limb("M50 118 Q36 136 48 152", "pants")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q124 136 112 152", "pants")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/>
+      ${head}<path ${O} d="M46 62 Q44 28 80 28 Q118 28 114 62 Q100 44 80 46 Q60 44 46 62Z" style="fill:${hair}"/>
+      ${imp ? `<g class="eyes"><circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/></g><path class="line" d="M68 88 Q74 84 80 88 Q86 92 92 88"/><path class="sweat" d="M110 56 Q114 64 110 68 Q106 64 110 56Z" style="fill:#7fd3ff"/>`
+            : `<circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/><path class="line" d="M70 84 Q80 92 90 84"/>${cheeks}`}
+      <g class="bubble" style="animation-delay:${i * .4}s"><rect ${O} x="34" y="-34" width="92" height="34" rx="12" style="fill:${imp ? "var(--acc)" : "#fff"}"/><path d="M72 -1 L80 10 L88 -1Z" style="fill:${imp ? "var(--acc)" : "#fff"}"/>
+        <text x="80" y="-11" text-anchor="middle" style="font:800 17px var(--fd);fill:${imp ? "var(--bg)" : "#151515"}">${word}</text></g>
+    </g>`;
+  }
+};
+
+/* pessoa andando (Impostor): pernas balançando, holofote só no impostor */
+const walkLegs = c => `<g class="leg"><rect ${O} x="61" y="148" width="15" height="34" rx="6" ${F(c)}/><ellipse ${O} cx="66" cy="184" rx="13" ry="6" ${F("shoe")}/></g><g class="leg leg2"><rect ${O} x="84" y="148" width="15" height="34" rx="6" ${F(c)}/><ellipse ${O} cx="94" cy="184" rx="13" ry="6" ${F("shoe")}/></g>`;
+CH.pessoa = (shirt, hair, word, imp, i) => `<g class="walk" style="animation-delay:${-i * .17}s">${walkLegs("pants")}
+  <path ${O} d="${TORSO}" style="fill:${shirt}"/>
+  ${imp ? `<text x="80" y="138" text-anchor="middle" style="font:800 10.5px var(--fd);fill:#fff">IMPOSTOR</text>` : ""}
+  <g class="arm">${limb("M50 118 Q36 136 48 152", "pants")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/></g>
+  <g class="arm arm2">${limb("M110 118 Q124 136 112 152", "pants")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/></g>
+  ${head}<path ${O} d="M46 62 Q44 28 80 28 Q118 28 114 62 Q100 44 80 46 Q60 44 46 62Z" style="fill:${hair}"/>
+  ${imp ? `<g class="eyes"><circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/></g><path class="line" d="M68 88 Q74 84 80 88 Q86 92 92 88"/><path class="sweat" d="M110 56 Q114 64 110 68 Q106 64 110 56Z" style="fill:#7fd3ff"/>`
+        : `<circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/><path class="line" d="M70 84 Q80 92 90 84"/>${cheeks}`}
+  <g class="bubble" style="animation-delay:${i * .4}s"><rect ${O} x="34" y="-34" width="92" height="34" rx="12" style="fill:${imp ? "var(--acc)" : "#fff"}"/><path d="M72 -1 L80 10 L88 -1Z" style="fill:${imp ? "var(--acc)" : "#fff"}"/>
+    <text x="80" y="-11" text-anchor="middle" style="font:800 17px var(--fd);fill:${imp ? "#fff" : "#151515"}">${word}</text></g></g>`;
+/* elenco de exemplo: Ana, Bia, Caio, Duda (você), Edu */
+const PEOPLE = [["var(--p1)", "#3a2a1e"], ["var(--p2)", "#e8b04a"], ["var(--p5)", "#1c1c1c"], ["var(--p3)", "#6b3b1f"], ["var(--p4)", "#c9673a"]];
+document.querySelectorAll("[data-p]").forEach(el => {
+  const i = +el.dataset.p, [s, h] = PEOPLE[i], imp = el.hasAttribute("data-imp");
+  let inner = CH.pessoa(s, h, el.dataset.w || "", imp, i);
+  if (el.hasAttribute("data-nobubble")) inner = inner.replace(/<g class="bubble"[\s\S]*?<\/g><\/g>$/, "</g>");
+  el.innerHTML = `<svg class="chr${el.dataset.vb ? " crop" : ""}" viewBox="${el.dataset.vb || "0 -40 160 240"}" aria-hidden="true">${inner}</svg>`;
+});
+
+/* ---------- abas ---------- */
+const tabs = [...document.querySelectorAll(".tab")];
+function show(o) {
+  tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.o === o));
+  document.querySelectorAll(".opt").forEach(s => s.classList.toggle("on", s.id === "opt-" + o));
+  try { localStorage.setItem("impostor-visual2-opt", o); } catch (e) {}
+}
+tabs.forEach(t => t.addEventListener("click", () => { show(t.dataset.o); window.scrollTo({ top: 0 }); }));
+let start = "1"; try { start = localStorage.getItem("impostor-visual2-opt") || "1"; } catch (e) {}
+show(["1", "2", "3"].includes(start) ? start : "1");
+
+/* tocar na carta repete a revelação */
+document.addEventListener("click", e => {
+  const scr = e.target.closest("[data-replay]");
+  if (!scr || e.target.closest("button,input")) return;
+  scr.replaceWith(scr.cloneNode(true));
+});
+</script>
