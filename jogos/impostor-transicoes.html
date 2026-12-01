@@ -1,0 +1,537 @@
+<title>Transições Impostor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: page chrome (title, option tabs, play/reset) beside a fixed 390x720 phone stage that JS scales to fit.
+   Inside the stage: .ient (neutral Impostor entry, own CSS block) under .home (Divertido), with .fx layer for transition pieces. */
+:root{
+  --ol:#0a0a0a;--sw:3.5px;
+  --k-skin:#f2c29b;--k-cheek:#e8907a;--k-eye:#ffffff;--k-pupil:#141414;--k-dark:#262626;--k-stripe:#e9e3d6;--k-mask:#111;
+  --k-blade:#d9dde3;--k-acc:#b11226;--k-shoe:#3a3a3a;--k-coat:#b8874f;--k-hat:#5b3a22;--k-pants:#3b4252;
+  --k-robe:#f7f3ea;--k-wing:#ffffff;--k-halo:#ffcf4a;--k-hair:#f0c35a;--k-pj:#6f9fd8;--k-pjdot:#e6f0ff;--k-cap:#4f7fc0;
+  --p1:#d0453b;--p2:#3f8f6a;--p3:#d9a13b;--p4:#4a78c2;--p5:#b11226;--acc:#b11226;
+  --fd:"Bricolage Grotesque",system-ui,sans-serif;
+  --bg:#ffd23f;--ink:#141414;--coral:#ff6b57;--teal:#1fb5a8;--navy:#24305e;--paper:#fffaf0;
+  --pg:#f3ead6;--pg-ink:#141414;--pg-mut:#5d5444;--pg-dot:rgba(20,20,20,.07);--pg-sh:#141414;
+  --s:1;color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#17140f;--pg-ink:#f4efe4;--pg-mut:#b9ad99;--pg-dot:rgba(255,255,255,.05);--pg-sh:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--pg:#17140f;--pg-ink:#f4efe4;--pg-mut:#b9ad99;--pg-dot:rgba(255,255,255,.05);--pg-sh:#000;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(var(--pg-dot) 1.5px,transparent 2px) 0 0/18px 18px,var(--pg);color:var(--pg-ink);font-family:"DM Sans",system-ui,sans-serif;font-size:16px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
+h1,h2,p{margin:0}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #ff6b57;outline-offset:3px}
+svg{overflow:visible}
+
+/* ---------- page chrome ---------- */
+.app{max-width:1040px;margin:0 auto;padding:18px 0 40px;display:grid;gap:18px}
+@media(min-width:900px){.app{grid-template-columns:minmax(0,1fr) 406px;gap:56px;align-items:center;min-height:100vh;padding-block:28px}}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.eyebrow{font:800 .78rem var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--pg-mut)}
+.side h1{font:800 clamp(1.7rem,6vw,3rem)/1 var(--fd);letter-spacing:-.02em}
+.side .intro{color:var(--pg-mut);max-width:44ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{min-height:46px;padding:0 14px;border:3px solid #141414;border-radius:12px;background:#fffaf0;color:#141414;font:800 .95rem var(--fd);box-shadow:3px 3px 0 var(--pg-sh);transition:transform .1s,box-shadow .1s}
+.tab:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pg-sh)}
+.tab[aria-pressed="true"]{background:#24305e;color:#fff}
+.desc{min-height:3em;color:var(--pg-ink);max-width:46ch}
+.desc b{font-family:var(--fd)}
+.desc .dur{display:inline-block;margin-left:6px;padding:1px 8px;border:2px solid currentColor;border-radius:999px;font:700 .78rem var(--fd);vertical-align:2px}
+.actions{display:flex;gap:10px}
+.play,.again{min-height:56px;border:3px solid #141414;border-radius:14px;font:800 1.12rem var(--fd);box-shadow:5px 5px 0 var(--pg-sh);transition:transform .1s,box-shadow .1s}
+.play{flex:1;background:#ff6b57;color:#fff;max-width:300px}
+.again{padding:0 20px;background:#fffaf0;color:#141414}
+.play:active,.again:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--pg-sh)}
+.hint{font-size:.85rem;color:var(--pg-mut)}
+
+.stagecol{display:flex;justify-content:center;min-width:0}
+.fit{position:relative;width:calc(406px * var(--s));height:calc(736px * var(--s));flex:none}
+.phone{position:absolute;left:0;top:0;width:406px;height:736px;padding:8px;border-radius:48px;background:#141414;transform:scale(var(--s));transform-origin:0 0;box-shadow:0 2px 0 3px #3a3a3a inset,10px 12px 0 rgba(0,0,0,.18)}
+.screen{position:relative;width:390px;height:720px;border-radius:40px;overflow:hidden;background:#121216;isolation:isolate;contain:paint}
+
+
+/* ---------- stage layers / states ---------- */
+.home,.ient{position:absolute;inset:0}
+.ient{z-index:1}.home{z-index:2}
+.fx{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.screen[data-state="home"] .ient{visibility:hidden}
+.screen[data-state="end"] .home{visibility:hidden}
+.screen[data-state="playing"] .home{pointer-events:none}
+
+/* ---------- HOME · Divertido (as in index.html homeView) ---------- */
+.home{--fink:#141414;--fbg:#ffd23f;--ink:#141414;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;padding:26px 18px 14px;display:flex;flex-direction:column}
+.home .logo{display:flex;flex-wrap:wrap;gap:6px}
+.home .logo span{font:800 38px/1 var(--fd);padding:3px 11px 6px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--paper);animation:wob 3s ease-in-out infinite}
+.home .logo span:nth-child(1){rotate:-3deg;background:var(--coral);color:#fff}
+.home .logo span:nth-child(2){rotate:2deg;animation-delay:.3s}
+.home .logo span:nth-child(3){rotate:-1.5deg;background:var(--teal);color:#fff;animation-delay:.6s}
+@keyframes wob{50%{translate:0 -4px}}
+.home .say{font-size:14.5px;font-weight:500;max-width:32ch;margin-top:12px}
+.home .pickt{font:800 20px var(--fd);margin:14px 0 10px}
+.gcard{margin-bottom:8px}
+.gcard .swipe{border-radius:22px;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);overflow:hidden}
+.spanel{padding:14px 16px;display:flex;flex-direction:column;gap:7px;color:#fff}
+.g-cidade .spanel{background:var(--navy)}
+.g-impostor .spanel{background:var(--coral);cursor:pointer;touch-action:manipulation}
+.home .pill{align-self:flex-start;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-weight:700;font-size:12px}
+.spanel h2{font:800 30px/1 var(--fd)}
+.spanel .row{display:flex;justify-content:center;align-items:flex-end;margin-top:2px}
+.g-cidade .row .ch{width:17%;margin:0 -2px}
+.g-impostor .row .ch{width:19.5%;margin:0 -3px}
+.spanel .row svg{width:100%;height:auto;display:block}
+.home .play{align-self:stretch;min-height:46px;font:800 16px var(--fd);border:3px solid var(--ink);border-radius:14px;background:var(--fbg);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.home .play:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.home .hint{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding-inline:4px;font-weight:700;font-size:12.5px;color:var(--ink)}
+.home .hint .hand{display:inline-block;animation:swipe 1.6s ease-in-out infinite}
+@keyframes swipe{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+.home .dots{display:flex;gap:5px}
+.home .dots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink)}
+.home .dots i.on{background:var(--ink);width:20px;border-radius:6px}
+
+/* ---------- END · Impostor entry (neutral placeholder: restyle freely, nothing else depends on it) ---------- */
+.ient{--ie-bg:#121216;--ie-fg:#f4f1ea;--ie-mut:#9b97a3;--ie-acc:#ff6b57;--ie-line:#2c2b33;
+  background:radial-gradient(90% 55% at 50% 0%,#24222c,transparent 70%),radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.5px) 0 0/14px 14px,var(--ie-bg);
+  color:var(--ie-fg);font-family:"DM Sans",sans-serif;padding:44px 24px 26px;display:flex;flex-direction:column;gap:14px}
+.ient .ie-eyebrow{font:700 12px "Space Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ie-mut)}
+.ient h1{font:800 58px/.95 var(--fd);letter-spacing:-.03em}
+.ient h1 span{color:var(--ie-acc)}
+.ient .ie-line{color:var(--ie-mut);font-size:16px;max-width:26ch}
+.ient .ie-crowd{display:flex;gap:10px;align-items:end;margin:34px 0 4px}
+.ient .ie-crowd i{position:relative;width:38px;height:54px;border-radius:19px 19px 8px 8px;background:#2a2932}
+.ient .ie-crowd i::before{content:"";position:absolute;left:50%;top:-24px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:inherit}
+.ient .ie-crowd i.q{background:var(--ie-acc)}
+.ient .ie-crowd i.q::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:800 26px var(--fd);color:var(--ie-bg)}
+.ient .ie-form{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.ient label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13px;color:var(--ie-mut)}
+.ient input{min-height:52px;border-radius:12px;border:1.5px solid var(--ie-line);background:#1b1a21;color:var(--ie-fg);padding:0 14px;font:500 16px "DM Sans",sans-serif}
+.ient .ie-btn{min-height:54px;border-radius:12px;border:0;background:var(--ie-fg);color:var(--ie-bg);font:800 17px var(--fd)}
+.ient .ie-btn.o{background:transparent;color:var(--ie-fg);border:1.5px solid #4a4853}
+.ient .ie-or{text-align:center;font-size:12px;color:var(--ie-mut);letter-spacing:.1em}
+
+/* ---------- characters (copied from modelos2.html) ---------- */
+/* personagens compartilhados (Noite Carmesim) */
+svg.chr{overflow:visible}
+.ol{stroke:var(--ol);stroke-width:var(--sw);stroke-linejoin:round}
+.line{fill:none;stroke:var(--k-pupil);stroke-width:3px;stroke-linecap:round}
+.lo{fill:none;stroke:var(--ol);stroke-width:calc(14px + var(--sw) * 2);stroke-linecap:round}
+.li{fill:none;stroke-width:14px;stroke-linecap:round}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.sneak{animation:sneak 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sneak{25%{transform:translateX(-5px) rotate(-3deg)}75%{transform:translateX(5px) rotate(3deg)}}
+.eyes{animation:look 3.2s ease-in-out infinite}
+@keyframes look{0%,20%{transform:translateX(0)}30%,50%{transform:translateX(-3px)}60%,80%{transform:translateX(3px)}}
+.flap-l{animation:flapl 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 30%}
+.flap-r{animation:flapr 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 30%}
+@keyframes flapl{50%{transform:rotate(16deg)}}
+@keyframes flapr{50%{transform:rotate(-16deg)}}
+.halo{animation:halo 2s ease-in-out infinite}
+@keyframes halo{50%{transform:translateY(-5px)}}
+.twinkle{animation:twk 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes twk{50%{transform:scale(.3);opacity:.3}}
+.scan{animation:scan 2.8s ease-in-out infinite;transform-box:view-box;transform-origin:120px 124px}
+@keyframes scan{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-22deg)}}
+.zzz{animation:zz 3s ease-in infinite;opacity:0}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-22px)}}
+.flame{animation:flame .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flame{to{transform:scale(.85,1.12) rotate(4deg)}}
+.sweat{animation:swt 1.6s ease-in infinite}
+@keyframes swt{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+.bubble{animation:bub 3s ease-in-out infinite}
+@keyframes bub{50%{transform:translateY(-3px)}}
+.walk{animation:wbob .45s ease-in-out infinite alternate}
+@keyframes wbob{to{transform:translateY(-3px)}}
+.leg{animation:leg .45s ease-in-out infinite alternate;transform-box:view-box;transform-origin:68px 150px}
+.leg2{animation-direction:alternate-reverse;transform-origin:92px 150px}
+@keyframes leg{from{transform:rotate(12deg)}to{transform:rotate(-12deg)}}
+.arm{animation:arm .45s ease-in-out infinite alternate-reverse;transform-box:view-box;transform-origin:50px 118px}
+.arm2{animation-direction:alternate;transform-origin:110px 118px}
+@keyframes arm{from{transform:rotate(10deg)}to{transform:rotate(-10deg)}}
+
+/* ---------- transition pieces ---------- */
+.fx>*{position:absolute;left:0;top:0}
+.flash{inset:0;background:#fff;opacity:0}
+/* bolha */
+.bb{display:grid;place-items:center;background:#b11226;border:2px solid #0a0a0a;border-radius:7px;color:#fff;font:800 9px/1 var(--fd);transform-origin:50% 100%;will-change:transform}
+.bb::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-5px;border:5px solid transparent;border-top-color:#b11226;border-bottom:0}
+.burstsvg{width:390px;height:720px}
+.burstsvg polygon{fill:#b11226;stroke:#0a0a0a;stroke-width:5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pa{font:800 64px/1 var(--fd);color:#ffd23f;-webkit-text-stroke:3px #141414;paint-order:stroke fill;opacity:0;white-space:nowrap}
+.conf{width:14px;height:9px;border:2px solid #141414;border-radius:2px;opacity:0}
+/* holofote */
+@property --sx{syntax:"<length>";inherits:false;initial-value:195px}
+@property --sy{syntax:"<length>";inherits:false;initial-value:520px}
+@property --sr{syntax:"<length>";inherits:false;initial-value:0px}
+.dark{inset:0;width:390px;height:720px;opacity:0;background:radial-gradient(circle at var(--sx) var(--sy),rgba(255,238,170,.16) 0,rgba(255,238,170,.12) calc(var(--sr) - 4px),rgba(6,6,14,.9) calc(var(--sr) + 5px),rgba(6,6,14,.9))}
+.beam{width:390px;height:720px;opacity:0}
+.beam polygon{fill:rgba(255,240,190,.12)}
+.lamp{width:70px;height:34px;margin-left:160px;margin-top:-6px;background:#2a2932;border:3px solid #0a0a0a;border-radius:0 0 30px 30px;opacity:0}
+.excl{width:46px;height:46px;border-radius:50%;background:#ffd23f;border:3px solid #141414;box-shadow:3px 3px 0 #141414;display:grid;place-items:center;font:800 30px/1 var(--fd);color:#141414;opacity:0}
+.halo2{border-radius:50%;border:6px solid rgba(255,236,170,.9);box-shadow:0 0 30px rgba(255,236,170,.7),inset 0 0 20px rgba(255,236,170,.5);opacity:0}
+/* letreiro */
+.flapboard{background:#0c0c10;inset:0;width:390px;height:720px;display:grid;grid-template-columns:repeat(8,1fr);grid-auto-rows:1fr;gap:4px;padding:4px;perspective:900px}
+.tile{position:relative;background:linear-gradient(#26252c 0 49%,#0c0c10 49% 51%,#1f1e25 51%);border-radius:5px;box-shadow:inset 0 0 0 2px #0a0a0a;display:grid;place-items:center;color:#f4f1ea;font:800 34px/1 var(--fd);transform-origin:50% 50%;backface-visibility:hidden;will-change:transform}
+.tile.hot{color:#ffd23f}
+.tile.imp{background:linear-gradient(#ff6b57 0 49%,#8a2a1e 49% 51%,#f05a46 51%);color:#fff}
+.tile b{display:block;font:inherit;transform-origin:50% 50%}
+</style>
+
+<div class="app">
+  <div class="side">
+    <p class="eyebrow">Noite de Jogos · protótipo</p>
+    <h1>Entrando no Impostor</h1>
+    <p class="intro">Três transições curtas da tela inicial para a entrada do Impostor. Escolha uma e toque em “Ver transição” ou no card do jogo.</p>
+    <div class="tabs" role="group" aria-label="Opção de transição">
+      <button class="tab" data-t="bolha" aria-pressed="true">1 · Bolha estoura</button>
+      <button class="tab" data-t="holofote" aria-pressed="false">2 · Holofote</button>
+      <button class="tab" data-t="letreiro" aria-pressed="false">3 · Letreiro</button>
+    </div>
+    <p class="desc" id="desc" aria-live="polite"></p>
+    <div class="actions"><button class="play" id="play">Ver transição</button><button class="again" id="again">Repetir</button></div>
+  </div>
+
+  <div class="stagecol"><div class="fit"><div class="phone"><div class="screen" id="screen" data-state="home">
+    <div class="ient" id="end">
+      <p class="ie-eyebrow">3 a 12 pessoas · 10 temas</p>
+      <h1>Impostor<span>?</span></h1>
+      <p class="ie-line">Todo mundo sabe a palavra. Menos um. Ele vai ter que blefar bonito.</p>
+      <div class="ie-crowd" aria-hidden="true"><i></i><i></i><i class="q"></i><i></i><i></i></div>
+      <div class="ie-form">
+        <label>Seu nome<input type="text" maxlength="16" placeholder="Como te chamam" autocomplete="nickname"></label>
+        <button class="ie-btn">Criar sala</button>
+        <p class="ie-or">OU</p>
+        <button class="ie-btn o">Entrar com código</button>
+      </div>
+    </div>
+
+    <div class="home" id="home">
+      <div class="logo"><span>Noite</span><span>de</span><span>Jogos</span></div>
+      <p class="say">Junta a galera, cada um pega o celular, e bora descobrir quem está mentindo.</p>
+      <h2 class="pickt">Escolha o jogo</h2>
+      <div class="gcard g-cidade"><div class="swipe"><div class="spanel"><span class="pill">🌙 5 a 20 pessoas · com narrador</span><h2>Cidade Dorme</h2>
+        <div class="row" id="rowc"></div><button class="play" tabindex="-1">Jogar Cidade Dorme</button></div></div></div>
+      <div class="gcard g-impostor"><div class="swipe"><div class="spanel" id="impcard" role="button" tabindex="0" aria-label="Jogar Impostor (ver transição)"><span class="pill">🎭 3 a 12 pessoas · 10 temas</span><h2>Impostor</h2>
+        <div class="row" id="party"></div><button class="play" tabindex="-1">Jogar Impostor</button></div></div>
+        <div class="hint"><span><span class="hand" aria-hidden="true">👉</span> Arraste para a direita para ver como se joga</span><span class="dots" aria-hidden="true"><i></i><i class="on"></i></span></div></div>
+    </div>
+    <div class="fx" id="fx"></div>
+  </div></div></div></div>
+</div>
+
+<script>
+const F = n => `style="fill:var(--k-${n})"`;
+const O = 'class="ol"';
+const limb = (d, c) => `<path d="${d}" class="lo"/><path d="${d}" class="li" style="stroke:var(--k-${c})"/>`;
+const legs = c => `<rect ${O} x="61" y="150" width="15" height="32" rx="6" ${F(c)}/><rect ${O} x="84" y="150" width="15" height="32" rx="6" ${F(c)}/><ellipse ${O} cx="66" cy="184" rx="13" ry="6" ${F("shoe")}/><ellipse ${O} cx="94" cy="184" rx="13" ry="6" ${F("shoe")}/>`;
+const TORSO = "M42 162 Q40 106 80 104 Q120 106 118 162 Z";
+const head = `<circle ${O} cx="80" cy="66" r="34" ${F("skin")}/>`;
+const cheeks = `<circle cx="61" cy="78" r="5" ${F("cheek")} opacity=".6"/><circle cx="99" cy="78" r="5" ${F("cheek")} opacity=".6"/>`;
+let uid = 0;
+const star = (x, y, s, d) => `<path class="twinkle" style="animation-delay:${d}s;fill:var(--k-halo)" d="M${x} ${y - s}L${x + s * .3} ${y - s * .3}L${x + s} ${y}L${x + s * .3} ${y + s * .3}L${x} ${y + s}L${x - s * .3} ${y + s * .3}L${x - s} ${y}L${x - s * .3} ${y - s * .3}Z"/>`;
+
+const CH = {
+  assassino() {
+    const id = "cl" + (uid++);
+    return `<g class="sneak">${legs("dark")}
+      <clipPath id="${id}"><path d="${TORSO}"/></clipPath>
+      <path ${O} d="${TORSO}" ${F("dark")}/>
+      <g clip-path="url(#${id})"><rect x="30" y="116" width="100" height="8" ${F("stripe")}/><rect x="30" y="132" width="100" height="8" ${F("stripe")}/><rect x="30" y="148" width="100" height="8" ${F("stripe")}/></g>
+      ${limb("M50 118 Q32 136 46 150", "dark")}<circle ${O} cx="46" cy="152" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q132 116 132 96", "dark")}
+      <polygon ${O} points="127,86 137,86 132,52" ${F("blade")}/><rect ${O} x="122" y="84" width="20" height="6" rx="3" ${F("acc")}/>
+      <circle ${O} cx="132" cy="94" r="8" ${F("skin")}/>
+      ${head}
+      <path ${O} d="M46 58 Q46 22 80 22 Q114 22 114 58 Z" ${F("dark")}/><rect ${O} x="43" y="50" width="74" height="11" rx="5" ${F("stripe")}/>
+      <rect ${O} x="45" y="61" width="70" height="17" rx="8" ${F("mask")}/>
+      <ellipse cx="67" cy="69" rx="8" ry="5.5" ${F("eye")}/><ellipse cx="93" cy="69" rx="8" ry="5.5" ${F("eye")}/>
+      <g class="eyes"><circle cx="67" cy="69" r="3.4" ${F("pupil")}/><circle cx="93" cy="69" r="3.4" ${F("pupil")}/></g>
+      <path class="line" d="M68 88 Q82 95 95 85"/>
+    </g>`;
+  },
+  detetive() {
+    return `<g class="bob">${legs("pants")}
+      <path ${O} d="M40 166 Q38 106 80 104 Q122 106 120 166 Z" ${F("coat")}/>
+      <path class="line" style="stroke:var(--ol);stroke-width:2.5px" d="M80 106 L80 164 M66 108 L80 128 L94 108"/>
+      <rect ${O} x="41" y="136" width="78" height="9" ${F("hat")}/><circle cx="72" cy="150" r="2.5" ${F("hat")}/><circle cx="72" cy="158" r="2.5" ${F("hat")}/>
+      ${limb("M50 118 Q34 136 48 152", "coat")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${head}
+      <g class="eyes"><circle cx="68" cy="68" r="4.2" ${F("pupil")}/><circle cx="92" cy="68" r="4.2" ${F("pupil")}/></g>
+      <path class="line" d="M60 56 L74 58 M86 54 Q94 50 101 54"/>
+      <path ${O} d="M64 84 Q72 77 80 83 Q88 77 96 84 Q88 90 80 86 Q72 90 64 84Z" ${F("hat")}/>
+      <ellipse ${O} cx="80" cy="40" rx="47" ry="9" ${F("hat")}/><path ${O} d="M54 40 Q53 12 80 12 Q107 12 106 40 Z" ${F("hat")}/><rect x="55" y="30" width="50" height="7" ${F("acc")}/>
+      <g class="scan">${limb("M110 120 L120 124", "coat")}<circle ${O} cx="120" cy="124" r="8" ${F("skin")}/>
+        <path d="M124 118 L136 100" style="stroke:var(--k-hat);stroke-width:7px;stroke-linecap:round"/>
+        <circle cx="146" cy="86" r="17" style="fill:rgba(220,240,255,.28)"/><circle cx="146" cy="86" r="17" style="fill:none;stroke:var(--k-acc);stroke-width:5px"/>
+        <path d="M138 80 Q142 75 148 76" style="fill:none;stroke:#fff;stroke-width:2.5px;stroke-linecap:round;opacity:.8"/></g>
+    </g>`;
+  },
+  anjo() {
+    return `<g class="bob">
+      <path ${O} class="ol flap-l" d="M54 118 Q8 92 16 142 Q34 154 58 138 Z" ${F("wing")}/>
+      <path ${O} class="ol flap-r" d="M106 118 Q152 92 144 142 Q126 154 102 138 Z" ${F("wing")}/>
+      <ellipse ${O} cx="68" cy="184" rx="11" ry="5" ${F("skin")}/><ellipse ${O} cx="92" cy="184" rx="11" ry="5" ${F("skin")}/>
+      <path ${O} d="M44 184 Q46 108 80 104 Q114 108 116 184 Z" ${F("robe")}/>
+      <path d="M70 150 Q80 156 90 150" style="fill:none;stroke:var(--k-halo);stroke-width:3px"/>
+      ${limb("M54 120 Q60 140 76 140", "robe")}${limb("M106 120 Q100 140 84 140", "robe")}<circle ${O} cx="80" cy="140" r="8" ${F("skin")}/>
+      ${head}
+      <circle ${O} cx="58" cy="44" r="10" ${F("hair")}/><circle ${O} cx="74" cy="36" r="11" ${F("hair")}/><circle ${O} cx="90" cy="36" r="11" ${F("hair")}/><circle ${O} cx="104" cy="45" r="10" ${F("hair")}/>
+      <path class="line" d="M62 68 Q68 62 74 68 M86 68 Q92 62 98 68"/><path class="line" d="M70 82 Q80 90 90 82"/>${cheeks}
+      <ellipse class="halo" cx="80" cy="16" rx="24" ry="7" style="fill:none;stroke:var(--k-halo);stroke-width:5px"/>
+      ${star(24, 70, 7, 0)}${star(140, 60, 6, .6)}${star(132, 168, 5, 1.1)}${star(22, 160, 5, .3)}
+    </g>`;
+  },
+  civil() {
+    return `<g class="bob">${legs("pj")}
+      <path ${O} d="${TORSO}" ${F("pj")}/>
+      <circle cx="62" cy="124" r="3" ${F("pjdot")}/><circle cx="96" cy="120" r="3" ${F("pjdot")}/><circle cx="80" cy="140" r="3" ${F("pjdot")}/><circle cx="58" cy="150" r="3" ${F("pjdot")}/><circle cx="102" cy="148" r="3" ${F("pjdot")}/>
+      ${limb("M50 118 Q36 136 48 152", "pj")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q124 136 112 152", "pj")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/>
+      ${head}
+      <path ${O} d="M46 56 Q58 14 122 6 Q102 30 114 56 Z" ${F("cap")}/><rect ${O} x="44" y="50" width="72" height="10" rx="5" ${F("pjdot")}/><circle ${O} cx="122" cy="7" r="7" ${F("pjdot")}/>
+      <path class="line" d="M62 70 Q68 75 74 70 M86 70 Q92 75 98 70"/><ellipse cx="80" cy="86" rx="5" ry="4" ${F("pupil")}/>${cheeks}
+      <g style="font:800 18px var(--fd);fill:var(--ink)"><text class="zzz" x="116" y="44">z</text><text class="zzz" x="128" y="28" style="animation-delay:1s;font-size:22px">z</text><text class="zzz" x="142" y="12" style="animation-delay:2s;font-size:26px">Z</text></g>
+    </g>`;
+  },
+  pessoa(shirt, hair, word, imp, i) {
+    return `<g class="bob" style="animation-delay:${i * .25}s">${legs("pants")}
+      <path ${O} d="${TORSO}" style="fill:${shirt}"/>
+      ${imp ? `<text x="80" y="138" text-anchor="middle" style="font:800 13px var(--fd);fill:#fff;letter-spacing:.02em">IMPOSTOR</text>` : ""}
+      ${limb("M50 118 Q36 136 48 152", "pants")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q124 136 112 152", "pants")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/>
+      ${head}<path ${O} d="M46 62 Q44 28 80 28 Q118 28 114 62 Q100 44 80 46 Q60 44 46 62Z" style="fill:${hair}"/>
+      ${imp ? `<g class="eyes"><circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/></g><path class="line" d="M68 88 Q74 84 80 88 Q86 92 92 88"/><path class="sweat" d="M110 56 Q114 64 110 68 Q106 64 110 56Z" style="fill:#7fd3ff"/>`
+            : `<circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/><path class="line" d="M70 84 Q80 92 90 84"/>${cheeks}`}
+      <g class="bubble" style="animation-delay:${i * .4}s"><rect ${O} x="34" y="-34" width="92" height="34" rx="12" style="fill:${imp ? "var(--acc)" : "#fff"}"/><path d="M72 -1 L80 10 L88 -1Z" style="fill:${imp ? "var(--acc)" : "#fff"}"/>
+        <text x="80" y="-11" text-anchor="middle" style="font:800 17px var(--fd);fill:${imp ? "var(--bg)" : "#151515"}">${word}</text></g>
+    </g>`;
+  }
+};
+
+/* pessoa andando (Impostor): pernas balançando, holofote só no impostor */
+const walkLegs = c => `<g class="leg"><rect ${O} x="61" y="148" width="15" height="34" rx="6" ${F(c)}/><ellipse ${O} cx="66" cy="184" rx="13" ry="6" ${F("shoe")}/></g><g class="leg leg2"><rect ${O} x="84" y="148" width="15" height="34" rx="6" ${F(c)}/><ellipse ${O} cx="94" cy="184" rx="13" ry="6" ${F("shoe")}/></g>`;
+CH.pessoa = (shirt, hair, word, imp, i) => `<g class="walk" style="animation-delay:${-i * .17}s">${walkLegs("pants")}
+  <path ${O} d="${TORSO}" style="fill:${shirt}"/>
+  ${imp ? `<text x="80" y="138" text-anchor="middle" style="font:800 10.5px var(--fd);fill:#fff">IMPOSTOR</text>` : ""}
+  <g class="arm">${limb("M50 118 Q36 136 48 152", "pants")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/></g>
+  <g class="arm arm2">${limb("M110 118 Q124 136 112 152", "pants")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/></g>
+  ${head}<path ${O} d="M46 62 Q44 28 80 28 Q118 28 114 62 Q100 44 80 46 Q60 44 46 62Z" style="fill:${hair}"/>
+  ${imp ? `<g class="eyes"><circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/></g><path class="line" d="M68 88 Q74 84 80 88 Q86 92 92 88"/><path class="sweat" d="M110 56 Q114 64 110 68 Q106 64 110 56Z" style="fill:#7fd3ff"/>`
+        : `<circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/><path class="line" d="M70 84 Q80 92 90 84"/>${cheeks}`}
+  <g class="bubble" style="animation-delay:${i * .4}s"><rect ${O} x="34" y="-34" width="92" height="34" rx="12" style="fill:${imp ? "var(--acc)" : "#fff"}"/><path d="M72 -1 L80 10 L88 -1Z" style="fill:${imp ? "var(--acc)" : "#fff"}"/>
+    <text x="80" y="-11" text-anchor="middle" style="font:800 17px var(--fd);fill:${imp ? "#fff" : "#151515"}">${word}</text></g></g>`;
+const chr = (inner, vb = "0 0 160 200") => `<svg class="chr" viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
+
+/* ================= página ================= */
+const $ = s => document.querySelector(s);
+const screen = $("#screen"), home = $("#home"), end = $("#end"), fx = $("#fx");
+const W = 390, H = 720;
+
+const PEOPLE_F = [["var(--p1)", "#3a2a1e"], ["var(--p2)", "#e8b04a"], ["var(--p5)", "#1c1c1c"], ["var(--p3)", "#6b3b1f"], ["var(--p4)", "#c9673a"]];
+$("#party").innerHTML = PEOPLE_F.map(([sh, h], i) => `<div class="ch">${chr(CH.pessoa(sh, h, i === 2 ? "???" : "PIZZA", i === 2, i), "0 -40 160 240")}</div>`).join("");
+$("#rowc").innerHTML = ["assassino", "detetive", "anjo", "civil"].map(k => `<div class="ch">${chr(CH[k]())}</div>`).join("");
+
+function fit() {
+  const avail = $(".app").clientWidth;
+  let s = Math.min(1, avail / 406);
+  if (innerWidth >= 900) s = Math.min(s, Math.max(.62, (innerHeight - 56) / 736));
+  document.documentElement.style.setProperty("--s", s.toFixed(4));
+}
+addEventListener("resize", fit);
+fit();
+
+/* stage coordinates (unscaled 390x720) of an element */
+const rel = n => { const a = n.getBoundingClientRect(), b = screen.getBoundingClientRect(), s = b.width / W; return { x: (a.left - b.left) / s, y: (a.top - b.top) / s, w: a.width / s, h: a.height / s }; };
+const people = () => [...document.querySelectorAll("#party .ch")];
+
+/* ================= motor ================= */
+let anims = [], timers = [], token = 0;
+const A = (el, kf, opt) => { const a = el.animate(kf, { fill: "both", ...opt }); anims.push(a); return a; };
+const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+const el = (cls, html = "", parent = fx) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; parent.append(d); return d; };
+const done = () => Promise.all(anims.map(a => a.finished));
+const shake = (delay, amp = 6, duration = 260) => A(screen, [{ transform: "none" }, { transform: `translate(${-amp}px,${amp * .6}px)` }, { transform: `translate(${amp * .8}px,${-amp * .5}px)` }, { transform: `translate(${-amp * .4}px,${amp * .3}px)` }, { transform: "none" }], { delay, duration, fill: "none" });
+const starPoly = (cx, cy, r, n = 12, k = .62) => "polygon(" + Array.from({ length: n * 2 }, (_, i) => { const a = Math.PI * i / n - Math.PI / 2, rr = i % 2 ? r * k : r; return `${(cx + rr * Math.cos(a)).toFixed(1)}px ${(cy + rr * Math.sin(a)).toFixed(1)}px`; }).join(",") + ")";
+
+function reset() {
+  token++;
+  anims.forEach(a => a.cancel()); anims = [];
+  timers.forEach(clearTimeout); timers = [];
+  fx.innerHTML = ""; screen.querySelectorAll(".fxtop").forEach(n => n.remove());
+  home.style.cssText = ""; end.style.cssText = "";
+  screen.dataset.state = "home";
+}
+async function play() {
+  reset();
+  const my = token;
+  screen.dataset.state = "playing";
+  try { await T[current].run(my); } catch { return; }
+  if (my !== token) return;
+  screen.dataset.state = "end";
+  anims.forEach(a => a.cancel()); anims = [];
+  fx.innerHTML = ""; screen.querySelectorAll(".fxtop").forEach(n => n.remove());
+  home.style.cssText = ""; end.style.cssText = "";
+}
+
+/* ================= transições ================= */
+const T = {
+  bolha: {
+    name: "Bolha estoura", dur: "1,4 s",
+    desc: "Os balões de PIZZA somem um a um; o “???” do impostor incha, treme e estoura com um PÁ!, e a explosão vermelha abre a tela do Impostor.",
+    run() {
+      const ps = people();
+      const bubbles = ps.map(p => p.querySelector(".bubble"));
+      const B = rel(bubbles[2]);
+      const cx = B.x + B.w / 2, cy = B.y + B.h / 2;
+      end.style.zIndex = 6;
+      const top = document.createElement("div"); top.className = "fx fxtop"; top.style.zIndex = 7; screen.append(top);
+      // the other four bubbles pop away
+      [0, 1, 3, 4].forEach((i, k) => {
+        const b = bubbles[i]; b.style.transformBox = "fill-box"; b.style.transformOrigin = "50% 100%";
+        A(b, [{ transform: "scale(1)" }, { transform: "scale(1.3)", offset: .45 }, { transform: "scale(0)" }], { delay: k * 70, duration: 260, easing: "ease-in" });
+      });
+      A(bubbles[2], [{ opacity: 1 }, { opacity: 0 }], { duration: 10 });
+      // inflating copy of the impostor's bubble, drawn above the card
+      const bb = el("bb", "???");
+      Object.assign(bb.style, { left: B.x + "px", top: B.y + "px", width: B.w + "px", height: B.h - B.h * .22 + "px" });
+      A(bb, [
+        { transform: "scale(1)", opacity: 1, easing: "ease-out" },
+        { transform: "scale(2.6,2.2) rotate(-3deg)", offset: .2, easing: "ease-in-out" },
+        { transform: "scale(2.3,2.6) rotate(3deg)", offset: .32 },
+        { transform: "scale(4.2,3.7) rotate(-4deg)", offset: .5 },
+        { transform: "scale(3.8,4.4) rotate(4deg)", offset: .62 },
+        { transform: "scale(6,5.3) rotate(-5deg)", offset: .78 },
+        { transform: "scale(5.6,6.2) rotate(5deg)", offset: .86 },
+        { transform: "scale(7.2,6.8) rotate(-2deg)", opacity: 1, offset: .97 },
+        { transform: "scale(9,9)", opacity: 0 }
+      ], { delay: 120, duration: 700 });
+      A(ps[2], [{ transform: "none" }, { transform: "translateX(-2px) rotate(-3deg)" }, { transform: "translateX(2px) rotate(3deg)" }, { transform: "none" }], { delay: 300, duration: 120, iterations: 4, fill: "none" });
+      // POP
+      const POP = 820, D = 1400, f = POP / D;
+      const sv = el("burstsvg", `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><polygon points=""/></svg>`);
+      const poly = sv.querySelector("polygon");
+      const pts = r => starPoly(cx, cy, r).slice(8, -1).replace(/px/g, "");
+      poly.setAttribute("points", pts(10));
+      poly.style.transformOrigin = `${cx}px ${cy}px`;
+      A(poly, [{ transform: "scale(0)" }, { transform: "scale(0)", offset: f, easing: "cubic-bezier(.2,.7,.3,1)" }, { transform: "scale(130)" }], { duration: D });
+      A(end, [{ clipPath: starPoly(cx, cy, 0) }, { clipPath: starPoly(cx, cy, 0), offset: f + .05, easing: "cubic-bezier(.3,.6,.3,1)" }, { clipPath: starPoly(cx, cy, 1250) }], { duration: D });
+      const fl = el("flash", "", top);
+      A(fl, [{ opacity: 0 }, { opacity: .8, offset: .2 }, { opacity: 0 }], { delay: POP, duration: 220 });
+      const pa = el("pa", "PÁ!", top);
+      A(pa, [{ transform: `translate(${cx - 58}px,${cy - 40}px) scale(.2) rotate(-14deg)`, opacity: 1 }, { transform: `translate(${cx - 58}px,${cy - 40}px) scale(1.25) rotate(-6deg)`, opacity: 1, offset: .3 }, { transform: `translate(${cx - 58}px,${cy - 60}px) scale(1.1) rotate(-6deg)`, opacity: 1, offset: .75 }, { transform: `translate(${cx - 58}px,${cy - 80}px) scale(1.1) rotate(-6deg)`, opacity: 0 }], { delay: POP, duration: 520, fill: "forwards" });
+      const cols = ["#ffd23f", "#1fb5a8", "#fffaf0", "#ff6b57", "#24305e"];
+      for (let i = 0; i < 16; i++) {
+        const c = el("conf", "", top); c.style.background = cols[i % 5];
+        const a = (i / 16) * Math.PI * 2 + (i % 3) * .2, d = 140 + (i * 37) % 160;
+        const x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d;
+        A(c, [{ transform: `translate(${cx}px,${cy}px) rotate(0)`, opacity: 1 }, { transform: `translate(${x}px,${y}px) rotate(${200 + i * 40}deg)`, opacity: 1, offset: .65 }, { transform: `translate(${x}px,${y + 70}px) rotate(${320 + i * 40}deg)`, opacity: 0 }], { delay: POP, duration: 560, easing: "cubic-bezier(.2,.8,.4,1)", fill: "forwards" });
+      }
+      shake(POP, 7);
+      return done();
+    }
+  },
+
+  holofote: {
+    name: "Holofote", dur: "1,5 s",
+    desc: "As luzes apagam e um holofote procura entre os cinco, passa por todos e trava no impostor (com um “!”). Aí o círculo de luz cresce e vira a tela do Impostor.",
+    run(my) {
+      const ps = people().map(p => { const r = rel(p.querySelector("svg")); return [r.x + r.w / 2, r.y + r.h * .55]; });
+      const [ix, iy] = ps[2];
+      end.style.zIndex = 3;
+      const D = 1500;
+      const beam = el("beam", `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><polygon/></svg>`);
+      const dark = el("dark");
+      const lamp = el("lamp");
+      fx.append(beam); // beam above the darkness
+      fx.append(lamp);
+      const seq = [[195, 380, 0, 0], [ps[0][0], ps[0][1], 56, .17], [ps[4][0] + 10, ps[4][1], 56, .31], [ps[1][0], ps[1][1], 56, .43], [ps[3][0], ps[3][1], 56, .54], [ix + 26, iy, 56, .63], [ix, iy, 44, .7], [ix, iy, 54, .75]];
+      A(dark, seq.map(([x, y, r, o]) => ({ "--sx": x + "px", "--sy": y + "px", "--sr": r + "px", offset: o, easing: "ease-in-out" })).concat([{ "--sx": ix + "px", "--sy": iy + "px", "--sr": "54px", offset: 1 }]), { duration: D });
+      A(dark, [{ opacity: 0 }, { opacity: 1, offset: .09 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: D });
+      A(beam, [{ opacity: 0 }, { opacity: 0, offset: .1 }, { opacity: 1, offset: .16 }, { opacity: 1, offset: .74 }, { opacity: 0, offset: .8 }, { opacity: 0 }], { duration: D });
+      A(lamp, [{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .74 }, { opacity: 0, offset: .8 }, { opacity: 0 }], { duration: D });
+      const poly = beam.querySelector("polygon");
+      const tick = () => {
+        if (my !== token || !dark.isConnected) return;
+        const cs = getComputedStyle(dark), x = parseFloat(cs.getPropertyValue("--sx")), y = parseFloat(cs.getPropertyValue("--sy")), r = parseFloat(cs.getPropertyValue("--sr"));
+        if (!isFinite(x + y + r)) return requestAnimationFrame(tick);
+        const a = Math.atan2(y - 20, x - 195), nx = -Math.sin(a), ny = Math.cos(a);
+        poly.setAttribute("points", `${183},20 ${207},20 ${x + nx * r},${y + ny * r} ${x - nx * r},${y - ny * r}`);
+        requestAnimationFrame(tick);
+      };
+      tick();
+      const ex = el("excl", "!");
+      A(ex, [{ transform: `translate(${ix + 18}px,${iy - 110}px) scale(0) rotate(-20deg)`, opacity: 1 }, { transform: `translate(${ix + 18}px,${iy - 110}px) scale(1.25) rotate(8deg)`, opacity: 1, offset: .4 }, { transform: `translate(${ix + 18}px,${iy - 110}px) scale(1) rotate(0)`, opacity: 1, offset: .8 }, { transform: `translate(${ix + 18}px,${iy - 118}px) scale(1)`, opacity: 0 }], { delay: 1040, duration: 300, fill: "forwards" });
+      A(people()[2], [{ transform: "none" }, { transform: "translateY(-10px) scale(1.06)", offset: .4 }, { transform: "none" }], { delay: 1040, duration: 260, easing: "ease-out", fill: "none" });
+      A(end, [{ clipPath: `circle(0px at ${ix}px ${iy}px)` }, { clipPath: `circle(0px at ${ix}px ${iy}px)`, offset: .75 }, { clipPath: `circle(52px at ${ix}px ${iy}px)`, offset: .755, easing: "cubic-bezier(.6,0,.3,1)" }, { clipPath: `circle(820px at ${ix}px ${iy}px)` }], { duration: D });
+      const halo = el("halo2");
+      A(halo, [
+        { transform: `translate(${ix}px,${iy}px) translate(-50%,-50%)`, width: "110px", height: "110px", opacity: 0 },
+        { transform: `translate(${ix}px,${iy}px) translate(-50%,-50%)`, width: "110px", height: "110px", opacity: 0, offset: .74 },
+        { transform: `translate(${ix}px,${iy}px) translate(-50%,-50%)`, width: "116px", height: "116px", opacity: 1, offset: .76, easing: "cubic-bezier(.6,0,.3,1)" },
+        { transform: `translate(${ix}px,${iy}px) translate(-50%,-50%)`, width: "1650px", height: "1650px", opacity: .6 }], { duration: D });
+      return done();
+    }
+  },
+
+  letreiro: {
+    name: "Letreiro embaralhado", dur: "1,6 s",
+    desc: "A tela vira um letreiro de plaquinhas: “QUEM É O” aparece e PIZZA embaralha letra por letra até formar IMPOSTOR; depois as plaquinhas viram e somem, mostrando a tela do Impostor.",
+    run(my) {
+      const COLS = 8, ROWS = 12, ROW_Q = 4, ROW_W = 5;
+      const board = el("flapboard");
+      const tiles = [];
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        const t = document.createElement("div"); t.className = "tile";
+        let ch = "";
+        if (r === ROW_Q) { ch = "QUEM É O"[c].trim(); t.classList.add("hot"); }
+        if (r === ROW_W) ch = " PIZZA  "[c].trim();
+        t.innerHTML = `<b>${ch}</b>`; board.append(t); tiles.push({ t, r, c });
+      }
+      // flip in, top to bottom
+      tiles.forEach(({ t, r, c }) => A(t, [{ transform: "rotateX(-90deg)" }, { transform: "rotateX(0)" }], { delay: r * 24 + c * 6, duration: 160, easing: "ease-out" }));
+      later(340, () => { if (my === token) home.style.visibility = "hidden"; });
+      // scramble the word row into IMPOSTOR
+      const target = "IMPOSTOR", AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ?";
+      const row = tiles.filter(x => x.r === ROW_W);
+      row.forEach(({ t }, c) => {
+        const b = t.querySelector("b");
+        const settle = 560 + c * 62;
+        for (let at = 420 + (c % 2) * 25; at < settle; at += 55) later(at, () => { b.textContent = AZ[(Math.random() * AZ.length) | 0]; });
+        later(settle, () => { b.textContent = target[c]; t.classList.add("imp"); });
+        // flap motion while scrambling, then a bounce on settle
+        A(b, [{ transform: "scaleY(1)" }, { transform: "scaleY(.15)" }, { transform: "scaleY(1)" }], { delay: 420, duration: 110, iterations: Math.max(1, Math.round((settle - 420) / 110)), fill: "none" });
+        A(t, [{ scale: "1" }, { scale: "1.15", offset: .4 }, { scale: "1" }], { delay: settle, duration: 220, easing: "ease-out", fill: "none" });
+      });
+      const allSet = 560 + 7 * 62 + 160;
+      const bgDur = allSet + 300;
+      A(board, [{ backgroundColor: "rgba(12,12,16,0)" }, { backgroundColor: "#0c0c10", offset: 330 / bgDur }, { backgroundColor: "#0c0c10", offset: (allSet + 110) / bgDur }, { backgroundColor: "rgba(12,12,16,0)" }], { duration: bgDur });
+      // flip away from the word row outwards
+      tiles.forEach(({ t, r, c }) => {
+        const dist = Math.abs(r - ROW_W) * 26 + Math.abs(c - 3.5) * 8;
+        A(t, [{ transform: "rotateX(0)", opacity: 1 }, { transform: "rotateX(90deg)", opacity: .4 }], { delay: allSet + 120 + dist, duration: 200, easing: "ease-in", fill: "forwards" });
+      });
+      return done();
+    }
+  }
+};
+
+/* ================= UI ================= */
+let current = "bolha";
+function choose(k) {
+  current = k;
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === k));
+  $("#desc").innerHTML = `<b>${T[k].name}</b><span class="dur">${T[k].dur}</span><br>${T[k].desc}`;
+  reset();
+}
+document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) choose(b.dataset.t); });
+$("#play").addEventListener("click", play);
+$("#again").addEventListener("click", reset);
+const ic = $("#impcard");
+ic.addEventListener("click", play);
+ic.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
+choose("bolha");
+</script>
