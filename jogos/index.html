@@ -169,10 +169,10 @@ html[data-theme="case"] .panel [style*="#5ab9fc"]{color:#1d6aa1!important}
 html[data-theme="case"] .panel [style*="#ff5a6c"]{color:#b3261e!important}
 
 /* transição: pasta confidencial */
-.fold{position:fixed;inset:0;z-index:60;perspective:1400px;pointer-events:none;animation:shake .4s .7s ease-in-out}
+.fold{position:fixed;inset:0;z-index:60;perspective:1400px;pointer-events:none;animation:shake .35s .42s ease-in-out}
 @keyframes shake{25%{transform:translate(-6px,3px)}50%{transform:translate(5px,-3px)}75%{transform:translate(-3px,2px)}}
-.fold .cover{position:absolute;inset:0;background:#d8b878;background-image:radial-gradient(rgba(0,0,0,.06) 1px,transparent 1px);background-size:6px 6px;box-shadow:0 30px 60px rgba(0,0,0,.6);transform-origin:0 50%;animation:drop .75s cubic-bezier(.3,1.4,.5,1) both;display:flex;flex-direction:column;justify-content:center;padding:28px;color:#22201c;font-family:'Special Elite',monospace}
-.fold.open .cover{animation:openc .8s cubic-bezier(.6,0,.3,1) forwards}
+.fold .cover{position:absolute;inset:0;background:#d8b878;background-image:radial-gradient(rgba(0,0,0,.06) 1px,transparent 1px);background-size:6px 6px;box-shadow:0 30px 60px rgba(0,0,0,.6);transform-origin:0 50%;animation:drop .45s cubic-bezier(.3,1.4,.5,1) both;display:flex;flex-direction:column;justify-content:center;padding:28px;color:#22201c;font-family:'Special Elite',monospace}
+.fold.open .cover{animation:openc .55s cubic-bezier(.6,0,.3,1) forwards}
 @keyframes drop{0%{transform:translateY(-105%) rotate(-5deg)}70%{transform:translateY(1.5%) scaleY(.97)}100%{transform:none}}
 @keyframes openc{from{transform:rotateY(0)}to{transform:rotateY(-105deg);opacity:.2}}
 .fold .tab{position:absolute;top:18px;left:28px;font-size:.85rem;letter-spacing:.1em}
@@ -181,9 +181,9 @@ html[data-theme="case"] .panel [style*="#ff5a6c"]{color:#b3261e!important}
 .fold .label b{display:block;font-weight:400;font-size:2rem;line-height:1.05;margin-top:6px}
 .fold .lines{margin-top:22px;font-family:Kalam,cursive;font-size:1.05rem;display:flex;flex-direction:column;gap:10px;max-width:340px}
 .fold .lines span{border-bottom:1px solid rgba(34,32,28,.35)}
-.fold .stamp2{margin-top:28px;align-self:flex-start;color:#c62828;border:5px solid #c62828;padding:4px 14px;font-size:clamp(1.6rem,8vw,2.4rem);transform:rotate(-8deg);opacity:0;animation:slam2 .35s 1s cubic-bezier(.3,1.6,.5,1) forwards}
+.fold .stamp2{margin-top:28px;align-self:flex-start;color:#c62828;border:5px solid #c62828;padding:4px 14px;font-size:clamp(1.6rem,8vw,2.4rem);transform:rotate(-8deg);opacity:0;animation:slam2 .3s .5s cubic-bezier(.3,1.6,.5,1) forwards}
 @keyframes slam2{from{transform:rotate(-8deg) scale(2.4);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:.92}}
-.fold .dust{position:absolute;bottom:6%;width:46px;height:46px;border-radius:50%;background:#e9dcc0;opacity:0;animation:dust .7s .68s ease-out}
+.fold .dust{position:absolute;bottom:6%;width:46px;height:46px;border-radius:50%;background:#e9dcc0;opacity:0;animation:dust .6s .38s ease-out}
 @keyframes dust{0%{opacity:.8;transform:scale(.3)}100%{opacity:0;transform:scale(1.8) translateY(-20px)}}
 /* ---------- home ---------- */
 .logo{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}
@@ -1039,11 +1039,11 @@ function caseTransition(swap) {
   f.className = "fold";
   f.innerHTML = `<div class="cover"><span class="tab">CASO Nº 26</span><div class="label"><small>DEPARTAMENTO DE POLÍCIA · ARQUIVO</small><b>CIDADE<br>DORME</b></div>
     <div class="lines"><span>suspeitos: 5 a 20</span><span>narrador: obrigatório</span><span>status: noite</span></div><span class="stamp2">CONFIDENCIAL</span>
-    <span class="dust" style="left:8%"></span><span class="dust" style="left:44%;animation-delay:.72s"></span><span class="dust" style="right:8%;animation-delay:.7s"></span></div>`;
+    <span class="dust" style="left:8%"></span><span class="dust" style="left:44%;animation-delay:.42s"></span><span class="dust" style="right:8%;animation-delay:.4s"></span></div>`;
   document.body.appendChild(f);
-  setTimeout(() => { swap(); scrollTo(0, 0); }, 1700);
-  setTimeout(() => f.classList.add("open"), 1780);
-  setTimeout(() => f.remove(), 2650);
+  setTimeout(() => { swap(); scrollTo(0, 0); }, 820);
+  setTimeout(() => f.classList.add("open"), 880);
+  setTimeout(() => f.remove(), 1500);
 }
 function initSwipes() {
   document.querySelectorAll(".gcard").forEach(g => {
