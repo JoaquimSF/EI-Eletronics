@@ -1,0 +1,941 @@
+<title>Identidade Impostor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow+Condensed:wght@500;600;700;800&family=Limelight&family=Bodoni+Moda:ital,opsz,wght@1,6..96,600;1,6..96,800&family=Josefin+Sans:wght@400;600;700&family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
+<style>
+/* Três identidades para as telas do Impostor. Cada opção é um bloco próprio, com seus tokens no escopo da classe. */
+:root{
+  --ol:#0a0a0a;--sw:3.5px;
+  --k-skin:#f2c29b;--k-cheek:#e8907a;--k-eye:#ffffff;--k-pupil:#141414;--k-dark:#262626;--k-stripe:#e9e3d6;--k-mask:#111;
+  --k-blade:#d9dde3;--k-acc:#b11226;--k-shoe:#3a3a3a;--k-coat:#b8874f;--k-hat:#5b3a22;--k-pants:#3b4252;
+  --k-robe:#f7f3ea;--k-wing:#ffffff;--k-halo:#ffcf4a;--k-hair:#f0c35a;--k-pj:#6f9fd8;--k-pjdot:#e6f0ff;--k-cap:#4f7fc0;
+  --p1:#d0453b;--p2:#3f8f6a;--p3:#d9a13b;--p4:#4a78c2;--p5:#b11226;
+  --gut:max(16px,env(safe-area-inset-left,0px));--gutr:max(16px,env(safe-area-inset-right,0px));
+  --fd:"Barlow Condensed",sans-serif;--acc:#e8352b;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#101213;color:#f2f2f2;font-family:"Barlow Condensed",system-ui,sans-serif;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+h2,h3,h4,p{margin:0}
+
+/* ---------- abas ---------- */
+.tabs{position:sticky;top:0;z-index:50;display:flex;gap:6px;padding:8px var(--gutr) 8px var(--gut);background:rgba(14,15,16,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #26292b}
+.tab{flex:1 1 0;min-width:0;min-height:48px;padding:6px 10px;border:1px solid #2c3033;border-radius:8px;background:#171a1c;color:#c9cdd0;font:700 15px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,color .15s,transform .1s,border-color .15s}
+.tab b{display:inline-grid;place-items:center;width:24px;height:24px;flex:none;border-radius:5px;font-size:14px;color:#111}
+.tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab:hover{background:#1f2326;color:#fff}
+.tab:active{transform:translateY(1px)}
+.tab[aria-selected=true]{color:#fff;border-color:var(--tc);background:#1d2124;box-shadow:inset 0 -3px 0 var(--tc)}
+.tab[data-o=A]{--tc:#ffb53d}.tab[data-o=A] b{background:#ffb53d}
+.tab[data-o=B]{--tc:#d9b45f}.tab[data-o=B] b{background:#d9b45f}
+.tab[data-o=C]{--tc:#19a9e0}.tab[data-o=C] b{background:#19a9e0}
+.tab .sm{display:none}
+@media(max-width:480px){.tab .lg{display:none}.tab .sm{display:inline}}
+
+/* ---------- bloco da opção ---------- */
+.opt{display:none;padding:28px var(--gutr) 64px var(--gut);min-height:100vh}
+.opt.on{display:block}
+.ohead{max-width:1180px;margin:0 auto 26px}
+.ohead .k{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
+.ohead h2{font-size:clamp(34px,7vw,56px);line-height:1;margin-bottom:10px}
+.ohead p.d{max-width:62ch;font-size:18px;line-height:1.4;opacity:.9}
+.spec{display:flex;flex-wrap:wrap;gap:8px 14px;margin:14px 0 0;padding:0;list-style:none;font:600 14px/1.2 "Barlow Condensed",sans-serif;opacity:.9}
+.spec li{display:flex;align-items:center;gap:6px}
+.spec i{width:16px;height:16px;border-radius:4px;border:1px solid rgba(255,255,255,.35)}
+
+.phones{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--gutr)) 0 calc(-1 * var(--gut));padding:4px var(--gutr) 18px var(--gut);scroll-padding:0 var(--gut);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.ph{flex:0 0 min(360px,calc(100vw - 56px));scroll-snap-align:start;margin:0;min-width:0}
+.ph>figcaption{font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px 6px;opacity:.85}
+.dev{position:relative;border-radius:42px;padding:8px;background:#060707;box-shadow:0 0 0 1px #2a2d2f,0 24px 50px -20px rgba(0,0,0,.7)}
+.dev::before{content:"";position:absolute;top:16px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#060707;z-index:9}
+.scr{position:relative;overflow:hidden;border-radius:34px;min-height:740px;display:flex;flex-direction:column;padding:52px 16px 22px;isolation:isolate}
+.ch svg{display:block;width:100%;height:auto}
+svg.chr{overflow:visible}
+svg.crop{overflow:hidden}
+@media(min-width:900px){
+  .phones{flex-wrap:wrap;justify-content:center;overflow:visible;margin:0 auto;padding:0;gap:44px 32px;max-width:1180px}
+  .ph{flex:0 0 360px}
+}
+
+/* ---------- personagens (de modelos2.html) ---------- */
+.ol{stroke:var(--ol);stroke-width:var(--sw);stroke-linejoin:round}
+.line{fill:none;stroke:var(--k-pupil);stroke-width:3px;stroke-linecap:round}
+.lo{fill:none;stroke:var(--ol);stroke-width:calc(14px + var(--sw) * 2);stroke-linecap:round}
+.li{fill:none;stroke-width:14px;stroke-linecap:round}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.eyes{animation:look 3.2s ease-in-out infinite}
+@keyframes look{0%,20%{transform:translateX(0)}30%,50%{transform:translateX(-3px)}60%,80%{transform:translateX(3px)}}
+.sweat{animation:swt 1.6s ease-in infinite}
+@keyframes swt{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+.bubble{animation:bub 3s ease-in-out infinite}
+@keyframes bub{50%{transform:translateY(-3px)}}
+.walk{animation:wbob .45s ease-in-out infinite alternate}
+@keyframes wbob{to{transform:translateY(-3px)}}
+.leg{animation:leg .45s ease-in-out infinite alternate;transform-box:view-box;transform-origin:68px 150px}
+.leg2{animation-direction:alternate-reverse;transform-origin:92px 150px}
+@keyframes leg{from{transform:rotate(12deg)}to{transform:rotate(-12deg)}}
+.arm{animation:arm .45s ease-in-out infinite alternate-reverse;transform-box:view-box;transform-origin:50px 118px}
+.arm2{animation-direction:alternate;transform-origin:110px 118px}
+@keyframes arm{from{transform:rotate(10deg)}to{transform:rotate(-10deg)}}
+/* personagem parado (avatar): sem passos */
+.still .walk,.still .leg,.still .arm{animation:none}
+
+/* =====================================================================
+   A · PROGRAMA DE TV
+   ===================================================================== */
+.oA{--ink:#06181b;--stage:#0d3236;--stage2:#071d20;--amber:#ffb53d;--bulb:#fff3cf;--red:#e8352b;--redd:#93190f;--tx:#f6ecd8;--mut:#a9c6c2;--line:#235a5f;--fd:"Bungee",sans-serif;--acc:#e8352b;
+  background:radial-gradient(70% 420px at 50% 0,#14494e,transparent 70%),#06181b;color:var(--tx)}
+.oA .ohead h2{font-family:"Bungee",sans-serif;color:var(--amber);font-weight:400;text-shadow:0 0 18px rgba(255,181,61,.35)}
+.oA .ph>figcaption{color:var(--amber)}
+.a-scr{background:radial-gradient(120% 50% at 50% 100%,#14454a 0,transparent 60%),linear-gradient(180deg,#0b2b2f,#061719 75%);color:var(--tx);font-family:"Barlow Condensed",sans-serif}
+.a-scr::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-40px;height:120px;border-radius:50%;background:repeating-radial-gradient(ellipse at 50% 0,rgba(255,181,61,.10) 0 2px,transparent 2px 16px);z-index:-1}
+.beams{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.beams i{position:absolute;top:-30px;width:180px;height:640px;background:linear-gradient(180deg,rgba(255,236,190,.20),rgba(255,236,190,0) 80%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);transform-origin:50% 0;animation:sway 7s ease-in-out infinite}
+.beams i:nth-child(1){left:-40px;transform:rotate(-24deg)}
+.beams i:nth-child(2){right:-40px;transform:rotate(24deg);animation-delay:-3.5s;--r:24deg}
+@keyframes sway{0%,100%{rotate:0deg}50%{rotate:14deg}}
+.beams i:nth-child(2){animation-name:sway2}
+@keyframes sway2{0%,100%{rotate:0deg}50%{rotate:-14deg}}
+.a-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}
+.air{display:inline-flex;align-items:center;gap:7px;padding:5px 10px 5px 8px;border-radius:5px;background:#2a0b08;border:2px solid #5a1a12;color:#ff9b8f;font:400 12px/1 "Bungee",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.air::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 8px 2px rgba(232,53,43,.8);animation:onair 1.4s ease-in-out infinite}
+.air.lit{background:var(--red);border-color:#ff7a6c;color:#fff;box-shadow:0 0 18px rgba(232,53,43,.55)}
+.air.lit::before{background:#fff;box-shadow:0 0 8px 2px #fff}
+@keyframes onair{50%{opacity:.25}}
+.chipA{font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);border:1.5px solid rgba(255,181,61,.5);padding:6px 9px;border-radius:5px}
+.marq{position:relative;margin:6px auto 18px;padding:24px 18px 20px;width:100%;border-radius:12px;background:linear-gradient(180deg,#b3261c,#7d140c);box-shadow:0 0 0 3px #3b0905,0 0 40px rgba(255,181,61,.25),inset 0 2px 0 rgba(255,255,255,.18);text-align:center}
+.marq::before,.marq::after{content:"";position:absolute;inset:5px;pointer-events:none;border-radius:8px}
+.marq::before{background:radial-gradient(circle,var(--bulb) 0 2.6px,rgba(255,200,90,.5) 3.4px,transparent 5px) 0 0/16px 12px repeat-x,radial-gradient(circle,var(--bulb) 0 2.6px,rgba(255,200,90,.5) 3.4px,transparent 5px) 0 100%/16px 12px repeat-x;animation:chase .5s steps(1) infinite}
+.marq::after{background:radial-gradient(circle,var(--bulb) 0 2.6px,rgba(255,200,90,.5) 3.4px,transparent 5px) 0 0/12px 16px repeat-y,radial-gradient(circle,var(--bulb) 0 2.6px,rgba(255,200,90,.5) 3.4px,transparent 5px) 100% 0/12px 16px repeat-y;animation:chase .5s steps(1) infinite reverse;top:17px;bottom:17px}
+@keyframes chase{0%{opacity:1}50%{opacity:.35}}
+.marq p{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ffd9a0}
+.marq h3{font:400 clamp(30px,10vw,44px)/1 "Bungee",sans-serif;color:var(--amber);margin-top:8px;text-shadow:0 0 2px #fff6dd,0 0 14px rgba(255,181,61,.9),0 3px 0 #5a0e08;animation:neon 4s ease-in-out infinite}
+@keyframes neon{0%,86%,90%,100%{opacity:1}88%{opacity:.6}}
+.a-lede{font-size:19px;line-height:1.3;text-align:center;color:var(--tx);margin:0 6px 20px}
+.a-panel{background:rgba(3,16,18,.72);border:1.5px solid var(--line);border-radius:10px;padding:16px 14px}
+.a-lab{display:block;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+.a-in{display:block;width:100%;min-height:50px;padding:0 14px;border-radius:8px;border:2px solid var(--line);background:#031113;color:var(--tx);font:600 19px "Barlow Condensed",sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}
+.a-in::placeholder{color:#6f9894}
+.a-in:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,181,61,.2)}
+.a-code{font-family:"Bungee",sans-serif;letter-spacing:.3em;text-transform:uppercase;font-size:20px}
+.bz{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:12px;border:0;border-radius:12px;background:linear-gradient(180deg,#ff5546,#d8291f 60%);color:#fff;font:400 17px/1 "Bungee",sans-serif;letter-spacing:.04em;box-shadow:0 6px 0 var(--redd),0 10px 18px -6px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.35);transition:transform .08s,box-shadow .08s,filter .15s}
+.bz:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 7px 0 var(--redd),0 12px 20px -6px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.35)}
+.bz:active{transform:translateY(5px);box-shadow:0 1px 0 var(--redd),0 2px 6px -2px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.2)}
+.bz.amb{background:linear-gradient(180deg,#ffc962,#f2a024 60%);color:#2a1500;box-shadow:0 6px 0 #9a5a07,0 10px 18px -6px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.45)}
+.bz.amb:active{box-shadow:0 1px 0 #9a5a07}
+.a-or{display:flex;align-items:center;gap:10px;margin:18px 0 14px;color:var(--mut);font:400 12px "Bungee",sans-serif}
+.a-or::before,.a-or::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 10px)}
+.a-or span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);color:var(--amber)}
+.a-kick{font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;text-align:center;color:var(--mut);margin-bottom:10px}
+.flipwrap{padding:12px 10px;border-radius:12px;background:linear-gradient(180deg,#2b221a,#16110c);box-shadow:0 0 0 2px #3d3226,inset 0 0 0 2px #000,0 12px 24px -10px #000}
+.flip{display:flex;justify-content:center;gap:6px}
+.flip span{position:relative;display:grid;place-items:center;width:44px;height:60px;border-radius:6px;background:linear-gradient(180deg,#2a2622 0 49%,#0d0b09 49% 51%,#1f1c19 51%);color:var(--bulb);font:400 34px/1 "Bungee",sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 0 #000;transform-origin:50% 50%}
+.flip span.tick{animation:flp .12s ease-out}
+@keyframes flp{from{transform:rotateX(-80deg);filter:brightness(1.6)}}
+.flip.unk span{color:#ff7468}
+.a-theme{text-align:center;margin:12px 0 0;font:600 18px "Barlow Condensed",sans-serif;color:var(--mut)}
+.a-theme b{color:var(--tx);font-weight:800}
+.a-pod{position:relative;display:flex;flex-direction:column;align-items:center;margin:auto 0 0;padding-top:12px}
+.a-pod .cone{position:absolute;top:-60px;width:260px;height:360px;background:radial-gradient(60% 18% at 50% 100%,rgba(255,240,200,.35),transparent 70%),linear-gradient(180deg,rgba(255,240,200,0),rgba(255,240,200,.16));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:conepulse 3s ease-in-out infinite}
+@keyframes conepulse{50%{opacity:.7}}
+.a-pod .ch{width:168px;position:relative;margin-bottom:-6px}
+.podium{position:relative;width:170px;padding:9px 0 10px;text-align:center;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#1b5a60,#0d3236);border-top:4px solid var(--amber);font:400 14px/1 "Bungee",sans-serif;color:var(--amber);box-shadow:0 8px 16px -6px #000}
+.a-hint{text-wrap:balance;text-align:center;color:var(--mut);font-size:17px;line-height:1.3;margin:16px 4px 2px}
+.siren{position:absolute;top:-20px;left:50%;width:520px;height:520px;margin-left:-260px;background:conic-gradient(from 0deg,rgba(232,53,43,.42) 0 22deg,transparent 22deg 180deg,rgba(232,53,43,.42) 180deg 202deg,transparent 202deg);border-radius:50%;animation:spin 2.2s linear infinite;z-index:-1;-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.a-imp{font:400 30px/1.02 "Bungee",sans-serif;color:#fff;text-align:center;margin:16px 0 0;text-shadow:0 0 18px rgba(232,53,43,.9),0 3px 0 #6d120b;animation:alarm 1.1s ease-in-out infinite}
+@keyframes alarm{50%{color:#ffd0ca}}
+.a-h{font:400 26px/1.05 "Bungee",sans-serif;color:var(--amber);margin-bottom:6px}
+.a-sub{text-wrap:pretty;font-size:18px;line-height:1.3;color:var(--mut);margin-bottom:16px}
+.a-sub b{color:var(--tx)}
+.pods{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;list-style:none;margin:0 0 16px;padding:0;align-items:end}
+.pods li{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 7px;border-radius:7px 7px 2px 2px;background:#0c2c30;border-top:3px solid #2b6166;font:700 15px/1 "Barlow Condensed",sans-serif;color:var(--mut);min-width:0}
+.pods li b{font:400 13px/1 "Bungee",sans-serif;color:#5d8a86}
+.pods li.done{color:var(--tx)}
+.pods li.done b{color:var(--mut)}
+.pods li.done::after{content:"";position:absolute;top:-9px;right:5px;width:9px;height:9px;border-radius:50%;background:#3fbf8a;box-shadow:0 0 6px #3fbf8a}
+.pods li.now{padding-top:18px;background:linear-gradient(180deg,#5b3d0b,#2a1d06);border-top-color:var(--amber);color:#fff;box-shadow:0 0 0 2px var(--amber),0 0 20px rgba(255,181,61,.45)}
+.pods li.now b{color:var(--amber)}
+.pods li.now::before{content:"";position:absolute;inset:3px;border-radius:5px;background:radial-gradient(circle,var(--bulb) 0 1.8px,transparent 2.6px) 0 0/10px 8px repeat-x;height:8px;animation:chase .5s steps(1) infinite}
+.a-turn{border:2px solid var(--amber);border-radius:12px;padding:14px;background:radial-gradient(120% 90% at 50% 0,rgba(255,181,61,.16),transparent 60%),rgba(3,16,18,.75);margin-bottom:16px}
+.a-turn .air{margin-bottom:12px}
+.a-board{background:#0a0806;border:2px solid #3d3226;border-radius:10px;padding:12px 12px 6px}
+.a-board h4,.a-score h4{font:400 13px/1 "Bungee",sans-serif;color:var(--amber);letter-spacing:.06em;margin-bottom:10px}
+.a-board ul,.a-score ol{list-style:none;margin:0;padding:0}
+.a-board li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #2a221a;font:700 17px "Barlow Condensed",sans-serif;color:var(--mut)}
+.mini{display:flex;gap:2px}
+.mini i{display:grid;place-items:center;width:20px;height:26px;border-radius:3px;background:linear-gradient(180deg,#2a2622 0 49%,#0d0b09 49% 51%,#1f1c19 51%);color:var(--bulb);font:400 13px/1 "Bungee",sans-serif;font-style:normal}
+.a-vote{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vc{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;padding:30px 8px 10px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:linear-gradient(180deg,rgba(13,50,54,.5),rgba(3,16,18,.9));text-align:center;transition:transform .12s,border-color .15s,box-shadow .15s}
+.vc:hover{transform:translateY(-2px);border-color:#3f8a90}
+.vc:active{transform:translateY(2px)}
+.vc .ch{width:96px}
+.vc .plate{display:block;width:100%;margin-top:-2px;padding:6px 0;border-radius:5px;background:#0d3236;border-top:3px solid #2b6166;font:400 14px/1 "Bungee",sans-serif;color:var(--tx)}
+.vc .cl{display:block;margin-top:6px;font:600 15px/1.15 "Barlow Condensed",sans-serif;color:var(--mut)}
+.vc.on{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber),0 0 26px rgba(255,181,61,.35);background:radial-gradient(100% 70% at 50% 0,rgba(255,181,61,.22),transparent 70%),rgba(3,16,18,.9)}
+.vc.on .plate{background:var(--amber);color:#2a1500;border-top-color:#fff3cf}
+.vc .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.a-wait{margin-top:14px;text-align:center;color:var(--mut);font-size:16px}
+.applause{margin:16px auto 6px;padding:12px 14px;border-radius:8px;background:#140404;border:3px solid #3a0c08;box-shadow:inset 0 0 0 2px #000,0 0 30px rgba(232,53,43,.35);text-align:center}
+.applause span{font:400 22px/1.1 "Bungee",sans-serif;color:#ff5a4c;text-shadow:0 0 4px #ff8f84,0 0 16px rgba(232,53,43,.95);animation:clap .9s steps(1) infinite}
+@keyframes clap{50%{color:#ffd2cc;text-shadow:0 0 6px #fff,0 0 22px rgba(255,90,76,1)}}
+.a-cast{display:flex;justify-content:center;align-items:end;gap:4px;margin:0 0 2px}
+.a-cast .ch{width:76px}
+.a-cast .ch.big{width:92px;filter:drop-shadow(0 0 16px rgba(232,53,43,.5))}
+.a-score{margin-top:8px;background:#0a0806;border:2px solid #3d3226;border-radius:10px;padding:12px}
+.a-score li{display:grid;grid-template-columns:22px 1fr auto auto;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #2a221a;font:700 18px "Barlow Condensed",sans-serif}
+.a-score .pos{font:400 13px "Bungee",sans-serif;color:var(--amber)}
+.a-score .plus{font:400 12px/1 "Bungee",sans-serif;color:#3fd99a;padding:4px 6px;border-radius:4px;background:rgba(63,217,154,.12)}
+.a-score .plus.z{color:#7a8f8c;background:rgba(255,255,255,.05)}
+.a-score .dig{display:flex;gap:2px}
+.a-score .dig i{display:grid;place-items:center;width:22px;height:28px;border-radius:3px;background:linear-gradient(180deg,#2a2622 0 49%,#0d0b09 49% 51%,#1f1c19 51%);color:var(--bulb);font:400 15px/1 "Bungee",sans-serif;font-style:normal}
+
+/* =====================================================================
+   B · BAILE DE MÁSCARAS
+   ===================================================================== */
+.oB{--vel:#0f4a3a;--veld:#05211a;--gold:#d9b45f;--goldl:#f3dc9a;--goldd:#8a6a24;--paper:#f3eee2;--ink:#17140f;--tx:#f3eee2;--mut:#b4cbc0;--fd:"Josefin Sans",sans-serif;--acc:#17140f;
+  background:radial-gradient(60% 380px at 50% 0,#0f3e31,transparent 75%),#04150f;color:var(--tx);font-family:"Josefin Sans",sans-serif}
+.oB .ohead h2{font-family:"Limelight",serif;font-weight:400;color:var(--gold)}
+.oB .ohead .k,.oB .spec,.oB .ph>figcaption{font-family:"Josefin Sans",sans-serif}
+.oB .ph>figcaption{color:var(--gold);font-size:13px}
+.oB .ohead p.d{font-family:"Josefin Sans",sans-serif;font-size:17px}
+.b-scr{background:radial-gradient(70% 40% at 50% 92%,rgba(243,220,154,.16),transparent 70%),linear-gradient(180deg,#06231b,#031410);color:var(--tx);font-family:"Josefin Sans",sans-serif}
+.b-scr::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 3px,transparent 3px 22px,rgba(255,255,255,.05) 22px 24px,transparent 24px 40px) left top/26px 100% no-repeat,
+  repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 3px,transparent 3px 22px,rgba(255,255,255,.05) 22px 24px,transparent 24px 40px) right top/26px 100% no-repeat}
+.valance{position:absolute;top:0;left:0;right:0;height:48px;z-index:3;background:repeating-linear-gradient(90deg,#0b4434 0 10px,#1a7558 18px,#0b4434 28px);box-shadow:0 2px 0 var(--goldd)}
+.valance::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:14px;background:radial-gradient(circle at 50% 0,var(--gold) 0 6px,var(--goldd) 6.5px 7.5px,transparent 8px) 0 0/16px 14px repeat-x}
+.drape{position:absolute;top:0;bottom:0;width:26px;z-index:2;background:repeating-linear-gradient(90deg,#08392b 0 6px,#1a7558 12px,#08392b 20px);box-shadow:inset -3px 0 6px rgba(0,0,0,.5)}
+.drape.l{left:0}.drape.r{right:0;transform:scaleX(-1)}
+.b-in{position:relative;z-index:4;display:flex;flex-direction:column;flex:1;padding:0 18px}
+.b-scr.has-v{padding-top:72px}
+.b-kick{font:600 12px/1 "Josefin Sans",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);text-align:center}
+.bill{position:relative;background:var(--paper);color:var(--ink);padding:22px 18px 20px;border-radius:2px;box-shadow:0 0 0 1px var(--goldd),0 0 0 5px var(--paper),0 0 0 6px var(--goldd),0 18px 40px -16px #000}
+.bill .esta{font:600 12px/1.3 "Josefin Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:#5d5444}
+.bill h3{font:400 clamp(36px,11vw,46px)/1 "Limelight",serif;text-align:center;margin:10px 0 6px;color:var(--ink)}
+.bill .sub{font:italic 600 19px/1.25 "Bodoni Moda",serif;text-align:center;color:#3c3529}
+.rule{display:flex;align-items:center;gap:8px;margin:14px 0;color:var(--goldd)}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:currentColor}
+.rule svg{width:34px;height:16px}
+.b-lab{display:block;font:600 12px/1 "Josefin Sans",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#5d5444;margin:0 0 6px}
+.b-field{display:block;width:100%;min-height:48px;padding:10px 2px 6px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:var(--ink);font:italic 600 21px "Bodoni Moda",serif;outline:none;border-radius:0;transition:border-color .15s}
+.b-field::placeholder{color:#9a8f7a}
+.b-field:focus{border-bottom-color:var(--goldd);background:linear-gradient(180deg,transparent 70%,rgba(217,180,95,.18))}
+.tk{--n:9px;position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:14px;border:0;background:linear-gradient(180deg,var(--goldl),var(--gold) 55%,#b8913c);color:var(--ink);font:700 14px/1 "Josefin Sans",sans-serif;letter-spacing:.07em;white-space:nowrap;text-transform:uppercase;-webkit-mask:radial-gradient(circle var(--n) at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle var(--n) at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;transition:transform .1s,filter .15s}
+.tk::after{content:"";position:absolute;inset:6px 14px;border:1px dashed rgba(23,20,15,.45);pointer-events:none}
+.tk:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.tk:active{transform:translateY(2px);filter:brightness(.95)}
+.tk.ink{background:var(--ink);color:var(--goldl)}
+.tk.ink::after{border-color:rgba(243,220,154,.4)}
+.b-or{text-align:center;font:italic 600 18px "Bodoni Moda",serif;color:var(--goldd);margin:14px 0 4px}
+.stagecard{position:relative;flex:1;display:flex;flex-direction:column;min-height:520px;margin-top:4px;overflow:hidden}
+.curt{position:absolute;top:0;bottom:0;width:51%;z-index:6;background:repeating-linear-gradient(90deg,#08392b 0 8px,#1f8062 16px,#0b4434 22px,#06301f 30px);box-shadow:inset 0 -40px 40px -20px rgba(0,0,0,.6);animation:openL 1.5s cubic-bezier(.6,.05,.3,1) .5s both}
+.curt.r{right:0;animation-name:openR}
+.curt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:radial-gradient(circle at 50% 100%,var(--gold) 0 4px,transparent 4.5px) 0 0/10px 10px repeat-x}
+@keyframes openL{from{transform:scaleX(1)}to{transform:scaleX(.13)}}
+@keyframes openR{from{transform:scaleX(1)}to{transform:scaleX(.13)}}
+.curt.l{transform-origin:0 0}.curt.r{transform-origin:100% 0}
+.ticket{position:relative;margin:10px 4px 0;padding:16px 16px 14px;background:var(--paper);color:var(--ink);text-align:center;-webkit-mask:radial-gradient(circle 12px at 0 62%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 62%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 62%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 62%,transparent 98%,#000) right/51% 100% no-repeat;animation:rise .8s ease-out 1.5s both}
+@keyframes rise{from{transform:translateY(16px);opacity:0}}
+.ticket .adm{font:600 11px/1.3 "Josefin Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6b604c}
+.ticket .wd{font:italic 800 54px/1 "Bodoni Moda",serif;margin:8px 0 4px;color:var(--ink);letter-spacing:-.01em}
+.ticket .perf{margin:12px -16px 10px;border-top:2px dashed #bdb19a}
+.ticket .th{font:600 15px/1 "Josefin Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.ticket .th b{color:var(--goldd)}
+.ticket.dark{background:var(--ink);color:var(--paper)}
+.ticket.dark .adm{color:var(--gold)}
+.ticket.dark .perf{border-color:#4b4231}
+.b-impt{font:400 34px/1.02 "Limelight",serif;color:var(--goldl);margin:6px 0 2px;text-shadow:0 0 18px rgba(217,180,95,.35)}
+.b-stage{position:relative;margin-top:auto;display:flex;justify-content:center;padding-top:20px}
+.b-stage::before{content:"";position:absolute;bottom:-6px;left:10%;right:10%;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(243,220,154,.35),transparent)}
+.b-stage .ch{width:170px;position:relative}
+.maskdrop{animation:mdrop 1.1s cubic-bezier(.3,1.4,.5,1) 2s both;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes mdrop{from{transform:translateY(-150px) rotate(-30deg);opacity:0}60%{opacity:1}}
+.masks{display:block;width:72px;height:40px;margin:2px auto 4px;color:var(--gold)}
+.b-hint{text-wrap:balance;text-align:center;font:italic 600 17px/1.3 "Bodoni Moda",serif;color:var(--mut);margin:14px 6px 0}
+.b-h{font:400 30px/1.05 "Limelight",serif;color:var(--goldl);text-align:center;margin:6px 0 4px}
+.b-sub{font:400 16px/1.35 "Josefin Sans",sans-serif;color:var(--mut);text-align:center;margin-bottom:14px}
+.b-sub b{color:var(--tx);font-weight:700}
+.cast{display:flex;justify-content:space-between;align-items:flex-start;gap:4px;margin:4px 0 16px}
+.cam{display:flex;flex-direction:column;align-items:center;gap:6px;width:20%;font:600 13px/1 "Josefin Sans",sans-serif;color:var(--mut);letter-spacing:.04em}
+.cam .ring{width:46px;height:46px;border-radius:50%;padding:2px;background:linear-gradient(135deg,var(--goldl),var(--goldd));box-shadow:0 4px 10px -4px #000}
+.cam .ring>div{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#0b3a2d}
+.cam.done{color:var(--tx)}
+.cam.done .ring>div{filter:saturate(.75)}
+.cam.now{color:var(--goldl)}
+.cam.now .ring{width:58px;height:58px;margin-top:-6px;box-shadow:0 0 0 3px rgba(243,220,154,.25),0 0 24px rgba(243,220,154,.55);animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(243,220,154,.12),0 0 30px rgba(243,220,154,.7)}}
+.cam .n{font:italic 600 13px "Bodoni Moda",serif;color:var(--gold)}
+.line-in{background:var(--paper);color:var(--ink);padding:16px 16px 16px;border-radius:2px;box-shadow:0 0 0 1px var(--goldd),0 0 0 4px var(--paper),0 0 0 5px var(--goldd)}
+.line-in .cue{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.line-in .cue span:first-child{font:400 20px "Limelight",serif}
+.script{margin-top:18px;padding:0 4px}
+.script h4{font:600 12px/1 "Josefin Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:10px}
+.script p{display:flex;align-items:baseline;gap:8px;padding:6px 0;font:600 15px "Josefin Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.script p::after{content:"";order:2;flex:1;border-bottom:2px dotted rgba(217,180,95,.45);transform:translateY(-4px)}
+.script p em{order:3;font:italic 600 21px "Bodoni Moda",serif;letter-spacing:0;text-transform:none;color:var(--tx)}
+.b-vote{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stub{position:relative;display:flex;flex-direction:column;align-items:center;padding:12px 8px 12px;min-height:44px;border:0;background:var(--paper);color:var(--ink);text-align:center;-webkit-mask:radial-gradient(circle 5px at 50% 0,transparent 96%,#000) 0 0/14px 100% repeat-x;mask:radial-gradient(circle 5px at 50% 0,transparent 96%,#000) 0 0/14px 100% repeat-x;padding-top:16px;transition:transform .14s,filter .15s}
+.stub:hover{transform:translateY(-2px)}
+.stub:active{transform:translateY(1px);filter:brightness(.96)}
+.stub .oval{width:84px;height:96px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#1f7a5d,#08392b);box-shadow:0 0 0 2px var(--goldd),0 0 0 5px var(--paper),0 0 0 6px var(--goldd)}
+.stub .nm{font:400 21px/1 "Limelight",serif;margin-top:10px}
+.stub .cl{font:italic 600 16px/1.2 "Bodoni Moda",serif;color:#5d5444;margin-top:4px}
+.stub.on{background:linear-gradient(180deg,#fbf3d9,#f0dfa9)}
+.stamp{position:absolute;top:30px;right:2px;padding:5px 8px;border:2.5px solid #8b1d1d;color:#8b1d1d;font:700 12px/1 "Josefin Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;transform:rotate(-12deg);animation:stampin .5s cubic-bezier(.3,1.6,.5,1) .3s both;background:rgba(251,243,217,.85)}
+@keyframes stampin{from{transform:rotate(-12deg) scale(2.2);opacity:0}}
+.b-end .ticket{animation:none}
+.bow{display:flex;justify-content:center;align-items:end;margin:0 0 4px}
+.bow .ch{width:70px}
+.bow .ch.big{width:86px}
+.applb{margin-top:12px}
+.applb h4{font:600 12px/1 "Josefin Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:6px}
+.applb p{display:flex;align-items:baseline;gap:8px;padding:6px 0;font:400 19px "Limelight",serif;color:var(--tx)}
+.applb p::after{content:"";order:2;flex:1;border-bottom:2px dotted rgba(217,180,95,.45);transform:translateY(-4px)}
+.applb p .pt{order:3;font:600 16px "Josefin Sans",sans-serif}
+.applb p .pl{order:4;font:italic 800 15px "Bodoni Moda",serif;color:var(--goldl);min-width:26px;text-align:right}
+.applb p .pl.z{color:#7f978c}
+.b-res{font:400 30px/1.05 "Limelight",serif;color:var(--goldl);text-align:center;margin:14px 0 4px;animation:shimmer 3s ease-in-out infinite}
+@keyframes shimmer{50%{color:#fff6d8;text-shadow:0 0 16px rgba(243,220,154,.6)}}
+
+/* =====================================================================
+   C · QUADRINHOS
+   ===================================================================== */
+.oC{--paper:#fbfaf6;--ink:#121212;--cy:#12a7de;--cyd:#0a6f96;--cyl:#d4f0fb;--rd:#e8402f;--rdd:#a92418;--tx:#121212;--fd:"Bangers",sans-serif;--acc:#e8402f;--sw:4px;
+  background:radial-gradient(circle,rgba(10,111,150,.55) 1.6px,transparent 2.2px) 0 0/9px 9px,var(--cy);color:var(--ink);font-family:"Comic Neue",sans-serif}
+.oC .ohead{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:16px 18px 18px}
+.oC .ohead h2{font-family:"Bangers",sans-serif;font-weight:400;letter-spacing:.03em;color:var(--rd);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink)}
+.oC .ohead p.d,.oC .spec{font-family:"Comic Neue",sans-serif;font-weight:700}
+.oC .spec i{border-color:var(--ink)}
+.oC .ph>figcaption{display:inline-block;background:var(--paper);border:2.5px solid var(--ink);padding:6px 9px;font-family:"Comic Neue",sans-serif;font-weight:700;opacity:1;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.c-scr{background:var(--paper);color:var(--ink);font-family:"Comic Neue",sans-serif;padding:48px 12px 18px;gap:8px}
+.pn{position:relative;border:3px solid var(--ink);background:#fff;padding:12px}
+.pn.cy{background:radial-gradient(circle,rgba(18,167,222,.35) 1.4px,transparent 2px) 0 0/8px 8px,var(--cyl)}
+.pn.rd{background:radial-gradient(circle,rgba(169,36,24,.45) 1.6px,transparent 2.3px) 0 0/8px 8px,#f6a596}
+.cap{display:inline-block;background:#fff;border:2.5px solid var(--ink);padding:5px 8px;font:700 13px/1.1 "Comic Neue",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.c-title{font:400 clamp(52px,16vw,72px)/.9 "Bangers",sans-serif;letter-spacing:.02em;color:var(--rd);-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink);text-align:center;margin:8px 0 2px;transform-origin:50% 60%;animation:pop .6s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.issue{position:absolute;top:10px;right:10px;background:var(--ink);color:#fff;font:400 14px/1 "Bangers",sans-serif;letter-spacing:.06em;padding:5px 7px}
+.burst{position:absolute;display:grid;place-items:center;font:400 20px/1 "Bangers",sans-serif;letter-spacing:.04em;color:var(--ink);z-index:3;text-align:center}
+.burst::before,.burst::after{content:"";position:absolute;clip-path:polygon(50% 0%,59% 18%,78% 6%,76% 27%,98% 25%,85% 42%,100% 56%,80% 62%,88% 84%,67% 76%,58% 100%,47% 80%,30% 96%,30% 74%,6% 80%,17% 60%,0% 44%,20% 36%,8% 14%,32% 20%)}
+.burst::before{inset:-5px;background:var(--ink)}
+.burst::after{inset:0;background:var(--bc,#fff)}
+.burst>span{position:relative;z-index:1}
+.wig{animation:wig 1.6s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(4deg) scale(1.08)}}
+.c-lede{font:700 18px/1.25 "Comic Neue",sans-serif;text-align:center;text-wrap:balance}
+.c-lab{display:block;font:700 13px/1 "Comic Neue",sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+.bal{position:relative;display:block;width:100%;min-height:50px;padding:0 16px;border:3px solid var(--ink);border-radius:26px;background:#fff;color:var(--ink);font:700 19px "Comic Neue",sans-serif;outline:none;transition:box-shadow .15s}
+.bal::placeholder{color:#7a7a7a}
+.bal:focus{box-shadow:0 0 0 4px var(--cyl),0 0 0 6px var(--ink)}
+.balwrap{position:relative}
+.balwrap::after{content:"";position:absolute;left:28px;bottom:-13px;width:18px;height:16px;background:#fff;border:3px solid var(--ink);border-top:0;border-right:0;transform:skewX(30deg);clip-path:polygon(0 0,100% 0,0 100%)}
+.cb{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:12px;border:3px solid var(--ink);background:var(--rd);color:#fff;font:400 24px/1 "Bangers",sans-serif;letter-spacing:.06em;text-shadow:2px 2px 0 var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.cb:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.cb:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.cb.cy{background:var(--cy)}
+.c-or{display:flex;align-items:center;gap:8px;margin:2px 0;font:400 22px/1 "Bangers",sans-serif}
+.c-or::before,.c-or::after{content:"";flex:1;height:3px;background:var(--ink)}
+.c-row{display:grid;gap:8px}
+.c-row.two{grid-template-columns:1fr 1fr}
+.c-row.three{grid-template-columns:repeat(3,1fr)}
+.c-big{position:relative;flex:1;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
+.c-big .ch{width:150px;position:relative;z-index:1}
+.say{position:relative;z-index:2;background:#fff;border:3px solid var(--ink);border-radius:50%/44%;padding:16px 22px 18px;text-align:center;margin:0 6px 24px;animation:pop .5s cubic-bezier(.3,1.7,.5,1) .3s both}
+.say::after{content:"";position:absolute;left:46%;bottom:-24px;width:26px;height:26px;background:#fff;border-right:3px solid var(--ink);clip-path:polygon(0 0,100% 0,100% 100%);box-shadow:inset 0 3px 0 #fff}
+.say::before{content:"";position:absolute;left:calc(46% - 3px);bottom:-30px;width:32px;height:31px;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 100%,92% 100%,10% 8%);z-index:-1}
+.say small{display:block;font:700 14px/1 "Comic Neue",sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.say b{display:block;font:400 54px/1 "Bangers",sans-serif;letter-spacing:.04em;color:var(--rd);-webkit-text-stroke:1.5px var(--ink);margin-top:6px}
+.think{position:relative;z-index:2;background:#fff;border:3px solid var(--ink);border-radius:46% 54% 50% 50%/60% 55% 45% 40%;padding:14px 26px;margin:0 0 34px 30px;font:400 46px/1 "Bangers",sans-serif;letter-spacing:.12em;animation:pop .5s cubic-bezier(.3,1.7,.5,1) .3s both, float 3s ease-in-out .8s infinite}
+.think::before,.think::after{content:"";position:absolute;background:#fff;border:3px solid var(--ink);border-radius:50%}
+.think::before{width:20px;height:16px;left:30%;bottom:-24px}
+.think::after{width:12px;height:10px;left:24%;bottom:-38px}
+@keyframes float{50%{transform:translateY(-4px)}}
+.shake{animation:shake .5s ease-in-out .9s 3}
+@keyframes shake{25%{transform:translateX(-4px) rotate(-1deg)}75%{transform:translateX(4px) rotate(1deg)}}
+.c-impb{position:relative;z-index:4;margin:0 auto;width:260px;max-width:100%;height:150px;--bc:#fff}
+.c-impb span{font-size:34px;line-height:.95;color:var(--rd);-webkit-text-stroke:1.2px var(--ink);padding:0 30px}
+.sfx{position:absolute;font:400 34px/1 "Bangers",sans-serif;letter-spacing:.04em;color:#fff;-webkit-text-stroke:1.6px var(--ink);text-shadow:3px 3px 0 var(--ink);z-index:3}
+.c-h{font:400 34px/1 "Bangers",sans-serif;letter-spacing:.03em}
+.order{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.order>div{position:relative;border:2.5px solid var(--ink);background:#fff;text-align:center;padding:0 0 3px;font:700 13px/1.1 "Comic Neue",sans-serif;overflow:hidden}
+.order .hd{height:44px;background:var(--cyl);border-bottom:2.5px solid var(--ink);overflow:hidden}
+.order .hd svg{width:100%;height:100%}
+.order .done{opacity:.85}
+.order .now{border-color:var(--rd);box-shadow:0 0 0 2px var(--rd);transform:translateY(-3px)}
+.order .now .hd{background:#f6a596}
+.order .now::after{content:"AGORA";position:absolute;top:2px;left:50%;transform:translateX(-50%);background:var(--rd);color:#fff;font:400 11px/1 "Bangers",sans-serif;letter-spacing:.06em;padding:2px 4px;border:1.5px solid var(--ink)}
+.strip .pn{padding:6px 6px 8px;display:flex;flex-direction:column;align-items:center;min-height:132px;justify-content:space-between}
+.strip .tb{position:relative;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:5px 8px;font:400 19px/1 "Bangers",sans-serif;letter-spacing:.04em;align-self:stretch;text-align:center;animation:pop .45s cubic-bezier(.3,1.7,.5,1) both}
+.strip .tb::after{content:"";position:absolute;left:44%;bottom:-9px;width:10px;height:10px;background:#fff;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg)}
+.strip .hd{width:62px;height:58px;overflow:hidden}
+.strip .hd svg{width:100%;height:100%}
+.strip .nm{font:700 13px/1 "Comic Neue",sans-serif;text-transform:uppercase}
+.c-vote{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vp{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 6px 8px;border:3px solid var(--ink);background:#fff;text-align:center;transition:transform .1s,box-shadow .1s;min-height:44px}
+.vp:nth-child(odd){background:radial-gradient(circle,rgba(18,167,222,.3) 1.3px,transparent 1.9px) 0 0/8px 8px,#fff}
+.vp:hover{transform:translate(-1px,-2px);box-shadow:3px 4px 0 var(--ink)}
+.vp:active{transform:translate(1px,1px);box-shadow:none}
+.vp .ch{width:92px}
+.vp .nm{margin-top:4px;background:var(--ink);color:#fff;font:400 18px/1 "Bangers",sans-serif;letter-spacing:.06em;padding:4px 10px}
+.vp .cl{font:700 14px/1.15 "Comic Neue",sans-serif;margin-top:5px}
+.vp.on{background:radial-gradient(circle,rgba(169,36,24,.4) 1.5px,transparent 2.2px) 0 0/8px 8px,#ffd2c9;box-shadow:0 0 0 3px var(--rd)}
+.vp .acc{width:84px;height:54px;top:-20px;right:-12px;--bc:#fff}
+.vp .acc span{color:var(--rd);font-size:18px}
+.c-end{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;overflow:hidden}
+.c-word{font:400 64px/1 "Bangers",sans-serif;letter-spacing:.05em;color:var(--rd);-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink);animation:pop .6s cubic-bezier(.3,1.7,.5,1) .2s both}
+.c-win{font:400 30px/1 "Bangers",sans-serif;letter-spacing:.04em;background:var(--cy);color:#fff;-webkit-text-stroke:1px var(--ink);text-shadow:2px 2px 0 var(--ink);border:3px solid var(--ink);padding:8px 10px;box-shadow:4px 4px 0 var(--ink)}
+.c-score{display:grid;gap:6px}
+.c-score div{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;border:2.5px solid var(--ink);background:#fff;padding:6px 10px;font:700 17px "Comic Neue",sans-serif}
+.c-score div:first-child{background:var(--cyl)}
+.c-score .pl{font:400 16px/1 "Bangers",sans-serif;letter-spacing:.04em;background:var(--rd);color:#fff;border:2px solid var(--ink);border-radius:50%;width:36px;height:36px;display:grid;place-items:center}
+.c-score .pl.z{background:#ddd;color:var(--ink)}
+.c-score .sc{font:400 24px/1 "Bangers",sans-serif;min-width:24px;text-align:right}
+.replay{cursor:pointer}
+.c-party{display:flex;justify-content:center;align-items:end;padding:26px 4px 6px;margin-top:auto}
+.c-party .ch{width:20%;margin:0 -1px}
+</style>
+
+<nav class="tabs" role="tablist" aria-label="Opções de identidade">
+  <button class="tab" role="tab" data-o="A" aria-selected="true"><b>A</b><span class="lg">Programa de TV</span><span class="sm">TV</span></button>
+  <button class="tab" role="tab" data-o="B" aria-selected="false"><b>B</b><span class="lg">Baile de máscaras</span><span class="sm">Máscaras</span></button>
+  <button class="tab" role="tab" data-o="C" aria-selected="false"><b>C</b><span>Quadrinhos</span></button>
+</nav>
+
+<!-- ============================ A ============================ -->
+<section class="opt oA on" id="opt-A" role="tabpanel">
+  <header class="ohead">
+    <p class="k">Opção A</p>
+    <h2>Programa de TV</h2>
+    <p class="d">O Impostor vira um game show ao vivo: letreiro de lâmpadas, holofotes, painel de letras que gira e botões de buzina. Cada rodada é um bloco do programa e o placar vira com dígitos de plaqueta.</p>
+    <ul class="spec">
+      <li><i style="background:#0d3236"></i>Palco #0D3236</li><li><i style="background:#ffb53d"></i>Lâmpada #FFB53D</li><li><i style="background:#e8352b"></i>No ar #E8352B</li><li><i style="background:#fff3cf"></i>Bulbo #FFF3CF</li>
+      <li>Bungee + Barlow Condensed</li>
+    </ul>
+  </header>
+  <div class="phones">
+    <figure class="ph"><figcaption>1 · Entrada</figcaption><div class="dev"><div class="scr a-scr">
+      <div class="beams"><i></i><i></i></div>
+      <div class="a-top"><span class="air">No ar</span><span class="chipA">Noite de Jogos</span></div>
+      <div class="marq"><p>Ao vivo, da sua sala</p><h3>Impostor</h3></div>
+      <p class="a-lede">Todo mundo recebe a palavra secreta. Menos um. Descubra quem está blefando.</p>
+      <div class="a-panel">
+        <label class="a-lab" for="a-nome">Seu nome</label><input id="a-nome" class="a-in" placeholder="Ex.: Duda" autocomplete="off">
+        <button class="bz">Criar sala</button>
+        <div class="a-or"><span>ou</span></div>
+        <label class="a-lab" for="a-cod">Código da sala</label><input id="a-cod" class="a-in a-code" placeholder="KQ7M" maxlength="4" autocomplete="off">
+        <button class="bz amb">Entrar com código</button>
+      </div>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>2 · Carta: tripulante</figcaption><div class="dev"><div class="scr a-scr replay" data-replay>
+      <div class="beams"><i></i><i></i></div>
+      <div class="a-top"><span class="air">Rodada 1</span><span class="chipA">Tema: Comidas</span></div>
+      <p class="a-kick">A palavra é</p>
+      <div class="flipwrap"><div class="flip" data-word="PIZZA"></div></div>
+      <p class="a-theme">Tema: <b>Comidas</b></p>
+      <div class="a-pod"><div class="cone"></div><div class="ch" data-p="3" data-w="PIZZA"></div><div class="podium">Você</div></div>
+      <p class="a-hint">Dê dicas sem entregar demais para o impostor.</p>
+      <button class="bz">Pronto</button>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>2 · Carta: impostor</figcaption><div class="dev"><div class="scr a-scr replay" data-replay>
+      <div class="beams"><i></i><i></i></div>
+      <div class="siren"></div>
+      <div class="a-top"><span class="air lit">Rodada 1</span><span class="chipA">Tema: Comidas</span></div>
+      <p class="a-kick">A palavra é</p>
+      <div class="flipwrap"><div class="flip unk" data-word="?????" data-shuffle></div></div>
+      <p class="a-imp">Você é o impostor</p>
+      <p class="a-theme">Tema: <b>Comidas</b></p>
+      <div class="a-pod"><div class="ch" data-p="3" data-w="???" data-imp></div><div class="podium" style="border-top-color:var(--red);color:#ff8f84">Você</div></div>
+      <p class="a-hint">Finja que sabe a palavra e tente descobrir qual é.</p>
+      <button class="bz">Pronto</button>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>3 · Rodada de dicas</figcaption><div class="dev"><div class="scr a-scr">
+      <div class="beams"><i></i><i></i></div>
+      <div class="a-top"><span class="air">Dicas</span><span class="chipA">Volta 1 de 2</span></div>
+      <h3 class="a-h">Rodada de dicas</h3>
+      <p class="a-sub">Cada um fala <b>uma palavra</b>, na ordem do palco.</p>
+      <ol class="pods" aria-label="Ordem da rodada">
+        <li class="done"><b>1</b>Bia</li><li class="done"><b>2</b>Caio</li><li class="done"><b>3</b>Ana</li><li class="now"><b>4</b>Você</li><li><b>5</b>Edu</li>
+      </ol>
+      <div class="a-turn">
+        <span class="air lit">Sua vez</span>
+        <label class="a-lab" for="a-dica">Uma palavra só</label>
+        <input id="a-dica" class="a-in" placeholder="Sua dica" maxlength="24" autocomplete="off">
+        <button class="bz">Enviar dica</button>
+      </div>
+      <div class="a-board"><h4>Dicas dadas</h4><ul>
+        <li><span>Bia</span><span class="mini" data-word="QUEIJO"></span></li>
+        <li><span>Caio</span><span class="mini" data-word="FORNO"></span></li>
+        <li><span>Ana</span><span class="mini" data-word="MASSA"></span></li>
+      </ul></div>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>4 · Votação</figcaption><div class="dev"><div class="scr a-scr">
+      <div class="beams"><i></i><i></i></div>
+      <div class="a-top"><span class="air">Votação</span><span class="chipA">Tema: Comidas</span></div>
+      <h3 class="a-h">Quem é o impostor?</h3>
+      <p class="a-sub">Discutam e toquem num suspeito. Dá para trocar até todos votarem.</p>
+      <div class="a-vote">
+        <button class="vc"><div class="ch still" data-nobubble data-vb="14 22 132 172" data-p="0"></div><span class="plate">Ana</span><span class="cl">massa · redonda</span></button>
+        <button class="vc"><div class="ch still" data-nobubble data-vb="14 22 132 172" data-p="1"></div><span class="plate">Bia</span><span class="cl">queijo · fatia</span></button>
+        <button class="vc on" aria-pressed="true"><span class="air lit tag">Seu voto</span><div class="ch still" data-nobubble data-vb="14 22 132 172" data-p="2"></div><span class="plate">Caio</span><span class="cl">forno · quente</span></button>
+        <button class="vc"><div class="ch still" data-nobubble data-vb="14 22 132 172" data-p="4"></div><span class="plate">Edu</span><span class="cl">molho · domingo</span></button>
+      </div>
+      <p class="a-wait">Esperando o voto de Bia e Edu…</p>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>5 · Fim da rodada</figcaption><div class="dev"><div class="scr a-scr">
+      <div class="beams"><i></i><i></i></div>
+      <div class="a-top"><span class="air">Fim da rodada 1</span><span class="chipA">Comidas</span></div>
+      <p class="a-kick">A palavra era</p>
+      <div class="flipwrap"><div class="flip" data-word="PIZZA"></div></div>
+      <div class="applause"><span>Tripulantes venceram!</span></div>
+      <p class="a-sub" style="text-align:center;margin-bottom:4px">Pegaram o Caio, e ele chutou <b>lasanha</b>.</p>
+      <div class="a-cast"><div class="ch" data-p="0" data-nobubble data-vb="0 20 160 172"></div><div class="ch big" data-p="2" data-nobubble data-imp data-vb="0 20 160 172"></div><div class="ch" data-p="1" data-nobubble data-vb="0 20 160 172"></div></div>
+      <div class="a-score"><h4>Placar</h4><ol>
+        <li><span class="pos">1</span><span>Ana</span><span class="plus">+2</span><span class="dig"><i>0</i><i>4</i></span></li>
+        <li><span class="pos">2</span><span>Bia</span><span class="plus">+2</span><span class="dig"><i>0</i><i>4</i></span></li>
+        <li><span class="pos">3</span><span>Duda</span><span class="plus">+2</span><span class="dig"><i>0</i><i>3</i></span></li>
+        <li><span class="pos">4</span><span>Edu</span><span class="plus">+2</span><span class="dig"><i>0</i><i>3</i></span></li>
+        <li><span class="pos">5</span><span>Caio</span><span class="plus z">+0</span><span class="dig"><i>0</i><i>1</i></span></li>
+      </ol></div>
+      <button class="bz">Próxima rodada</button>
+    </div></div></figure>
+  </div>
+</section>
+
+<!-- ============================ B ============================ -->
+<section class="opt oB" id="opt-B" role="tabpanel">
+  <header class="ohead">
+    <p class="k">Opção B</p>
+    <h2>Baile de máscaras</h2>
+    <p class="d">Uma comédia de enganos em cartaz: cortinas de veludo verde, frisos dourados, programa de teatro e ingressos com picote. O impostor é quem está atrás da máscara, e a revelação acontece quando a cortina abre.</p>
+    <ul class="spec">
+      <li><i style="background:#0f4a3a"></i>Veludo #0F4A3A</li><li><i style="background:#d9b45f"></i>Ouro #D9B45F</li><li><i style="background:#f3eee2"></i>Programa #F3EEE2</li><li><i style="background:#17140f"></i>Tinta #17140F</li>
+      <li>Limelight + Bodoni Moda itálico + Josefin Sans</li>
+    </ul>
+  </header>
+  <div class="phones">
+    <figure class="ph"><figcaption>1 · Entrada</figcaption><div class="dev"><div class="scr b-scr has-v">
+      <div class="valance"></div><div class="drape l"></div><div class="drape r"></div>
+      <div class="b-in">
+        <div class="bill">
+          <p class="esta">Esta noite, em cartaz</p>
+          <h3>Impostor</h3>
+          <p class="sub">uma comédia de enganos em várias rodadas</p>
+          <div class="rule"><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8 Q5 2 11 4 Q15 5 17 8 Q19 5 23 4 Q29 2 33 8 Q29 14 23 12 Q19 11 17 8 Q15 11 11 12 Q5 14 1 8Z" fill="currentColor"/><ellipse cx="10" cy="8" rx="3" ry="2" fill="#f3eee2"/><ellipse cx="24" cy="8" rx="3" ry="2" fill="#f3eee2"/></svg></div>
+          <label class="b-lab" for="b-nome">Seu nome</label><input id="b-nome" class="b-field" placeholder="como no programa" autocomplete="off">
+          <button class="tk">Criar sala</button>
+          <p class="b-or">ou</p>
+          <label class="b-lab" for="b-cod">Código da sala</label><input id="b-cod" class="b-field" placeholder="KQ7M" maxlength="4" autocomplete="off" style="font-style:normal;letter-spacing:.3em;text-transform:uppercase;font-family:'Josefin Sans',sans-serif">
+          <button class="tk ink">Entrar com código</button>
+        </div>
+        <p class="b-hint">Todos recebem a mesma palavra. Um de vocês só finge que sabe.</p>
+      </div>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>2 · Carta: tripulante</figcaption><div class="dev"><div class="scr b-scr has-v replay" data-replay>
+      <div class="valance"></div><div class="drape l"></div><div class="drape r"></div>
+      <div class="b-in">
+        <p class="b-kick">Ato I · Rodada 1</p>
+        <div class="stagecard">
+          <div class="curt l"></div><div class="curt r"></div>
+          <div class="ticket">
+            <p class="adm">Ingresso de tripulante</p>
+            <p class="wd">Pizza</p>
+            <p class="adm" style="letter-spacing:.18em">é a palavra secreta</p>
+            <div class="perf"></div>
+            <p class="th">Tema: <b>Comidas</b></p>
+          </div>
+          <div class="b-stage"><div class="ch" data-p="3" data-w="PIZZA"></div></div>
+        </div>
+        <p class="b-hint">Dê dicas sem entregar demais para o impostor.</p>
+        <button class="tk">Pronto</button>
+      </div>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>2 · Carta: impostor</figcaption><div class="dev"><div class="scr b-scr has-v replay" data-replay>
+      <div class="valance"></div><div class="drape l"></div><div class="drape r"></div>
+      <div class="b-in">
+        <p class="b-kick">Ato I · Rodada 1</p>
+        <div class="stagecard">
+          <div class="curt l"></div><div class="curt r"></div>
+          <div class="ticket dark">
+            <svg class="masks" viewBox="0 0 72 40" aria-hidden="true"><path d="M4 8 Q18 2 32 8 Q34 24 18 34 Q4 26 4 8Z" fill="currentColor"/><path d="M11 15 q3-3 6 0 M21 15 q3-3 6 0" stroke="#17140f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M12 24 Q18 30 25 24" stroke="#17140f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M40 8 Q54 2 68 8 Q68 26 54 34 Q38 24 40 8Z" fill="#f3eee2"/><path d="M47 17 q3 3 6 0 M57 17 q3 3 6 0" stroke="#17140f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M48 28 Q54 22 61 28" stroke="#17140f" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+            <p class="adm">Ingresso sem palavra</p>
+            <p class="b-impt">Você é o impostor</p>
+            <div class="perf"></div>
+            <p class="th">Tema: <b style="color:var(--gold)">Comidas</b></p>
+          </div>
+          <div class="b-stage"><div class="ch" data-p="3" data-w="???" data-imp data-mask></div></div>
+        </div>
+        <p class="b-hint">Finja que sabe a palavra e tente descobrir qual é.</p>
+        <button class="tk">Pronto</button>
+      </div>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>3 · Rodada de dicas</figcaption><div class="dev"><div class="scr b-scr has-v">
+      <div class="valance"></div><div class="drape l"></div><div class="drape r"></div>
+      <div class="b-in">
+        <p class="b-kick">Ato I · Volta 1 de 2</p>
+        <h3 class="b-h">Rodada de dicas</h3>
+        <p class="b-sub">Cada um diz <b>uma palavra</b>, por ordem de entrada.</p>
+        <div class="cast" aria-label="Ordem da rodada">
+          <div class="cam done"><div class="ring"><div data-head="1"></div></div>Bia</div>
+          <div class="cam done"><div class="ring"><div data-head="2"></div></div>Caio</div>
+          <div class="cam done"><div class="ring"><div data-head="0"></div></div>Ana</div>
+          <div class="cam now"><div class="ring"><div data-head="3"></div></div>Você</div>
+          <div class="cam"><div class="ring"><div data-head="4"></div></div>Edu</div>
+        </div>
+        <div class="line-in">
+          <div class="cue"><span>Sua fala</span><span class="b-lab" style="margin:0">em cena</span></div>
+          <label class="b-lab" for="b-dica">Uma palavra só</label>
+          <input id="b-dica" class="b-field" placeholder="sua dica" maxlength="24" autocomplete="off">
+          <button class="tk ink">Enviar dica</button>
+        </div>
+        <div class="script"><h4>Falas até agora</h4>
+          <p>Bia<em>queijo</em></p><p>Caio<em>forno</em></p><p>Ana<em>massa</em></p>
+        </div>
+      </div>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>4 · Votação</figcaption><div class="dev"><div class="scr b-scr has-v">
+      <div class="valance"></div><div class="drape l"></div><div class="drape r"></div>
+      <div class="b-in">
+        <p class="b-kick">Ato II · Votação</p>
+        <h3 class="b-h">Quem é o impostor?</h3>
+        <p class="b-sub">Discutam e escolham quem tira a máscara.</p>
+        <div class="b-vote">
+          <button class="stub"><div class="oval"><div class="ch still" data-p="0" data-vb="22 18 116 150" data-nobubble></div></div><span class="nm">Ana</span><span class="cl">massa, redonda</span></button>
+          <button class="stub"><div class="oval"><div class="ch still" data-p="1" data-vb="22 18 116 150" data-nobubble></div></div><span class="nm">Bia</span><span class="cl">queijo, fatia</span></button>
+          <button class="stub on" aria-pressed="true"><span class="stamp">Acusado</span><div class="oval"><div class="ch still" data-p="2" data-vb="22 18 116 150" data-nobubble></div></div><span class="nm">Caio</span><span class="cl">forno, quente</span></button>
+          <button class="stub"><div class="oval"><div class="ch still" data-p="4" data-vb="22 18 116 150" data-nobubble></div></div><span class="nm">Edu</span><span class="cl">molho, domingo</span></button>
+        </div>
+        <p class="b-hint">Dá para trocar o voto até a cortina fechar.</p>
+      </div>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>5 · Fim da rodada</figcaption><div class="dev"><div class="scr b-scr has-v b-end">
+      <div class="valance"></div><div class="drape l"></div><div class="drape r"></div>
+      <div class="b-in">
+        <p class="b-kick">Fim do ato I</p>
+        <div class="ticket" style="margin-top:12px">
+          <p class="adm">A palavra era</p>
+          <p class="wd">Pizza</p>
+          <div class="perf"></div>
+          <p class="th">Tema: <b>Comidas</b></p>
+        </div>
+        <p class="b-res">Tripulantes venceram!</p>
+        <p class="b-sub">Caio tirou a máscara e chutou <b>lasanha</b>.</p>
+        <div class="bow"><div class="ch" data-p="0" data-nobubble data-vb="0 20 160 172"></div><div class="ch big" data-p="2" data-nobubble data-imp data-mask data-vb="0 0 160 192"></div><div class="ch" data-p="1" data-nobubble data-vb="0 20 160 172"></div></div>
+        <div class="applb"><h4>Aplausos da noite</h4>
+          <p>Ana<span class="pt">4</span><span class="pl">+2</span></p>
+          <p>Bia<span class="pt">4</span><span class="pl">+2</span></p>
+          <p>Duda<span class="pt">3</span><span class="pl">+2</span></p>
+          <p>Edu<span class="pt">3</span><span class="pl">+2</span></p>
+          <p>Caio<span class="pt">1</span><span class="pl z">+0</span></p>
+        </div>
+        <button class="tk">Próxima rodada</button>
+      </div>
+    </div></div></figure>
+  </div>
+</section>
+
+<!-- ============================ C ============================ -->
+<section class="opt oC" id="opt-C" role="tabpanel">
+  <header class="ohead">
+    <p class="k">Opção C</p>
+    <h2>Quadrinhos</h2>
+    <p class="d">Cada tela é uma página de gibi: quadros com traço grosso, retícula de pontos, balões de fala como interface e onomatopeias. A rodada de dicas vira uma tirinha em que cada jogador ganha seu quadro.</p>
+    <ul class="spec">
+      <li><i style="background:#12a7de"></i>Ciano #12A7DE</li><li><i style="background:#e8402f"></i>Vermelho #E8402F</li><li><i style="background:#fbfaf6"></i>Papel #FBFAF6</li><li><i style="background:#121212"></i>Nanquim #121212</li>
+      <li>Bangers + Comic Neue</li>
+    </ul>
+  </header>
+  <div class="phones">
+    <figure class="ph"><figcaption>1 · Entrada</figcaption><div class="dev"><div class="scr c-scr">
+      <div class="pn cy" style="padding:16px 12px 14px">
+        <span class="issue">Nº 1</span>
+        <div class="burst wig" style="width:84px;height:62px;left:6px;top:4px;--bc:#fff"><span>PSST!</span></div>
+        <h3 class="c-title" style="margin-top:44px">Impostor</h3>
+        <p class="c-lede">Todos sabem a palavra secreta. Menos um.</p>
+      </div>
+      <div class="pn">
+        <label class="c-lab" for="c-nome">Seu nome</label>
+        <div class="balwrap"><input id="c-nome" class="bal" placeholder="Ex.: Duda" autocomplete="off"></div>
+        <button class="cb" style="margin-top:20px">Criar sala</button>
+      </div>
+      <div class="c-or">ou</div>
+      <div class="pn">
+        <label class="c-lab" for="c-cod">Código da sala</label>
+        <div class="balwrap"><input id="c-cod" class="bal" placeholder="KQ7M" maxlength="4" autocomplete="off" style="letter-spacing:.3em;text-transform:uppercase"></div>
+        <button class="cb cy" style="margin-top:20px">Entrar com código</button>
+      </div>
+      <div class="pn cy c-party"><div class="ch" data-p="0" data-nobubble data-vb="0 20 160 172"></div><div class="ch" data-p="1" data-nobubble data-vb="0 20 160 172"></div><div class="ch" data-p="2" data-nobubble data-imp data-vb="0 20 160 172"></div><div class="ch" data-p="3" data-nobubble data-vb="0 20 160 172"></div><div class="ch" data-p="4" data-nobubble data-vb="0 20 160 172"></div></div>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>2 · Carta: tripulante</figcaption><div class="dev"><div class="scr c-scr replay" data-replay>
+      <div class="c-row two"><span class="cap">Rodada 1</span><span class="cap" style="text-align:right">Tema: Comidas</span></div>
+      <div class="pn cy c-big">
+        <div class="burst wig" style="width:96px;height:70px;left:8px;top:10px"><span>PSST!</span></div>
+        <div class="say"><small>A palavra é</small><b>PIZZA</b></div>
+        <div class="ch" data-p="3" data-nobubble data-vb="0 20 160 172"></div>
+      </div>
+      <div class="pn" style="text-align:center"><span class="c-lab" style="margin:0">Tema: Comidas</span><p class="c-lede" style="font-weight:400;margin-top:4px">Dê dicas sem entregar demais para o impostor.</p></div>
+      <button class="cb">Pronto</button>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>2 · Carta: impostor</figcaption><div class="dev"><div class="scr c-scr replay" data-replay>
+      <div class="c-row two"><span class="cap">Rodada 1</span><span class="cap" style="text-align:right">Tema: Comidas</span></div>
+      <div class="pn rd c-big shake">
+        <div class="burst c-impb" style="position:relative;margin-top:4px"><span>Você é o impostor!</span></div>
+        <span class="sfx wig" style="left:14px;bottom:96px">GULP!</span>
+        <div class="think">???</div>
+        <div class="ch" data-p="3" data-imp data-nobubble data-vb="0 20 160 172"></div>
+      </div>
+      <div class="pn" style="text-align:center"><span class="c-lab" style="margin:0">Tema: Comidas</span><p class="c-lede" style="font-weight:400;margin-top:4px">Finja que sabe a palavra e tente descobrir qual é.</p></div>
+      <button class="cb">Pronto</button>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>3 · Rodada de dicas</figcaption><div class="dev"><div class="scr c-scr">
+      <div class="c-row two"><span class="cap">Volta 1 de 2</span><span class="cap" style="text-align:right">Tema: Comidas</span></div>
+      <h3 class="c-h">Rodada de dicas</h3>
+      <div class="order" aria-label="Ordem da rodada">
+        <div class="done"><div class="hd" data-head="1"></div>Bia</div>
+        <div class="done"><div class="hd" data-head="2"></div>Caio</div>
+        <div class="done"><div class="hd" data-head="0"></div>Ana</div>
+        <div class="now"><div class="hd" data-head="3"></div>Você</div>
+        <div><div class="hd" data-head="4"></div>Edu</div>
+      </div>
+      <div class="c-row three strip">
+        <div class="pn cy"><span class="tb">queijo</span><div class="hd" data-head="1"></div><span class="nm">Bia</span></div>
+        <div class="pn"><span class="tb" style="animation-delay:.15s">forno</span><div class="hd" data-head="2"></div><span class="nm">Caio</span></div>
+        <div class="pn cy"><span class="tb" style="animation-delay:.3s">massa</span><div class="hd" data-head="0"></div><span class="nm">Ana</span></div>
+      </div>
+      <div class="pn rd" style="padding-top:14px">
+        <span class="sfx wig" style="right:10px;top:8px;font-size:26px">HMM?</span>
+        <label class="c-lab" for="c-dica" style="padding-right:64px">Sua vez! Uma palavra só</label>
+        <div class="balwrap"><input id="c-dica" class="bal" placeholder="Sua dica" maxlength="24" autocomplete="off"></div>
+        <button class="cb" style="margin-top:20px">Enviar dica</button>
+      </div>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>4 · Votação</figcaption><div class="dev"><div class="scr c-scr">
+      <div class="c-row two"><span class="cap">Votação</span><span class="cap" style="text-align:right">Tema: Comidas</span></div>
+      <h3 class="c-h">Quem é o impostor?</h3>
+      <p class="c-lede" style="text-align:left;font-weight:400;font-size:17px">Discutam e toquem num suspeito. Dá para trocar até todos votarem.</p>
+      <div class="c-vote">
+        <button class="vp"><div class="ch still" data-nobubble data-vb="14 22 132 172" data-p="0"></div><span class="nm">Ana</span><span class="cl">massa, redonda</span></button>
+        <button class="vp"><div class="ch still" data-nobubble data-vb="14 22 132 172" data-p="1"></div><span class="nm">Bia</span><span class="cl">queijo, fatia</span></button>
+        <button class="vp on" aria-pressed="true"><span class="burst acc wig"><span>ACUSO!</span></span><div class="ch still" data-nobubble data-vb="14 22 132 172" data-p="2"></div><span class="nm">Caio</span><span class="cl">forno, quente</span></button>
+        <button class="vp"><div class="ch still" data-nobubble data-vb="14 22 132 172" data-p="4"></div><span class="nm">Edu</span><span class="cl">molho, domingo</span></button>
+      </div>
+      <span class="cap" style="text-align:center">Esperando o voto de Bia e Edu…</span>
+    </div></div></figure>
+
+    <figure class="ph"><figcaption>5 · Fim da rodada</figcaption><div class="dev"><div class="scr c-scr">
+      <div class="pn cy c-end">
+        <div class="burst wig" style="width:92px;height:68px;right:8px;top:8px;--bc:#fff"><span>POW!</span></div>
+        <span class="cap" style="position:absolute;left:8px;top:8px">Fim da rodada 1</span>
+        <p class="c-lab" style="margin-top:52px">A palavra era</p>
+        <p class="c-word">PIZZA</p>
+        <div style="display:flex;align-items:end;justify-content:center;margin-top:0"><div class="ch" data-p="0" data-nobubble data-vb="0 20 160 172" style="width:74px"></div><div class="ch" data-p="2" data-nobubble data-imp data-vb="0 20 160 172" style="width:88px"></div><div class="ch" data-p="1" data-nobubble data-vb="0 20 160 172" style="width:74px"></div></div>
+      </div>
+      <p class="c-win">Tripulantes venceram!</p>
+      <p class="c-lede" style="font-weight:400">Pegaram o Caio, e ele chutou <b>lasanha</b>.</p>
+      <div class="c-score">
+        <div>Ana<span class="pl">+2</span><span class="sc">4</span></div>
+        <div>Bia<span class="pl">+2</span><span class="sc">4</span></div>
+        <div>Duda<span class="pl">+2</span><span class="sc">3</span></div>
+        <div>Edu<span class="pl">+2</span><span class="sc">3</span></div>
+        <div>Caio<span class="pl z">+0</span><span class="sc">1</span></div>
+      </div>
+      <button class="cb">Próxima rodada</button>
+    </div></div></figure>
+  </div>
+</section>
+
+<script>
+/* ---------- personagens (copiado de modelos2.html) ---------- */
+const F = n => `style="fill:var(--k-${n})"`;
+const O = 'class="ol"';
+const limb = (d, c) => `<path d="${d}" class="lo"/><path d="${d}" class="li" style="stroke:var(--k-${c})"/>`;
+const legs = c => `<rect ${O} x="61" y="150" width="15" height="32" rx="6" ${F(c)}/><rect ${O} x="84" y="150" width="15" height="32" rx="6" ${F(c)}/><ellipse ${O} cx="66" cy="184" rx="13" ry="6" ${F("shoe")}/><ellipse ${O} cx="94" cy="184" rx="13" ry="6" ${F("shoe")}/>`;
+const TORSO = "M42 162 Q40 106 80 104 Q120 106 118 162 Z";
+const head = `<circle ${O} cx="80" cy="66" r="34" ${F("skin")}/>`;
+const cheeks = `<circle cx="61" cy="78" r="5" ${F("cheek")} opacity=".6"/><circle cx="99" cy="78" r="5" ${F("cheek")} opacity=".6"/>`;
+let uid = 0;
+const star = (x, y, s, d) => `<path class="twinkle" style="animation-delay:${d}s;fill:var(--k-halo)" d="M${x} ${y - s}L${x + s * .3} ${y - s * .3}L${x + s} ${y}L${x + s * .3} ${y + s * .3}L${x} ${y + s}L${x - s * .3} ${y + s * .3}L${x - s} ${y}L${x - s * .3} ${y - s * .3}Z"/>`;
+
+const CH = {
+  assassino() {
+    const id = "cl" + (uid++);
+    return `<g class="sneak">${legs("dark")}
+      <clipPath id="${id}"><path d="${TORSO}"/></clipPath>
+      <path ${O} d="${TORSO}" ${F("dark")}/>
+      <g clip-path="url(#${id})"><rect x="30" y="116" width="100" height="8" ${F("stripe")}/><rect x="30" y="132" width="100" height="8" ${F("stripe")}/><rect x="30" y="148" width="100" height="8" ${F("stripe")}/></g>
+      ${limb("M50 118 Q32 136 46 150", "dark")}<circle ${O} cx="46" cy="152" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q132 116 132 96", "dark")}
+      <polygon ${O} points="127,86 137,86 132,52" ${F("blade")}/><rect ${O} x="122" y="84" width="20" height="6" rx="3" ${F("acc")}/>
+      <circle ${O} cx="132" cy="94" r="8" ${F("skin")}/>
+      ${head}
+      <path ${O} d="M46 58 Q46 22 80 22 Q114 22 114 58 Z" ${F("dark")}/><rect ${O} x="43" y="50" width="74" height="11" rx="5" ${F("stripe")}/>
+      <rect ${O} x="45" y="61" width="70" height="17" rx="8" ${F("mask")}/>
+      <ellipse cx="67" cy="69" rx="8" ry="5.5" ${F("eye")}/><ellipse cx="93" cy="69" rx="8" ry="5.5" ${F("eye")}/>
+      <g class="eyes"><circle cx="67" cy="69" r="3.4" ${F("pupil")}/><circle cx="93" cy="69" r="3.4" ${F("pupil")}/></g>
+      <path class="line" d="M68 88 Q82 95 95 85"/>
+    </g>`;
+  },
+  detetive() {
+    return `<g class="bob">${legs("pants")}
+      <path ${O} d="M40 166 Q38 106 80 104 Q122 106 120 166 Z" ${F("coat")}/>
+      <path class="line" style="stroke:var(--ol);stroke-width:2.5px" d="M80 106 L80 164 M66 108 L80 128 L94 108"/>
+      <rect ${O} x="41" y="136" width="78" height="9" ${F("hat")}/><circle cx="72" cy="150" r="2.5" ${F("hat")}/><circle cx="72" cy="158" r="2.5" ${F("hat")}/>
+      ${limb("M50 118 Q34 136 48 152", "coat")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${head}
+      <g class="eyes"><circle cx="68" cy="68" r="4.2" ${F("pupil")}/><circle cx="92" cy="68" r="4.2" ${F("pupil")}/></g>
+      <path class="line" d="M60 56 L74 58 M86 54 Q94 50 101 54"/>
+      <path ${O} d="M64 84 Q72 77 80 83 Q88 77 96 84 Q88 90 80 86 Q72 90 64 84Z" ${F("hat")}/>
+      <ellipse ${O} cx="80" cy="40" rx="47" ry="9" ${F("hat")}/><path ${O} d="M54 40 Q53 12 80 12 Q107 12 106 40 Z" ${F("hat")}/><rect x="55" y="30" width="50" height="7" ${F("acc")}/>
+      <g class="scan">${limb("M110 120 L120 124", "coat")}<circle ${O} cx="120" cy="124" r="8" ${F("skin")}/>
+        <path d="M124 118 L136 100" style="stroke:var(--k-hat);stroke-width:7px;stroke-linecap:round"/>
+        <circle cx="146" cy="86" r="17" style="fill:rgba(220,240,255,.28)"/><circle cx="146" cy="86" r="17" style="fill:none;stroke:var(--k-acc);stroke-width:5px"/>
+        <path d="M138 80 Q142 75 148 76" style="fill:none;stroke:#fff;stroke-width:2.5px;stroke-linecap:round;opacity:.8"/></g>
+    </g>`;
+  },
+  anjo() {
+    return `<g class="bob">
+      <path ${O} class="ol flap-l" d="M54 118 Q8 92 16 142 Q34 154 58 138 Z" ${F("wing")}/>
+      <path ${O} class="ol flap-r" d="M106 118 Q152 92 144 142 Q126 154 102 138 Z" ${F("wing")}/>
+      <ellipse ${O} cx="68" cy="184" rx="11" ry="5" ${F("skin")}/><ellipse ${O} cx="92" cy="184" rx="11" ry="5" ${F("skin")}/>
+      <path ${O} d="M44 184 Q46 108 80 104 Q114 108 116 184 Z" ${F("robe")}/>
+      <path d="M70 150 Q80 156 90 150" style="fill:none;stroke:var(--k-halo);stroke-width:3px"/>
+      ${limb("M54 120 Q60 140 76 140", "robe")}${limb("M106 120 Q100 140 84 140", "robe")}<circle ${O} cx="80" cy="140" r="8" ${F("skin")}/>
+      ${head}
+      <circle ${O} cx="58" cy="44" r="10" ${F("hair")}/><circle ${O} cx="74" cy="36" r="11" ${F("hair")}/><circle ${O} cx="90" cy="36" r="11" ${F("hair")}/><circle ${O} cx="104" cy="45" r="10" ${F("hair")}/>
+      <path class="line" d="M62 68 Q68 62 74 68 M86 68 Q92 62 98 68"/><path class="line" d="M70 82 Q80 90 90 82"/>${cheeks}
+      <ellipse class="halo" cx="80" cy="16" rx="24" ry="7" style="fill:none;stroke:var(--k-halo);stroke-width:5px"/>
+      ${star(24, 70, 7, 0)}${star(140, 60, 6, .6)}${star(132, 168, 5, 1.1)}${star(22, 160, 5, .3)}
+    </g>`;
+  },
+  civil() {
+    return `<g class="bob">${legs("pj")}
+      <path ${O} d="${TORSO}" ${F("pj")}/>
+      <circle cx="62" cy="124" r="3" ${F("pjdot")}/><circle cx="96" cy="120" r="3" ${F("pjdot")}/><circle cx="80" cy="140" r="3" ${F("pjdot")}/><circle cx="58" cy="150" r="3" ${F("pjdot")}/><circle cx="102" cy="148" r="3" ${F("pjdot")}/>
+      ${limb("M50 118 Q36 136 48 152", "pj")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q124 136 112 152", "pj")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/>
+      ${head}
+      <path ${O} d="M46 56 Q58 14 122 6 Q102 30 114 56 Z" ${F("cap")}/><rect ${O} x="44" y="50" width="72" height="10" rx="5" ${F("pjdot")}/><circle ${O} cx="122" cy="7" r="7" ${F("pjdot")}/>
+      <path class="line" d="M62 70 Q68 75 74 70 M86 70 Q92 75 98 70"/><ellipse cx="80" cy="86" rx="5" ry="4" ${F("pupil")}/>${cheeks}
+      <g style="font:800 18px var(--fd);fill:var(--ink)"><text class="zzz" x="116" y="44">z</text><text class="zzz" x="128" y="28" style="animation-delay:1s;font-size:22px">z</text><text class="zzz" x="142" y="12" style="animation-delay:2s;font-size:26px">Z</text></g>
+    </g>`;
+  },
+  pessoa(shirt, hair, word, imp, i) {
+    return `<g class="bob" style="animation-delay:${i * .25}s">${legs("pants")}
+      <path ${O} d="${TORSO}" style="fill:${shirt}"/>
+      ${imp ? `<text x="80" y="138" text-anchor="middle" style="font:800 13px var(--fd);fill:#fff;letter-spacing:.02em">IMPOSTOR</text>` : ""}
+      ${limb("M50 118 Q36 136 48 152", "pants")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q124 136 112 152", "pants")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/>
+      ${head}<path ${O} d="M46 62 Q44 28 80 28 Q118 28 114 62 Q100 44 80 46 Q60 44 46 62Z" style="fill:${hair}"/>
+      ${imp ? `<g class="eyes"><circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/></g><path class="line" d="M68 88 Q74 84 80 88 Q86 92 92 88"/><path class="sweat" d="M110 56 Q114 64 110 68 Q106 64 110 56Z" style="fill:#7fd3ff"/>`
+            : `<circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/><path class="line" d="M70 84 Q80 92 90 84"/>${cheeks}`}
+      <g class="bubble" style="animation-delay:${i * .4}s"><rect ${O} x="34" y="-34" width="92" height="34" rx="12" style="fill:${imp ? "var(--acc)" : "#fff"}"/><path d="M72 -1 L80 10 L88 -1Z" style="fill:${imp ? "var(--acc)" : "#fff"}"/>
+        <text x="80" y="-11" text-anchor="middle" style="font:800 17px var(--fd);fill:${imp ? "var(--bg)" : "#151515"}">${word}</text></g>
+    </g>`;
+  }
+};
+
+/* pessoa andando (Impostor): pernas balançando, holofote só no impostor */
+const walkLegs = c => `<g class="leg"><rect ${O} x="61" y="148" width="15" height="34" rx="6" ${F(c)}/><ellipse ${O} cx="66" cy="184" rx="13" ry="6" ${F("shoe")}/></g><g class="leg leg2"><rect ${O} x="84" y="148" width="15" height="34" rx="6" ${F(c)}/><ellipse ${O} cx="94" cy="184" rx="13" ry="6" ${F("shoe")}/></g>`;
+CH.pessoa = (shirt, hair, word, imp, i) => `<g class="walk" style="animation-delay:${-i * .17}s">${walkLegs("pants")}
+  <path ${O} d="${TORSO}" style="fill:${shirt}"/>
+  ${imp ? `<text x="80" y="138" text-anchor="middle" style="font:800 10.5px var(--fd);fill:#fff">IMPOSTOR</text>` : ""}
+  <g class="arm">${limb("M50 118 Q36 136 48 152", "pants")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/></g>
+  <g class="arm arm2">${limb("M110 118 Q124 136 112 152", "pants")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/></g>
+  ${head}<path ${O} d="M46 62 Q44 28 80 28 Q118 28 114 62 Q100 44 80 46 Q60 44 46 62Z" style="fill:${hair}"/>
+  ${imp ? `<g class="eyes"><circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/></g><path class="line" d="M68 88 Q74 84 80 88 Q86 92 92 88"/><path class="sweat" d="M110 56 Q114 64 110 68 Q106 64 110 56Z" style="fill:#7fd3ff"/>`
+        : `<circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/><path class="line" d="M70 84 Q80 92 90 84"/>${cheeks}`}
+
+  <g class="bubble" style="animation-delay:${i * .4}s"><rect ${O} x="34" y="-34" width="92" height="34" rx="12" style="fill:${imp ? "var(--acc)" : "#fff"}"/><path d="M72 -1 L80 10 L88 -1Z" style="fill:${imp ? "var(--acc)" : "#fff"}"/>
+    <text x="80" y="-11" text-anchor="middle" style="font:800 17px var(--fd);fill:${imp ? "#fff" : "#151515"}">${word}</text></g></g>`;
+const chr = (inner, vb = "0 -40 160 240", cls = "chr") => `<svg class="${cls}" viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
+
+/* elenco de exemplo: Ana, Bia, Caio, Duda (você), Edu */
+const PEOPLE = [["var(--p1)", "#3a2a1e"], ["var(--p2)", "#e8b04a"], ["var(--p5)", "#1c1c1c"], ["var(--p3)", "#6b3b1f"], ["var(--p4)", "#c9673a"]];
+const MASK = `<g class="maskdrop"><path class="ol" d="M36 66 Q36 50 58 52 Q72 54 80 61 Q88 54 102 52 Q124 50 124 66 Q122 84 102 84 Q88 84 80 75 Q72 84 58 84 Q38 84 36 66Z" style="fill:#d9b45f"/>
+  <path d="M42 64 Q46 56 58 57 M118 64 Q114 56 102 57" style="fill:none;stroke:#f3dc9a;stroke-width:2.5px;stroke-linecap:round"/>
+  <ellipse cx="62" cy="68" rx="10" ry="6.5" style="fill:#17140f"/><ellipse cx="98" cy="68" rx="10" ry="6.5" style="fill:#17140f"/>
+  <circle cx="64" cy="68" r="2.6" fill="#fff"/><circle cx="100" cy="68" r="2.6" fill="#fff"/>
+  <path class="ol" d="M116 58 Q134 34 126 4 Q146 30 124 62Z" style="fill:#0f6b52"/><path d="M121 54 Q132 34 128 14" style="fill:none;stroke:#3fbf8a;stroke-width:2px"/></g>`;
+
+function drawPeople(root) {
+  root.querySelectorAll("[data-p]").forEach(el => {
+    const i = +el.dataset.p, [s, h] = PEOPLE[i], imp = el.hasAttribute("data-imp");
+    let inner = CH.pessoa(s, h, el.dataset.w || "", imp, i);
+    if (el.hasAttribute("data-nobubble")) inner = inner.replace(/<g class="bubble"[\s\S]*?<\/g><\/g>$/, "</g>");
+    if (el.hasAttribute("data-mask")) inner += MASK;
+    el.innerHTML = chr(inner, el.dataset.vb || "0 -40 160 240", el.dataset.vb ? "chr crop" : "chr");
+  });
+  root.querySelectorAll("[data-head]").forEach(el => {
+    const i = +el.dataset.head, [s, h] = PEOPLE[i];
+    let inner = CH.pessoa(s, h, "", false, i).replace(/<g class="bubble"[\s\S]*?<\/g><\/g>$/, "</g>");
+    el.innerHTML = chr(inner, "38 24 84 84", "chr crop still");
+    el.classList.add("still");
+  });
+}
+drawPeople(document);
+
+/* ---------- painel de letras (A) ---------- */
+const AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const rnd = () => AZ[Math.floor(Math.random() * 26)];
+const shufflers = new Set();
+function runFlip(el) {
+  const word = el.dataset.word, forever = el.hasAttribute("data-shuffle");
+  el.innerHTML = [...word].map(() => "<span>&nbsp;</span>").join("");
+  const tiles = [...el.children];
+  tiles.forEach((t, i) => {
+    let n = 0; const stop = 8 + i * 4;
+    const iv = setInterval(() => {
+      n++;
+      const land = !forever && n >= stop;
+      t.textContent = land ? word[i] : (forever && n % 6 === 0 ? "?" : rnd());
+      t.classList.remove("tick"); void t.offsetWidth; t.classList.add("tick");
+      if (land) clearInterval(iv);
+    }, forever ? 140 + i * 25 : 70);
+    if (forever) shufflers.add(iv);
+  });
+}
+document.querySelectorAll(".mini").forEach(el => el.innerHTML = [...el.dataset.word].map(c => `<i>${c}</i>`).join(""));
+
+function playOpt(sec) {
+  shufflers.forEach(clearInterval); shufflers.clear();
+  sec.querySelectorAll(".flip").forEach(runFlip);
+}
+
+/* ---------- abas ---------- */
+const tabs = [...document.querySelectorAll(".tab")];
+function show(o) {
+  tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.o === o));
+  document.querySelectorAll(".opt").forEach(s => s.classList.toggle("on", s.id === "opt-" + o));
+  playOpt(document.getElementById("opt-" + o));
+  try { localStorage.setItem("impostor-visual-opt", o); } catch (e) {}
+}
+tabs.forEach(t => t.addEventListener("click", () => { show(t.dataset.o); window.scrollTo({ top: 0 }); }));
+let start = "A"; try { start = localStorage.getItem("impostor-visual-opt") || "A"; } catch (e) {}
+show(["A", "B", "C"].includes(start) ? start : "A");
+
+/* tocar na carta repete a revelação */
+document.addEventListener("click", e => {
+  const scr = e.target.closest("[data-replay]");
+  if (!scr || e.target.closest("button,input")) return;
+  const c = scr.cloneNode(true); scr.replaceWith(c);
+  c.querySelectorAll(".flip").forEach(runFlip);
+});
+</script>
