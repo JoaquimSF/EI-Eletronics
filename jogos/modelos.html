@@ -4,10 +4,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Figtree:wght@400;500;700&display=swap">
 <style>
-/* Layout: Noite Carmesim. One column on phones, splits from 900px; noir city behind the hero, drifting clue bubbles behind Impostor; two character styles (data-s) over one markup. */
+/* Layout: Noite Carmesim. One column on phones, splits from 900px; noir city behind the hero, Impostor on a crimson gradient with walking players and a spotlight that follows the impostor. */
 :root{
   --bg:#0a0a0a;--surf:#151515;--surf2:#1f1f1f;--ink:#efefef;--mut:#9a9a9a;--acc:#b11226;--acc-hi:#ff5a6c;--gold:#ffcf4a;--sky:#5ab9fc;
   --fd:'Sora',system-ui,sans-serif;--fb:'Figtree',system-ui,sans-serif;--rad:14px;
+  --ol:#0a0a0a;--sw:3.5px;
+  --k-skin:#f2c29b;--k-cheek:#e8907a;--k-eye:#ffffff;--k-pupil:#141414;--k-dark:#262626;--k-stripe:#e9e3d6;--k-mask:#111;
+  --k-blade:#d9dde3;--k-acc:#b11226;--k-shoe:#3a3a3a;--k-coat:#b8874f;--k-hat:#5b3a22;--k-pants:#3b4252;
+  --k-robe:#f7f3ea;--k-wing:#ffffff;--k-halo:#ffcf4a;--k-hair:#f0c35a;--k-pj:#6f9fd8;--k-pjdot:#e6f0ff;--k-cap:#4f7fc0;
+  --p1:#d0453b;--p2:#3f8f6a;--p3:#d9a13b;--p4:#4a78c2;--p5:#b11226;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -18,11 +23,6 @@ p{margin:0}
 .wrap{position:relative;max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.picker{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(10,10,10,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--surf2)}
-.picker .wrap{display:flex;gap:8px;padding-block:10px;overflow-x:auto;align-items:center}
-.picker button{font:600 .85rem var(--fb);color:var(--mut);background:var(--surf);border:1px solid var(--surf2);border-radius:999px;padding:9px 16px;white-space:nowrap;cursor:pointer;min-height:44px}
-.picker button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
-.picker .lbl{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);white-space:nowrap;margin-right:4px}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:var(--rad);font:700 1rem var(--fb);border:0;cursor:pointer;transition:transform .12s}
 .btn.pri{background:var(--acc);color:#fff}
@@ -81,8 +81,6 @@ section{position:relative;padding-block:64px;overflow:hidden;isolation:isolate}
 
 /* fundo animado do impostor */
 .clues{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.clues .sweep{position:absolute;left:50%;top:-30%;width:60%;height:160%;background:linear-gradient(180deg,rgba(177,18,38,.22),transparent 70%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);transform-origin:50% 0;animation:sweep 8s ease-in-out infinite}
-@keyframes sweep{0%,100%{transform:translateX(-50%) rotate(-28deg)}50%{transform:translateX(-50%) rotate(28deg)}}
 .clues span{position:absolute;bottom:-60px;font:800 1rem var(--fd);padding:8px 14px;border-radius:14px;background:#1d1d1d;color:#5c5c5c;animation:rise linear infinite}
 .clues span::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#1d1d1d}
 .clues span.q{background:#3a0b14;color:var(--acc-hi)}
@@ -90,9 +88,25 @@ section{position:relative;padding-block:64px;overflow:hidden;isolation:isolate}
 @keyframes rise{0%{transform:translateY(0) rotate(-4deg);opacity:0}10%{opacity:.5}90%{opacity:.5}100%{transform:translateY(-900px) rotate(4deg);opacity:0}}
 .split{display:grid;gap:28px;align-items:center}
 @media(min-width:900px){.split{grid-template-columns:1fr 1.2fr}}
-.party{display:flex;justify-content:center;align-items:flex-end;padding-top:24px}
-.party .ch{width:21%;max-width:150px;margin:0 -4px}
-.party svg{width:100%;height:auto;display:block}
+#impostor{background:linear-gradient(165deg,#1c0a12 0%,#120a14 45%,#0a0a0a 100%)}
+#impostor::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 45% at 82% 30%,rgba(177,18,38,.30),transparent 70%),radial-gradient(40% 40% at 8% 92%,rgba(90,185,252,.10),transparent 70%)}
+.party{position:relative;height:330px;overflow:hidden;border-radius:var(--rad);background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(177,18,38,.12));border:1px solid rgba(255,90,108,.12)}
+.walkers{position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:center;align-items:flex-end;animation:pace 11s ease-in-out infinite}
+@keyframes pace{0%,100%{transform:translateX(-13%)}50%{transform:translateX(13%)}}
+.walkers .ch{position:relative;width:22%;max-width:150px;margin:0 -6px}
+.walkers svg{position:relative;z-index:1;width:100%;height:auto;display:block}
+.ground{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(0deg,rgba(177,18,38,.28),transparent)}
+.spot{position:absolute;left:50%;bottom:-6px;width:280%;height:560px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,90,108,0) 10%,rgba(255,110,125,.34));clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);pointer-events:none;animation:spot 2.4s ease-in-out infinite}
+.imp::after{content:"";position:absolute;left:50%;bottom:-10px;width:170%;height:28px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,90,108,.6),transparent)}
+@keyframes spot{50%{opacity:.7}}
+.walk{animation:wbob .45s ease-in-out infinite alternate}
+@keyframes wbob{to{transform:translateY(-3px)}}
+.leg{animation:leg .45s ease-in-out infinite alternate;transform-box:view-box;transform-origin:68px 150px}
+.leg2{animation-direction:alternate-reverse;transform-origin:92px 150px}
+@keyframes leg{from{transform:rotate(12deg)}to{transform:rotate(-12deg)}}
+.arm{animation:arm .45s ease-in-out infinite alternate-reverse;transform-box:view-box;transform-origin:50px 118px}
+.arm2{animation-direction:alternate;transform-origin:110px 118px}
+@keyframes arm{from{transform:rotate(10deg)}to{transform:rotate(-10deg)}}
 @media(max-width:899px){.party{order:-1}}
 
 .phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
@@ -112,6 +126,10 @@ footer{padding-block:32px 48px;color:var(--mut);font-size:.85rem;border-top:1px 
 
 /* animações dos personagens */
 svg.chr{overflow:visible}
+.ol{stroke:var(--ol);stroke-width:var(--sw);stroke-linejoin:round}
+.line{fill:none;stroke:var(--k-pupil);stroke-width:3px;stroke-linecap:round}
+.lo{fill:none;stroke:var(--ol);stroke-width:calc(14px + var(--sw) * 2);stroke-linecap:round}
+.li{fill:none;stroke-width:14px;stroke-linecap:round}
 .bob{animation:bob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes bob{50%{transform:translateY(-4px)}}
 .sneak{animation:sneak 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
@@ -126,7 +144,7 @@ svg.chr{overflow:visible}
 @keyframes halo{50%{transform:translateY(-5px)}}
 .twinkle{animation:twk 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes twk{50%{transform:scale(.3);opacity:.3}}
-.scan{animation:scan 2.8s ease-in-out infinite;transform-box:view-box;transform-origin:var(--px,120px) var(--py,118px)}
+.scan{animation:scan 2.8s ease-in-out infinite;transform-box:view-box;transform-origin:120px 124px}
 @keyframes scan{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-22deg)}}
 .zzz{animation:zz 3s ease-in infinite;opacity:0}
 @keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-22px)}}
@@ -136,33 +154,10 @@ svg.chr{overflow:visible}
 @keyframes swt{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(12px);opacity:0}}
 .bubble{animation:bub 3s ease-in-out infinite}
 @keyframes bub{50%{transform:translateY(-3px)}}
-html[data-s="3d"] .bob,html[data-s="3d"] .sneak{animation-name:toy}
-@keyframes toy{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-6px) rotate(-2.5deg)}60%{transform:translateY(-2px) rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <radialGradient id="g-skin" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffe3cf"/><stop offset=".55" stop-color="#f0b48c"/><stop offset="1" stop-color="#b9744f"/></radialGradient>
-  <radialGradient id="g-dark" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#55555e"/><stop offset=".5" stop-color="#202026"/><stop offset="1" stop-color="#08080a"/></radialGradient>
-  <radialGradient id="g-red" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff7182"/><stop offset=".5" stop-color="#c4162c"/><stop offset="1" stop-color="#5e0612"/></radialGradient>
-  <radialGradient id="g-coat" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f0c48c"/><stop offset=".55" stop-color="#c08a4e"/><stop offset="1" stop-color="#6e4520"/></radialGradient>
-  <radialGradient id="g-hat" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9a6a48"/><stop offset=".55" stop-color="#5b3a26"/><stop offset="1" stop-color="#24140b"/></radialGradient>
-  <radialGradient id="g-white" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#eceef5"/><stop offset="1" stop-color="#a6adbd"/></radialGradient>
-  <radialGradient id="g-gold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff4b8"/><stop offset=".5" stop-color="#ffc93a"/><stop offset="1" stop-color="#a87400"/></radialGradient>
-  <radialGradient id="g-blue" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a8c8ff"/><stop offset=".55" stop-color="#4f7fd0"/><stop offset="1" stop-color="#1c3a72"/></radialGradient>
-  <radialGradient id="g-green" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9ff0c8"/><stop offset=".55" stop-color="#3f9f72"/><stop offset="1" stop-color="#1a5238"/></radialGradient>
-  <radialGradient id="g-yellow" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".55" stop-color="#e0a83b"/><stop offset="1" stop-color="#8a5c0c"/></radialGradient>
-  <radialGradient id="g-silver" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#cdd3dc"/><stop offset="1" stop-color="#6f7a88"/></radialGradient>
-  <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset=".5" stop-color="rgba(160,210,255,.18)"/><stop offset="1" stop-color="rgba(90,185,252,.35)"/></linearGradient>
-  <filter id="f-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
-  <filter id="f-floor" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
-</defs></svg>
 
-<nav class="picker" aria-label="Escolher personagens"><div class="wrap">
-  <span class="lbl">Personagens</span>
-  <button data-pick="2d" aria-pressed="true">A · 2D moderno</button>
-  <button data-pick="3d" aria-pressed="false">B · 3D vinil</button>
-</div></nav>
 
 <header class="hero">
   <div class="city" id="city"><div class="glow"></div><div class="beam"></div></div>
@@ -189,7 +184,7 @@ html[data-s="3d"] .bob,html[data-s="3d"] .sneak{animation-name:toy}
   </div></section>
 
   <section id="impostor">
-    <div class="clues" id="clues"><div class="sweep"></div></div>
+    <div class="clues" id="clues"></div>
     <div class="wrap split">
       <div class="head"><span class="tag">🎭 3 a 12 pessoas · 10 temas</span><h2>Impostor</h2><p>Todo mundo recebe a mesma palavra. Menos um. O impostor precisa fingir que sabe, e a turma precisa pegar ele.</p>
         <div class="steps" style="grid-template-columns:1fr">
@@ -210,150 +205,107 @@ html[data-s="3d"] .bob,html[data-s="3d"] .sneak{animation-name:toy}
 <footer><div class="wrap">Modelos para aprovação · Noite de Jogos · tema Noite Carmesim · personagens originais</div></footer>
 
 <script>
-/* ---------- utilidades ---------- */
-const shade = `fill="#000" opacity=".16"`;
-const hi = (cx, cy, rx, ry, o = .55) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#fff" opacity="${o}" filter="url(#f-soft)"/>`;
-const st = (x, y, s, d, c = "#ffcf4a") => `<path class="twinkle" style="animation-delay:${d}s" fill="${c}" d="M${x} ${y - s}L${x + s * .3} ${y - s * .3}L${x + s} ${y}L${x + s * .3} ${y + s * .3}L${x} ${y + s}L${x - s * .3} ${y + s * .3}L${x - s} ${y}L${x - s * .3} ${y - s * .3}Z"/>`;
-const ln = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const zzz = c => `<g font-family="Sora,sans-serif" font-weight="800" fill="${c}"><text class="zzz" x="116" y="40" font-size="16">z</text><text class="zzz" x="128" y="24" font-size="20" style="animation-delay:1s">z</text><text class="zzz" x="142" y="8" font-size="24" style="animation-delay:2s">Z</text></g>`;
-const bubble = (word, imp, i, y) => `<g class="bubble" style="animation-delay:${i * .4}s"><rect x="34" y="${y}" width="92" height="32" rx="12" fill="${imp ? "#b11226" : "#f4f4f4"}"/><path d="M72 ${y + 31} L80 ${y + 41} L88 ${y + 31}Z" fill="${imp ? "#b11226" : "#f4f4f4"}"/><text x="80" y="${y + 22}" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="16" fill="${imp ? "#fff" : "#151515"}">${word}</text></g>`;
+const F = n => `style="fill:var(--k-${n})"`;
+const O = 'class="ol"';
+const limb = (d, c) => `<path d="${d}" class="lo"/><path d="${d}" class="li" style="stroke:var(--k-${c})"/>`;
+const legs = c => `<rect ${O} x="61" y="150" width="15" height="32" rx="6" ${F(c)}/><rect ${O} x="84" y="150" width="15" height="32" rx="6" ${F(c)}/><ellipse ${O} cx="66" cy="184" rx="13" ry="6" ${F("shoe")}/><ellipse ${O} cx="94" cy="184" rx="13" ry="6" ${F("shoe")}/>`;
+const TORSO = "M42 162 Q40 106 80 104 Q120 106 118 162 Z";
+const head = `<circle ${O} cx="80" cy="66" r="34" ${F("skin")}/>`;
+const cheeks = `<circle cx="61" cy="78" r="5" ${F("cheek")} opacity=".6"/><circle cx="99" cy="78" r="5" ${F("cheek")} opacity=".6"/>`;
+let uid = 0;
+const star = (x, y, s, d) => `<path class="twinkle" style="animation-delay:${d}s;fill:var(--k-halo)" d="M${x} ${y - s}L${x + s * .3} ${y - s * .3}L${x + s} ${y}L${x + s * .3} ${y + s * .3}L${x} ${y + s}L${x - s * .3} ${y + s * .3}L${x - s} ${y}L${x - s * .3} ${y - s * .3}Z"/>`;
 
-/* ---------- Estilo A: 2D moderno (formas planas, sem contorno, sombra em dois tons) ---------- */
-const A = {
-  base: (body, feet = "#141416") => `<ellipse cx="80" cy="192" rx="42" ry="7" fill="#000" opacity=".5"/><ellipse cx="67" cy="186" rx="12" ry="6" fill="${feet}"/><ellipse cx="93" cy="186" rx="12" ry="6" fill="${feet}"/><rect x="50" y="98" width="60" height="88" rx="27" fill="${body}"/><rect x="95" y="104" width="13" height="76" rx="6.5" ${shade}/>`,
-  head: `<circle cx="80" cy="62" r="30" fill="#f1b994"/><path d="M84 32.3 A30 30 0 0 1 84 91.7 A24 30 0 0 0 84 32.3Z" ${shade}/>`,
+const CH = {
   assassino() {
-    return `<g class="sneak">${A.base("#1d1d22")}
-      <rect x="52" y="97" width="56" height="13" rx="6.5" fill="#b11226"/><path d="M95 104 l12 24 l-11 -3z" fill="#7d0b1b"/>
-      ${ln("M56 120 L44 148", "#1d1d22", 13)}<circle cx="44" cy="150" r="7" fill="#f1b994"/>
-      ${ln("M104 118 L122 100", "#1d1d22", 13)}
-      <path d="M121 94 L128 66 L134 93 Z" fill="#e3e6eb"/><path d="M128 66 L134 93 L128 93Z" ${shade}/><rect x="117" y="92" width="22" height="6" rx="3" fill="#b11226"/>
-      <circle cx="125" cy="99" r="7" fill="#f1b994"/>
-      ${A.head}
-      <path d="M50 58 Q50 26 80 26 Q110 26 110 58 Z" fill="#1d1d22"/><rect x="48" y="51" width="64" height="9" rx="4.5" fill="#b11226"/>
-      <rect x="49" y="60" width="62" height="15" rx="7.5" fill="#0c0c0e"/>
-      <ellipse cx="68" cy="67.5" rx="6.5" ry="4.5" fill="#fff"/><ellipse cx="92" cy="67.5" rx="6.5" ry="4.5" fill="#fff"/>
-      <g class="eyes"><circle cx="68" cy="67.5" r="2.8" fill="#111"/><circle cx="92" cy="67.5" r="2.8" fill="#111"/></g>
-      ${ln("M70 84 Q81 90 92 82", "#6b2b1d", 3)}</g>`;
+    const id = "cl" + (uid++);
+    return `<g class="sneak">${legs("dark")}
+      <clipPath id="${id}"><path d="${TORSO}"/></clipPath>
+      <path ${O} d="${TORSO}" ${F("dark")}/>
+      <g clip-path="url(#${id})"><rect x="30" y="116" width="100" height="8" ${F("stripe")}/><rect x="30" y="132" width="100" height="8" ${F("stripe")}/><rect x="30" y="148" width="100" height="8" ${F("stripe")}/></g>
+      ${limb("M50 118 Q32 136 46 150", "dark")}<circle ${O} cx="46" cy="152" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q132 116 132 96", "dark")}
+      <polygon ${O} points="127,86 137,86 132,52" ${F("blade")}/><rect ${O} x="122" y="84" width="20" height="6" rx="3" ${F("acc")}/>
+      <circle ${O} cx="132" cy="94" r="8" ${F("skin")}/>
+      ${head}
+      <path ${O} d="M46 58 Q46 22 80 22 Q114 22 114 58 Z" ${F("dark")}/><rect ${O} x="43" y="50" width="74" height="11" rx="5" ${F("stripe")}/>
+      <rect ${O} x="45" y="61" width="70" height="17" rx="8" ${F("mask")}/>
+      <ellipse cx="67" cy="69" rx="8" ry="5.5" ${F("eye")}/><ellipse cx="93" cy="69" rx="8" ry="5.5" ${F("eye")}/>
+      <g class="eyes"><circle cx="67" cy="69" r="3.4" ${F("pupil")}/><circle cx="93" cy="69" r="3.4" ${F("pupil")}/></g>
+      <path class="line" d="M68 88 Q82 95 95 85"/>
+    </g>`;
   },
   detetive() {
-    return `<g class="bob">${A.base("#c08a4e", "#3b2a1c")}
-      <path d="M80 99 L64 99 L80 128Z" fill="#a8743f"/><path d="M80 99 L96 99 L80 128Z" fill="#9a6a38"/>
-      <rect x="50" y="142" width="60" height="8" fill="#6e4a2a"/><rect x="74" y="140" width="12" height="12" rx="2" fill="#ffcf4a"/>
-      ${ln("M56 120 L46 148", "#c08a4e", 13)}<circle cx="46" cy="150" r="7" fill="#f1b994"/>
-      ${A.head}
-      <circle cx="69" cy="65" r="3.2" fill="#111"/><circle cx="91" cy="65" r="3.2" fill="#111"/>${ln("M62 56 L74 58 M86 53 Q93 49 99 53", "#3b2a1c", 3)}
-      <path d="M66 80 Q73 74 80 80 Q87 74 94 80 Q87 86 80 82 Q73 86 66 80Z" fill="#4a3020"/>
-      <ellipse cx="80" cy="37" rx="41" ry="7.5" fill="#4a3020"/><path d="M57 37 Q56 12 80 12 Q104 12 103 37 Z" fill="#5b3a26"/><rect x="57" y="28" width="46" height="6" fill="#b11226"/>
-      <g class="scan" style="--px:122px;--py:112px">${ln("M104 118 L122 112", "#c08a4e", 13)}<circle cx="122" cy="112" r="7" fill="#f1b994"/>
-        ${ln("M125 106 L134 92", "#3b2a1c", 6)}<circle cx="143" cy="78" r="16" fill="rgba(160,210,255,.25)"/><circle cx="143" cy="78" r="16" fill="none" stroke="#d6d9de" stroke-width="5"/>
-        ${ln("M135 72 Q139 67 145 68", "#fff", 2.5)}</g></g>`;
+    return `<g class="bob">${legs("pants")}
+      <path ${O} d="M40 166 Q38 106 80 104 Q122 106 120 166 Z" ${F("coat")}/>
+      <path class="line" style="stroke:var(--ol);stroke-width:2.5px" d="M80 106 L80 164 M66 108 L80 128 L94 108"/>
+      <rect ${O} x="41" y="136" width="78" height="9" ${F("hat")}/><circle cx="72" cy="150" r="2.5" ${F("hat")}/><circle cx="72" cy="158" r="2.5" ${F("hat")}/>
+      ${limb("M50 118 Q34 136 48 152", "coat")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${head}
+      <g class="eyes"><circle cx="68" cy="68" r="4.2" ${F("pupil")}/><circle cx="92" cy="68" r="4.2" ${F("pupil")}/></g>
+      <path class="line" d="M60 56 L74 58 M86 54 Q94 50 101 54"/>
+      <path ${O} d="M64 84 Q72 77 80 83 Q88 77 96 84 Q88 90 80 86 Q72 90 64 84Z" ${F("hat")}/>
+      <ellipse ${O} cx="80" cy="40" rx="47" ry="9" ${F("hat")}/><path ${O} d="M54 40 Q53 12 80 12 Q107 12 106 40 Z" ${F("hat")}/><rect x="55" y="30" width="50" height="7" ${F("acc")}/>
+      <g class="scan">${limb("M110 120 L120 124", "coat")}<circle ${O} cx="120" cy="124" r="8" ${F("skin")}/>
+        <path d="M124 118 L136 100" style="stroke:var(--k-hat);stroke-width:7px;stroke-linecap:round"/>
+        <circle cx="146" cy="86" r="17" style="fill:rgba(220,240,255,.28)"/><circle cx="146" cy="86" r="17" style="fill:none;stroke:var(--k-acc);stroke-width:5px"/>
+        <path d="M138 80 Q142 75 148 76" style="fill:none;stroke:#fff;stroke-width:2.5px;stroke-linecap:round;opacity:.8"/></g>
+    </g>`;
   },
   anjo() {
     return `<g class="bob">
-      <path class="flap-l" d="M58 118 C18 96 14 152 54 150 Z" fill="#f1f2f6"/><path class="flap-r" d="M102 118 C142 96 146 152 106 150 Z" fill="#dfe2ea"/>
-      <ellipse cx="80" cy="192" rx="40" ry="7" fill="#000" opacity=".5"/>
-      <path d="M52 186 Q52 98 80 98 Q108 98 108 186 Z" fill="#fbfbfd"/><path d="M96 108 Q106 140 106 182 L98 182 Q100 140 92 108Z" ${shade}/>
-      ${ln("M68 150 Q80 158 92 150", "#ffcf4a", 3)}
-      ${ln("M60 116 Q62 132 76 134", "#f4f4f8", 12)}${ln("M100 116 Q98 132 84 134", "#e6e8ef", 12)}<circle cx="80" cy="134" r="7" fill="#f1b994"/>
-      ${A.head}
-      <circle cx="58" cy="42" r="9" fill="#f3c24f"/><circle cx="72" cy="34" r="10" fill="#f3c24f"/><circle cx="88" cy="34" r="10" fill="#f3c24f"/><circle cx="102" cy="42" r="9" fill="#e0ad3c"/>
-      ${ln("M63 65 Q69 60 75 65 M85 65 Q91 60 97 65", "#3b2a1c", 3)}${ln("M71 78 Q80 85 89 78", "#6b2b1d", 3)}
-      <circle cx="62" cy="74" r="4.5" fill="#f28c8c" opacity=".55"/><circle cx="98" cy="74" r="4.5" fill="#f28c8c" opacity=".55"/>
-      <ellipse class="halo" cx="80" cy="16" rx="22" ry="6.5" fill="none" stroke="#ffcf4a" stroke-width="5"/>
-      ${st(22, 74, 7, 0)}${st(140, 64, 6, .6)}${st(134, 170, 5, 1.1)}${st(24, 164, 5, .3)}</g>`;
+      <path ${O} class="ol flap-l" d="M54 118 Q8 92 16 142 Q34 154 58 138 Z" ${F("wing")}/>
+      <path ${O} class="ol flap-r" d="M106 118 Q152 92 144 142 Q126 154 102 138 Z" ${F("wing")}/>
+      <ellipse ${O} cx="68" cy="184" rx="11" ry="5" ${F("skin")}/><ellipse ${O} cx="92" cy="184" rx="11" ry="5" ${F("skin")}/>
+      <path ${O} d="M44 184 Q46 108 80 104 Q114 108 116 184 Z" ${F("robe")}/>
+      <path d="M70 150 Q80 156 90 150" style="fill:none;stroke:var(--k-halo);stroke-width:3px"/>
+      ${limb("M54 120 Q60 140 76 140", "robe")}${limb("M106 120 Q100 140 84 140", "robe")}<circle ${O} cx="80" cy="140" r="8" ${F("skin")}/>
+      ${head}
+      <circle ${O} cx="58" cy="44" r="10" ${F("hair")}/><circle ${O} cx="74" cy="36" r="11" ${F("hair")}/><circle ${O} cx="90" cy="36" r="11" ${F("hair")}/><circle ${O} cx="104" cy="45" r="10" ${F("hair")}/>
+      <path class="line" d="M62 68 Q68 62 74 68 M86 68 Q92 62 98 68"/><path class="line" d="M70 82 Q80 90 90 82"/>${cheeks}
+      <ellipse class="halo" cx="80" cy="16" rx="24" ry="7" style="fill:none;stroke:var(--k-halo);stroke-width:5px"/>
+      ${star(24, 70, 7, 0)}${star(140, 60, 6, .6)}${star(132, 168, 5, 1.1)}${star(22, 160, 5, .3)}
+    </g>`;
   },
   civil() {
-    return `<g class="bob">${A.base("#4f7fd0", "#2c4e8f")}
-      <rect x="62" y="106" width="4" height="70" fill="#6f9be0"/><rect x="74" y="102" width="4" height="80" fill="#6f9be0"/><rect x="86" y="102" width="4" height="80" fill="#6f9be0"/>
-      ${ln("M56 120 L46 148", "#4f7fd0", 13)}<circle cx="46" cy="150" r="7" fill="#f1b994"/>
-      ${ln("M104 120 L114 144", "#4f7fd0", 13)}
-      <rect x="111" y="122" width="9" height="20" rx="2" fill="#f3efe6"/><path class="flame" d="M115.5 106 Q122 115 115.5 121 Q109 115 115.5 106Z" fill="#ffb547"/><ellipse cx="115.5" cy="114" rx="14" ry="14" fill="#ffb547" opacity=".12"/>
-      <circle cx="115" cy="146" r="7" fill="#f1b994"/>
-      ${A.head}
-      <path d="M50 56 Q60 18 118 12 Q100 34 110 56 Z" fill="#3f6cc0"/><rect x="48" y="50" width="64" height="9" rx="4.5" fill="#e9eefb"/><circle cx="118" cy="12" r="6" fill="#e9eefb"/>
-      ${ln("M63 67 Q69 71 75 67 M85 67 Q91 71 97 67", "#3b2a1c", 3)}<ellipse cx="80" cy="81" rx="4" ry="3.5" fill="#6b2b1d"/>${zzz("#efefef")}</g>`;
+    return `<g class="bob">${legs("pj")}
+      <path ${O} d="${TORSO}" ${F("pj")}/>
+      <circle cx="62" cy="124" r="3" ${F("pjdot")}/><circle cx="96" cy="120" r="3" ${F("pjdot")}/><circle cx="80" cy="140" r="3" ${F("pjdot")}/><circle cx="58" cy="150" r="3" ${F("pjdot")}/><circle cx="102" cy="148" r="3" ${F("pjdot")}/>
+      ${limb("M50 118 Q36 136 48 152", "pj")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q124 136 112 152", "pj")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/>
+      ${head}
+      <path ${O} d="M46 56 Q58 14 122 6 Q102 30 114 56 Z" ${F("cap")}/><rect ${O} x="44" y="50" width="72" height="10" rx="5" ${F("pjdot")}/><circle ${O} cx="122" cy="7" r="7" ${F("pjdot")}/>
+      <path class="line" d="M62 70 Q68 75 74 70 M86 70 Q92 75 98 70"/><ellipse cx="80" cy="86" rx="5" ry="4" ${F("pupil")}/>${cheeks}
+      <g style="font:800 18px var(--fd);fill:var(--ink)"><text class="zzz" x="116" y="44">z</text><text class="zzz" x="128" y="28" style="animation-delay:1s;font-size:22px">z</text><text class="zzz" x="142" y="12" style="animation-delay:2s;font-size:26px">Z</text></g>
+    </g>`;
   },
   pessoa(shirt, hair, word, imp, i) {
-    return `<g class="bob" style="animation-delay:${i * .25}s">${A.base(shirt, "#222")}
-      ${imp ? `<text x="80" y="140" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="11" fill="#fff">IMPOSTOR</text>` : ""}
-      ${A.head}<path d="M50 60 Q48 28 80 28 Q114 28 110 60 Q98 42 80 44 Q62 42 50 60Z" fill="${hair}"/>
-      ${imp ? `<g class="eyes"><circle cx="69" cy="66" r="3.4" fill="#111"/><circle cx="91" cy="66" r="3.4" fill="#111"/></g>${ln("M70 82 Q75 78 80 82 Q85 86 90 82", "#6b2b1d", 3)}<path class="sweat" d="M108 50 Q112 58 108 62 Q104 58 108 50Z" fill="#7fd3ff"/>`
-            : `<circle cx="69" cy="66" r="3.4" fill="#111"/><circle cx="91" cy="66" r="3.4" fill="#111"/>${ln("M71 80 Q80 87 89 80", "#6b2b1d", 3)}`}
-      ${bubble(word, imp, i, -36)}</g>`;
+    return `<g class="bob" style="animation-delay:${i * .25}s">${legs("pants")}
+      <path ${O} d="${TORSO}" style="fill:${shirt}"/>
+      ${imp ? `<text x="80" y="138" text-anchor="middle" style="font:800 13px var(--fd);fill:#fff;letter-spacing:.02em">IMPOSTOR</text>` : ""}
+      ${limb("M50 118 Q36 136 48 152", "pants")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q124 136 112 152", "pants")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/>
+      ${head}<path ${O} d="M46 62 Q44 28 80 28 Q118 28 114 62 Q100 44 80 46 Q60 44 46 62Z" style="fill:${hair}"/>
+      ${imp ? `<g class="eyes"><circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/></g><path class="line" d="M68 88 Q74 84 80 88 Q86 92 92 88"/><path class="sweat" d="M110 56 Q114 64 110 68 Q106 64 110 56Z" style="fill:#7fd3ff"/>`
+            : `<circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/><path class="line" d="M70 84 Q80 92 90 84"/>${cheeks}`}
+      <g class="bubble" style="animation-delay:${i * .4}s"><rect ${O} x="34" y="-34" width="92" height="34" rx="12" style="fill:${imp ? "var(--acc)" : "#fff"}"/><path d="M72 -1 L80 10 L88 -1Z" style="fill:${imp ? "var(--acc)" : "#fff"}"/>
+        <text x="80" y="-11" text-anchor="middle" style="font:800 17px var(--fd);fill:${imp ? "var(--bg)" : "#151515"}">${word}</text></g>
+    </g>`;
   }
 };
-const A_SHIRTS = [["#d0453b", "#3a2a1e"], ["#3f8f6a", "#e8b04a"], ["#b11226", "#1c1c1c"], ["#d9a13b", "#6b3b1f"], ["#4a78c2", "#c9673a"]];
 
-/* ---------- Estilo B: 3D vinil (volume por degradê, brilho especular, sombra macia) ---------- */
-const B = {
-  floor: `<ellipse cx="80" cy="192" rx="40" ry="8" fill="#000" opacity=".6" filter="url(#f-floor)"/>`,
-  body: g => `<ellipse cx="67" cy="186" rx="13" ry="7.5" fill="url(#g-dark)"/><ellipse cx="93" cy="186" rx="13" ry="7.5" fill="url(#g-dark)"/><path d="M50 186 Q46 104 80 102 Q114 104 110 186 Z" fill="url(#${g})"/>${hi(64, 120, 7, 14, .35)}`,
-  head: `<circle cx="80" cy="60" r="38" fill="url(#g-skin)"/>${hi(64, 40, 12, 7)}`,
-  arm: (d, g, hx, hy) => `${ln(d, `url(#${g})`, 15)}<circle cx="${hx}" cy="${hy}" r="8" fill="url(#g-skin)"/>`,
-  eye: (x, y, r = 5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#111"/><circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .35}" fill="#fff"/>`,
-  assassino() {
-    return `${B.floor}<g class="sneak">${B.body("g-dark")}
-      <path d="M50 104 Q80 116 110 104 L108 116 Q80 128 52 116Z" fill="url(#g-red)"/><path d="M96 112 l12 26 l-12 -4z" fill="url(#g-red)"/>
-      ${B.arm("M56 122 Q42 140 46 154", "g-dark", 46, 156)}
-      ${ln("M104 120 Q122 116 126 100", "url(#g-dark)", 15)}
-      <path d="M121 92 L128 60 L135 92 Z" fill="url(#g-silver)"/><rect x="116" y="90" width="24" height="7" rx="3.5" fill="url(#g-red)"/><circle cx="127" cy="99" r="8" fill="url(#g-skin)"/>
-      ${B.head}
-      <path d="M42 56 Q42 16 80 16 Q118 16 118 56 Z" fill="url(#g-dark)"/>${hi(66, 26, 12, 5, .3)}<rect x="40" y="48" width="80" height="11" rx="5.5" fill="url(#g-red)"/>
-      <rect x="42" y="60" width="76" height="20" rx="10" fill="url(#g-dark)"/>
-      <ellipse cx="66" cy="70" rx="9" ry="6.5" fill="#fff"/><ellipse cx="94" cy="70" rx="9" ry="6.5" fill="#fff"/>
-      <g class="eyes">${B.eye(66, 70, 4)}${B.eye(94, 70, 4)}</g>
-      ${ln("M68 88 Q82 95 95 86", "#6b2b1d", 3.5)}</g>`;
-  },
-  detetive() {
-    return `${B.floor}<g class="bob">${B.body("g-coat")}
-      <path d="M80 104 L62 104 L80 134Z" fill="#8a5a2c" opacity=".55"/><path d="M80 104 L98 104 L80 134Z" fill="#6e4520" opacity=".55"/>
-      <rect x="48" y="146" width="64" height="9" fill="url(#g-hat)"/><rect x="73" y="144" width="14" height="13" rx="3" fill="url(#g-gold)"/>
-      ${B.arm("M56 122 Q44 140 48 154", "g-coat", 48, 156)}
-      ${B.head}
-      ${B.eye(68, 64, 4.5)}${B.eye(92, 64, 4.5)}${ln("M60 52 L74 55 M86 50 Q94 45 101 50", "#3b2a1c", 3.5)}
-      <path d="M64 80 Q72 72 80 79 Q88 72 96 80 Q88 88 80 83 Q72 88 64 80Z" fill="url(#g-hat)"/>
-      <ellipse cx="80" cy="30" rx="48" ry="9" fill="url(#g-hat)"/><path d="M54 30 Q53 2 80 2 Q107 2 106 30 Z" fill="url(#g-hat)"/>${hi(68, 12, 9, 4, .35)}<rect x="54" y="21" width="52" height="7" fill="url(#g-red)"/>
-      <g class="scan" style="--px:122px;--py:116px">${B.arm("M104 122 L122 116", "g-coat", 122, 116)}
-        ${ln("M126 110 L136 94", "url(#g-hat)", 7)}<circle cx="146" cy="80" r="18" fill="url(#g-glass)"/><circle cx="146" cy="80" r="18" fill="none" stroke="url(#g-silver)" stroke-width="6"/>${hi(139, 73, 6, 3.5, .8)}</g></g>`;
-  },
-  anjo() {
-    return `${B.floor}<g class="bob">
-      <path class="flap-l" d="M58 118 C14 92 10 156 54 152 Z" fill="url(#g-white)"/><path class="flap-r" d="M102 118 C146 92 150 156 106 152 Z" fill="url(#g-white)"/>
-      <ellipse cx="68" cy="187" rx="11" ry="6" fill="url(#g-skin)"/><ellipse cx="92" cy="187" rx="11" ry="6" fill="url(#g-skin)"/>
-      <path d="M48 186 Q48 102 80 100 Q112 102 112 186 Z" fill="url(#g-white)"/>${hi(64, 124, 7, 16, .5)}
-      ${ln("M66 152 Q80 160 94 152", "url(#g-gold)", 4)}
-      ${ln("M58 120 Q60 138 76 140", "url(#g-white)", 14)}${ln("M102 120 Q100 138 84 140", "url(#g-white)", 14)}<circle cx="80" cy="140" r="8" fill="url(#g-skin)"/>
-      ${B.head}
-      <circle cx="54" cy="36" r="11" fill="url(#g-gold)"/><circle cx="70" cy="26" r="12" fill="url(#g-gold)"/><circle cx="90" cy="26" r="12" fill="url(#g-gold)"/><circle cx="106" cy="36" r="11" fill="url(#g-gold)"/>
-      ${ln("M60 64 Q67 58 74 64 M86 64 Q93 58 100 64", "#3b2a1c", 3.5)}${ln("M70 80 Q80 88 90 80", "#6b2b1d", 3.5)}
-      <circle cx="58" cy="76" r="6" fill="#ff8f8f" opacity=".45" filter="url(#f-soft)"/><circle cx="102" cy="76" r="6" fill="#ff8f8f" opacity=".45" filter="url(#f-soft)"/>
-      <ellipse class="halo" cx="80" cy="6" rx="24" ry="7" fill="none" stroke="url(#g-gold)" stroke-width="6"/>
-      ${st(20, 74, 7, 0, "#ffe27a")}${st(142, 64, 6, .6, "#ffe27a")}${st(136, 170, 5, 1.1, "#ffe27a")}${st(22, 164, 5, .3, "#ffe27a")}</g>`;
-  },
-  civil() {
-    return `${B.floor}<g class="bob">${B.body("g-blue")}
-      <circle cx="64" cy="128" r="3.5" fill="#dbe8ff" opacity=".8"/><circle cx="94" cy="124" r="3.5" fill="#dbe8ff" opacity=".8"/><circle cx="80" cy="146" r="3.5" fill="#dbe8ff" opacity=".8"/><circle cx="62" cy="160" r="3.5" fill="#dbe8ff" opacity=".8"/><circle cx="98" cy="158" r="3.5" fill="#dbe8ff" opacity=".8"/>
-      ${B.arm("M56 122 Q44 140 48 154", "g-blue", 48, 156)}
-      ${ln("M104 122 Q114 136 116 146", "url(#g-blue)", 15)}
-      <rect x="112" y="124" width="10" height="22" rx="3" fill="url(#g-white)"/><path class="flame" d="M117 106 Q125 116 117 123 Q109 116 117 106Z" fill="#ffb547"/><circle cx="117" cy="115" r="16" fill="#ffb547" opacity=".18" filter="url(#f-soft)"/>
-      <circle cx="117" cy="148" r="8" fill="url(#g-skin)"/>
-      ${B.head}
-      <path d="M42 54 Q54 8 124 2 Q102 28 118 54 Z" fill="url(#g-blue)"/><rect x="40" y="47" width="80" height="11" rx="5.5" fill="url(#g-white)"/><circle cx="124" cy="3" r="8" fill="url(#g-white)"/>
-      ${ln("M60 66 Q67 71 74 66 M86 66 Q93 71 100 66", "#3b2a1c", 3.5)}<ellipse cx="80" cy="82" rx="5" ry="4.5" fill="#6b2b1d"/>${zzz("#efefef")}</g>`;
-  },
-  pessoa(shirt, hair, word, imp, i) {
-    return `${B.floor}<g class="bob" style="animation-delay:${i * .25}s">${B.body(shirt)}
-      ${imp ? `<text x="80" y="146" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="11" fill="#fff">IMPOSTOR</text>` : ""}
-      ${B.head}<path d="M42 58 Q40 20 80 20 Q120 20 118 58 Q104 38 80 40 Q56 38 42 58Z" fill="url(#${hair})"/>${hi(66, 28, 10, 4, .3)}
-      ${imp ? `<g class="eyes">${B.eye(68, 64, 4.5)}${B.eye(92, 64, 4.5)}</g>${ln("M69 82 Q74 78 80 82 Q86 86 91 82", "#6b2b1d", 3.5)}<path class="sweat" d="M114 46 Q118 54 114 58 Q110 54 114 46Z" fill="#7fd3ff"/>`
-            : `${B.eye(68, 64, 4.5)}${B.eye(92, 64, 4.5)}${ln("M70 80 Q80 88 90 80", "#6b2b1d", 3.5)}`}
-      ${bubble(word, imp, i, -44)}</g>`;
-  }
-};
-const B_SHIRTS = [["g-red", "g-hat"], ["g-green", "g-gold"], ["g-red", "g-dark"], ["g-yellow", "g-hat"], ["g-blue", "g-dark"]];
+/* pessoa andando (Impostor): pernas balançando, holofote só no impostor */
+const walkLegs = c => `<g class="leg"><rect ${O} x="61" y="148" width="15" height="34" rx="6" ${F(c)}/><ellipse ${O} cx="66" cy="184" rx="13" ry="6" ${F("shoe")}/></g><g class="leg leg2"><rect ${O} x="84" y="148" width="15" height="34" rx="6" ${F(c)}/><ellipse ${O} cx="94" cy="184" rx="13" ry="6" ${F("shoe")}/></g>`;
+CH.pessoa = (shirt, hair, word, imp, i) => `<g class="walk" style="animation-delay:${-i * .17}s">${walkLegs("pants")}
+  <path ${O} d="${TORSO}" style="fill:${shirt}"/>
+  ${imp ? `<text x="80" y="138" text-anchor="middle" style="font:800 10.5px var(--fd);fill:#fff">IMPOSTOR</text>` : ""}
+  <g class="arm">${limb("M50 118 Q36 136 48 152", "pants")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/></g>
+  <g class="arm arm2">${limb("M110 118 Q124 136 112 152", "pants")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/></g>
+  ${head}<path ${O} d="M46 62 Q44 28 80 28 Q118 28 114 62 Q100 44 80 46 Q60 44 46 62Z" style="fill:${hair}"/>
+  ${imp ? `<g class="eyes"><circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/></g><path class="line" d="M68 88 Q74 84 80 88 Q86 92 92 88"/><path class="sweat" d="M110 56 Q114 64 110 68 Q106 64 110 56Z" style="fill:#7fd3ff"/>`
+        : `<circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/><path class="line" d="M70 84 Q80 92 90 84"/>${cheeks}`}
+  <g class="bubble" style="animation-delay:${i * .4}s"><rect ${O} x="34" y="-34" width="92" height="34" rx="12" style="fill:${imp ? "var(--acc)" : "#fff"}"/><path d="M72 -1 L80 10 L88 -1Z" style="fill:${imp ? "var(--acc)" : "#fff"}"/>
+    <text x="80" y="-11" text-anchor="middle" style="font:800 17px var(--fd);fill:${imp ? "#fff" : "#151515"}">${word}</text></g></g>`;
 
-/* ---------- montagem ---------- */
 const ROLES = [
   ["assassino", "Assassino", "#ff5a6c", "À noite, escolhe quem sai do jogo. Vence se dominar a cidade."],
   ["detetive", "Detetive", "#5ab9fc", "Investiga um suspeito por noite e descobre se é assassino."],
@@ -361,15 +313,13 @@ const ROLES = [
   ["civil", "Civil", "#8fb4f0", "Dorme à noite. De dia, discute e vota para salvar a cidade."]
 ];
 const svg = (inner, vb = "0 0 160 200") => `<svg class="chr" viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
-function draw(style) {
-  const S = style === "3d" ? B : A, SH = style === "3d" ? B_SHIRTS : A_SHIRTS;
-  document.getElementById("stage").innerHTML = ["assassino", "detetive", "anjo", "civil"].map(k => `<div class="ch">${svg(S[k]())}</div>`).join("");
-  document.getElementById("roles").innerHTML = ROLES.map(([k, n, c, d]) => `<article class="role" style="--rc:${c}"><div class="art">${svg(S[k]())}</div><h3>${n}</h3><p>${d}</p></article>`).join("");
-  document.getElementById("party").innerHTML = SH.map(([s, h], i) => `<div class="ch">${svg(S.pessoa(s, h, i === 2 ? "???" : "PIZZA", i === 2, i), "0 -50 160 250")}</div>`).join("");
-  document.getElementById("phones").innerHTML = ROLES.map(([k, n, c, d]) => `<div class="phone" style="--rc:${c}" role="button" tabindex="0" aria-label="Virar carta ${n}"><div class="screen">
-    <div class="face front"><span class="you">Você é o</span><span class="name">${n}</span>${svg(S[k]())}<p class="desc">${d}</p><span class="ok">Entendi</span></div>
-    <div class="face back"><span style="font-size:2.2rem">🤫</span><b>Segure para ver</b><span style="color:var(--mut);font-size:.85rem">Esconda a tela dos outros</span></div></div></div>`).join("");
-}
+const PEOPLE = [["var(--p1)", "#3a2a1e"], ["var(--p2)", "#e8b04a"], ["var(--p5)", "#1c1c1c"], ["var(--p3)", "#6b3b1f"], ["var(--p4)", "#c9673a"]];
+document.getElementById("stage").innerHTML = ["assassino", "detetive", "anjo", "civil"].map(k => `<div class="ch">${svg(CH[k]())}</div>`).join("");
+document.getElementById("roles").innerHTML = ROLES.map(([k, n, c, d]) => `<article class="role" style="--rc:${c}"><div class="art">${svg(CH[k]())}</div><h3>${n}</h3><p>${d}</p></article>`).join("");
+document.getElementById("party").innerHTML = `<div class="walkers">${PEOPLE.map(([s, h], i) => `<div class="ch${i === 2 ? " imp" : ""}">${i === 2 ? `<div class="spot" aria-hidden="true"></div>` : ""}${svg(CH.pessoa(s, h, i === 2 ? "???" : "PIZZA", i === 2, i), "0 -40 160 240")}</div>`).join("")}</div><div class="ground"></div>`;
+document.getElementById("phones").innerHTML = ROLES.map(([k, n, c, d]) => `<div class="phone" style="--rc:${c}" role="button" tabindex="0" aria-label="Virar carta ${n}"><div class="screen">
+  <div class="face front"><span class="you">Você é o</span><span class="name">${n}</span>${svg(CH[k]())}<p class="desc">${d}</p><span class="ok">Entendi</span></div>
+  <div class="face back"><span style="font-size:2.2rem">🤫</span><b>Segure para ver</b><span style="color:var(--mut);font-size:.85rem">Esconda a tela dos outros</span></div></div></div>`).join("");
 const phones = document.getElementById("phones");
 phones.addEventListener("click", e => e.target.closest(".phone")?.classList.toggle("hide"));
 phones.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.target.closest(".phone")?.classList.toggle("hide"); } });
@@ -394,12 +344,4 @@ document.getElementById("clues").insertAdjacentHTML("beforeend", Array.from({ le
   const q = i % 4 === 2; return `<span class="${q ? "q" : ""}" style="left:${(i * 23 + 4) % 96}%;animation-duration:${14 + (i % 5) * 3}s;animation-delay:${-i * 2.1}s;font-size:${.8 + (i % 3) * .2}rem">${q ? "???" : ["PIZZA", "queijo", "forno", "PIZZA", "massa"][i % 5]}</span>`;
 }).join(""));
 
-function pick(s) {
-  document.documentElement.dataset.s = s;
-  document.querySelectorAll("[data-pick]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pick === s));
-  draw(s);
-  try { history.replaceState(null, "", "#" + s); } catch {}
-}
-document.querySelector(".picker").addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if (b) pick(b.dataset.pick); });
-pick(location.hash === "#3d" ? "3d" : "2d");
 </script>
