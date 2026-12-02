@@ -1,0 +1,4 @@
+# Configuração do Netlify: publica o jogo (pasta jogos/site) sem etapa de build.
+[build]
+  publish = "jogos/site"
+  command = ""
