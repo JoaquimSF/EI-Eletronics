@@ -1697,7 +1697,6 @@ const ACT = {
     if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch {} installEvt = null; render(); }
     else { S.iosHelp = !S.iosHelp; render(); }
   },
-  game: v => isHost() && setRoom({ game: v }),
   nar: v => setRoom({ settings: { ...R().settings, det: { ...R().settings.det, narrator: v } } }),
   det: v => {
     const c = { ...R().settings.det }; const [k, d] = v.split(":");
@@ -2074,10 +2073,6 @@ function playerRow(id, extra = "") {
 
 function lobbyView() {
   const r = R(), ids = lobbyIds(), N = ids.length, host = isHost();
-  const games = `<div class="games">
-    <button class="game ${r.game === "detetive" ? "on" : ""}" data-act="game" data-v="detetive" ${host ? "" : "disabled"}><span class="ico" aria-hidden="true">🕵️</span><b>Cidade Dorme</b><span class="mut small">Detetive com narrador. 5+ pessoas</span></button>
-    <button class="game ${r.game === "impostor" ? "on" : ""}" data-act="game" data-v="impostor" ${host ? "" : "disabled"}><span class="ico" aria-hidden="true">🎭</span><b>Impostor</b><span class="mut small">Palavra secreta. 3+ jogadores</span></button>
-  </div>`;
   let settings = "", err = "";
   if (r.game === "detetive") {
     const c = r.settings.det, nar = narratorId(), NP = ids.filter(id => id !== nar).length, civ = NP - c.a - c.d - c.an; err = detValidate(NP, c);
@@ -2104,7 +2099,6 @@ function lobbyView() {
     <div class="inv-btns"><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(inviteMsg())}" target="_blank" rel="noopener">WhatsApp</a><button class="btn ghost" data-act="share">Compartilhar</button></div>
     ${btn("Copiar link", "copy", { cls: "ghost sm" })}</div>
   <div class="panel"><div class="spread"><h3>Jogadores</h3><span class="chip">${N}</span></div><div class="list">${ids.map(id => playerRow(id)).join("")}</div></div>
-  <div class="stack"><p class="eyebrow">Jogo</p>${games}</div>
   ${settings}
   ${host ? `${err ? `<p class="err">${esc(err)}</p>` : ""}${btn("Começar", "start", { dis: !!err })}` : `<p class="mut center">Esperando o host começar…</p>`}`;
 }
