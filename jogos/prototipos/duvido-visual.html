@@ -1,0 +1,687 @@
+<title>Identidade Duvido</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&family=Cabin+Sketch:wght@400;700&family=Archivo:wght@500;700;900&family=Alfa+Slab+One&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=DM+Serif+Display&family=Baloo+2:wght@500;700;800&family=Patrick+Hand&display=swap">
+<style>
+/* Três identidades para o Duvido. Cada opção tem seus tokens no escopo da classe (.oA, .oB, .oC);
+   a mesa (assentos em círculo, marcador de vez que anda no sentido horário) é a mesma estrutura nas três. */
+:root{
+  --ol:#0a0a0a;--sw:3.5px;
+  --k-skin:#f2c29b;--k-cheek:#e8907a;--k-eye:#ffffff;--k-pupil:#141414;--k-dark:#262626;--k-stripe:#e9e3d6;--k-mask:#111;
+  --k-blade:#d9dde3;--k-acc:#b11226;--k-shoe:#3a3a3a;--k-coat:#b8874f;--k-hat:#5b3a22;--k-pants:#3b4252;
+  --k-robe:#f7f3ea;--k-wing:#ffffff;--k-halo:#ffcf4a;--k-hair:#f0c35a;--k-pj:#6f9fd8;--k-pjdot:#e6f0ff;--k-cap:#4f7fc0;
+  --p1:#d0453b;--p2:#3f8f6a;--p3:#d9a13b;--p4:#4a78c2;--p5:#b11226;
+  --fd:"Archivo",sans-serif;--acc:#d8322b;
+  --gut:max(16px,env(safe-area-inset-left,0px));--gutr:max(16px,env(safe-area-inset-right,0px));
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#15181b;color:#f2f2f2;font-family:"Archivo",system-ui,sans-serif;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid #6fd3ff;outline-offset:2px}
+h2,h3,h4,p{margin:0}
+
+/* ---------- abas ---------- */
+.tabs{position:sticky;top:0;z-index:50;display:flex;gap:6px;padding:8px var(--gutr) 8px var(--gut);background:rgba(18,20,23,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #2a2e33}
+.tab{flex:1 1 0;min-width:0;min-height:48px;padding:6px 8px;border:1.5px solid #30353b;border-radius:10px;background:#1b1f23;color:#c4c9ce;font:700 15px/1.1 "Archivo",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .15s,border-color .15s,transform .1s}
+.tab:hover{color:#fff;border-color:#4a5058}
+.tab:active{transform:scale(.98)}
+.tab[aria-selected=true]{color:#fff;border-color:var(--tc);box-shadow:inset 0 -3px 0 var(--tc)}
+.tab[data-o=A]{--tc:#ff4f8b}.tab[data-o=B]{--tc:#e9c46a}.tab[data-o=C]{--tc:#4f86ff}
+.tab .sm{display:none}
+@media(max-width:480px){.tab .lg{display:none}.tab .sm{display:inline}}
+
+/* ---------- blocos e telefones ---------- */
+.opt{display:none;padding:28px var(--gutr) 64px var(--gut);min-height:100vh}
+.opt.on{display:block}
+.ohead{max-width:1180px;margin:0 auto 26px}
+.ohead .k{font:700 12px/1 "Archivo",sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin-bottom:10px}
+.ohead h2{font-size:clamp(34px,7vw,54px);line-height:1;margin-bottom:12px}
+.ohead p.d{max-width:62ch;font-size:17px;line-height:1.45;opacity:.92}
+.spec{display:flex;flex-wrap:wrap;gap:8px 14px;margin:14px 0 0;padding:0;list-style:none;font:600 13px/1.2 "Archivo",sans-serif;opacity:.92}
+.spec li{display:flex;align-items:center;gap:6px}
+.spec i{width:16px;height:16px;border-radius:4px;border:1px solid rgba(255,255,255,.45)}
+.phones{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--gutr)) 0 calc(-1 * var(--gut));padding:4px var(--gutr) 18px var(--gut);scroll-padding:0 var(--gut);overscroll-behavior-x:contain}
+.ph{flex:0 0 min(360px,calc(100vw - 56px));scroll-snap-align:start;margin:0;min-width:0}
+.ph>figcaption{font:700 12px/1.2 "Archivo",sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px 6px;opacity:.9}
+.dev{position:relative;border-radius:42px;padding:8px;background:#0b0c0d;box-shadow:0 0 0 1px #2c3035,0 24px 50px -20px rgba(0,0,0,.7)}
+.dev::before{content:"";position:absolute;top:16px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#0b0c0d;z-index:30}
+.scr{position:relative;overflow:hidden;isolation:isolate;border-radius:34px;min-height:740px;display:flex;flex-direction:column;gap:14px;padding:50px 16px 22px}
+@media(min-width:900px){
+  .phones{flex-wrap:wrap;justify-content:center;overflow:visible;margin:0 auto;padding:0;gap:44px 32px;max-width:1180px}
+  .ph{flex:0 0 360px}
+}
+
+/* ---------- personagens (de modelos2.html) ---------- */
+svg.chr{overflow:visible}
+svg.crop{overflow:hidden}
+.ch svg{display:block;width:100%;height:auto}
+.ol{stroke:var(--ol);stroke-width:var(--sw);stroke-linejoin:round}
+.line{fill:none;stroke:var(--k-pupil);stroke-width:3px;stroke-linecap:round}
+.lo{fill:none;stroke:var(--ol);stroke-width:calc(14px + var(--sw) * 2);stroke-linecap:round}
+.li{fill:none;stroke-width:14px;stroke-linecap:round}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.eyes{animation:look 3.2s ease-in-out infinite}
+@keyframes look{0%,20%{transform:translateX(0)}30%,50%{transform:translateX(-3px)}60%,80%{transform:translateX(3px)}}
+.sweat{animation:swt 1.6s ease-in infinite}
+@keyframes swt{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+.bubble{animation:bub 3s ease-in-out infinite}
+@keyframes bub{50%{transform:translateY(-3px)}}
+.walk{animation:wbob .45s ease-in-out infinite alternate}
+@keyframes wbob{to{transform:translateY(-3px)}}
+.leg{animation:leg .45s ease-in-out infinite alternate;transform-box:view-box;transform-origin:68px 150px}
+.leg2{animation-direction:alternate-reverse;transform-origin:92px 150px}
+@keyframes leg{from{transform:rotate(12deg)}to{transform:rotate(-12deg)}}
+.arm{animation:arm .45s ease-in-out infinite alternate-reverse;transform-box:view-box;transform-origin:50px 118px}
+.arm2{animation-direction:alternate;transform-origin:110px 118px}
+@keyframes arm{from{transform:rotate(10deg)}to{transform:rotate(-10deg)}}
+.still .walk,.still .leg,.still .arm{animation:none}
+
+/* ---------- mesa (estrutura comum) ---------- */
+.tbl{position:relative;width:100%;aspect-ratio:1/1;margin:4px 0}
+.tbl .top{position:absolute;inset:15%;border-radius:50%;display:grid;place-items:center;text-align:center}
+.seat{position:absolute;width:64px;margin:-32px 0 0 -32px;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:3}
+.seat .av{width:52px;height:52px;border-radius:50%;overflow:hidden;position:relative}
+.seat .av svg{width:100%;height:100%}
+.seat .nm{font-size:12px;font-weight:700;line-height:1;padding:3px 6px;border-radius:99px;white-space:nowrap}
+.seat .gs{display:flex;gap:3px;margin-top:1px}
+.seat .gs i{font-style:normal;display:grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:6px;font-size:12px;font-weight:800}
+.seat .pts{position:absolute;top:-6px;right:-2px;font-size:12px;font-weight:900;padding:2px 6px;border-radius:99px;animation:ptsin .5s cubic-bezier(.3,1.6,.5,1) 1.2s both}
+@keyframes ptsin{from{transform:scale(0)}}
+.markrot{position:absolute;inset:0;transform:rotate(var(--ang));animation:markgo 1.6s cubic-bezier(.5,0,.25,1) .3s both;pointer-events:none;z-index:2}
+@keyframes markgo{from{transform:rotate(calc(var(--ang) - 72deg))}}
+.mark{position:absolute;left:73%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px}
+.mark .in{width:100%;height:100%;transform:rotate(calc(var(--ang) * -1));animation:markin 1.6s cubic-bezier(.5,0,.25,1) .3s both}
+@keyframes markin{from{transform:rotate(calc(72deg - var(--ang)))}}
+
+/* =====================================================================
+   A · BOTECO
+   ===================================================================== */
+.oA{--tile:#1f4fa0;--tile2:#e9eef7;--alu:#c3c9cf;--slate:#1d2a26;--chalk:#f1f4ee;--neon:#ff3d7f;--cap:#d8322b;--ink:#13202b;--paper:#ffffff;
+  background:conic-gradient(from 45deg at 50% 50%,#173d7d 0 25%,#1f4fa0 0 50%,#173d7d 0 75%,#1f4fa0 0) 0 0/44px 44px;color:#fff}
+.oA .ohead{background:rgba(10,24,52,.82);border-radius:16px;padding:18px}
+.oA .ohead h2{font:400 clamp(34px,7vw,52px)/1.1 "Monoton",sans-serif;color:#ffd6e5;text-shadow:0 0 4px #fff,0 0 14px var(--neon),0 0 30px var(--neon)}
+.oA .ph>figcaption{color:#fff}
+.oA .scr{font-family:"Archivo",sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 50% 50%,transparent 9px,rgba(255,255,255,0) 9px),
+    radial-gradient(circle at 0 0,var(--tile) 0 7px,transparent 7.5px) 0 0/30px 30px,
+    radial-gradient(circle at 50% 50%,transparent 9px,var(--tile) 9.5px 11px,transparent 11.5px) 0 0/30px 30px,
+    var(--tile2)}
+.oA .scr::before{content:"";position:absolute;left:0;right:0;bottom:0;height:80%;z-index:-1;background:linear-gradient(180deg,#d4d9de,#aeb5bc);box-shadow:inset 0 2px 0 #fff,0 -6px 14px rgba(0,0,0,.18)}
+.oA .scr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:80%;z-index:-1;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 2px,transparent 2px 7px);mix-blend-mode:soft-light}
+.a-neon{font:400 54px/1.1 "Monoton",sans-serif;color:#ffe0ec;text-align:center;text-shadow:0 0 3px #fff,0 0 10px var(--neon),0 0 24px var(--neon),0 0 46px rgba(255,61,127,.7);animation:abuzz 6s steps(1) infinite;margin-top:6px}
+@keyframes abuzz{0%,100%{opacity:1}4%{opacity:.5}5%{opacity:1}7%{opacity:.7}8%{opacity:1}}
+.a-signbox{background:#0e1622;border-radius:16px;padding:12px 10px 14px;box-shadow:0 10px 0 -4px rgba(0,0,0,.25),inset 0 0 0 2px #26344a;text-align:center}
+.a-signbox p{font:700 14px/1.3 "Archivo",sans-serif;color:#c9e7ff;margin-top:6px}
+.a-mat{position:relative;background:var(--paper);border-radius:6px;padding:16px 14px;box-shadow:0 6px 14px rgba(0,0,0,.18);
+  background-image:radial-gradient(circle at 50% 0,transparent 5px,var(--paper) 5.5px);background-size:14px 10px;background-repeat:repeat-x}
+.a-mat::before{content:"";position:absolute;inset:6px;border:2px dashed #e1a3a0;border-radius:4px;pointer-events:none}
+.a-lab{display:block;font:900 11px/1 "Archivo",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7a2a26;margin:0 0 6px}
+.a-in{display:block;width:100%;min-height:50px;padding:0 14px;border:2px solid var(--ink);border-radius:10px;background:#fff;font:600 17px "Archivo",sans-serif;outline:none}
+.a-in:focus{box-shadow:0 0 0 4px rgba(255,61,127,.25)}
+.a-code{letter-spacing:.3em;text-transform:uppercase;text-align:center;font-weight:900}
+.a-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:10px;border:0;border-radius:12px;background:var(--cap);color:#fff;font:900 17px "Archivo",sans-serif;letter-spacing:.02em;box-shadow:0 5px 0 #8f1d18;transition:transform .08s,box-shadow .08s,filter .15s}
+.a-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.a-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #8f1d18}
+.a-btn.alt{background:var(--slate);box-shadow:0 5px 0 #0a100e}
+.a-or{display:flex;align-items:center;gap:10px;margin:14px 0 8px;font:900 12px "Archivo",sans-serif;letter-spacing:.2em;color:#7a2a26}
+.a-or::before,.a-or::after{content:"";flex:1;border-top:2px dotted #e1a3a0}
+.oA .tbl .top{background:radial-gradient(circle at 35% 30%,#eef1f4,#bcc3ca 55%,#9aa2aa);box-shadow:inset 0 0 0 6px #aab1b8,inset 0 0 0 8px #e5e9ec,0 8px 18px rgba(0,0,0,.25)}
+.oA .seat .av{background:#fff;box-shadow:0 0 0 3px var(--ink)}
+.oA .seat .nm{background:var(--ink);color:#fff}
+.oA .seat.on .av{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--neon),0 0 18px var(--neon)}
+.oA .seat.on .nm{background:var(--neon)}
+.oA .seat .gs i{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.oA .seat .gs i.ok{background:#1f9d55;color:#fff;box-shadow:0 0 0 1.5px #0d5c30}
+.oA .seat .pts{background:#1f9d55;color:#fff}
+.cap{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font:900 15px/1 "Archivo",sans-serif;color:#fff;
+  background:radial-gradient(circle,var(--cap) 0 52%,#a8221d 53% 58%,transparent 59%),repeating-conic-gradient(var(--cap) 0 10deg,#a8221d 10deg 20deg);box-shadow:0 3px 4px rgba(0,0,0,.35)}
+.oA .mark .in{animation:markin 1.6s cubic-bezier(.5,0,.25,1) .3s both,capspin 1.6s linear .3s}
+@keyframes capspin{to{rotate:720deg}}
+.a-center{display:flex;flex-direction:column;align-items:center;gap:4px;font:700 12px/1.25 "Archivo",sans-serif;color:var(--ink);padding:0 10%}
+.a-center b{display:block;font:400 26px/1 "Cabin Sketch",sans-serif;font-weight:700}
+.a-code-big{font:900 34px/1 "Archivo",sans-serif;letter-spacing:.2em;color:var(--ink)}
+.a-chalk{position:relative;background:radial-gradient(120% 80% at 30% 20%,#2b3b35,var(--slate));color:var(--chalk);border-radius:8px;padding:18px 16px 20px;box-shadow:0 0 0 7px #8b9198,0 0 0 9px #6b7178,0 12px 22px rgba(0,0,0,.3);font-family:"Cabin Sketch",sans-serif}
+.a-chalk small{display:block;font:700 13px/1 "Archivo",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9fc7b8}
+.a-chalk h3{font:700 30px/1.08 "Cabin Sketch",sans-serif;margin-top:10px;text-wrap:balance}
+.a-chalk p{font:400 18px/1.3 "Cabin Sketch",sans-serif;color:#cfe0d8;margin-top:12px}
+.a-chalk .scrib{position:absolute;right:14px;bottom:10px;font:700 34px/1 "Cabin Sketch",sans-serif;color:#ff8fb5;transform:rotate(-8deg)}
+.a-chalk.write h3{animation:chalkin 1.4s steps(18) .3s both}
+@keyframes chalkin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.a-hint{font:700 14px/1.35 "Archivo",sans-serif;text-align:center;color:var(--ink);background:rgba(255,255,255,.7);border-radius:10px;padding:8px 10px}
+.a-coaster{position:relative;width:250px;height:250px;margin:6px auto 0;border-radius:50%;perspective:800px}
+.a-coaster .face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 0 56%,#ffe7ef 57% 61%,#fff 62%);box-shadow:0 0 0 6px #fff,0 0 0 9px var(--neon),0 14px 24px rgba(0,0,0,.3);animation:coasterflip 1s cubic-bezier(.3,1.3,.5,1) .3s both}
+@keyframes coasterflip{from{transform:rotateY(180deg) scale(.7);opacity:0}}
+.a-coaster .face::before{content:"";position:absolute;inset:-9px;border-radius:50%;background:repeating-conic-gradient(var(--neon) 0 6deg,transparent 6deg 12deg);-webkit-mask:radial-gradient(circle,transparent 66%,#000 67%);mask:radial-gradient(circle,transparent 66%,#000 67%);z-index:-1}
+.a-coaster svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spinslow 24s linear infinite}
+@keyframes spinslow{to{transform:rotate(360deg)}}
+.a-coaster .n{font:900 120px/1 "Archivo",sans-serif;color:var(--ink);letter-spacing:-.04em;position:relative}
+.a-coaster .n small{position:absolute;right:-26px;bottom:18px;font:700 22px "Archivo",sans-serif;color:#b45a7a;letter-spacing:0}
+.a-foam{position:absolute;left:62%;top:6%;width:96px;height:96px;border-radius:50%;border:6px solid rgba(200,150,60,.18);filter:blur(.5px)}
+.a-hold{display:flex;align-items:center;justify-content:center;gap:8px;font:700 13px/1.2 "Archivo",sans-serif;color:var(--ink);background:rgba(255,255,255,.75);border-radius:99px;padding:8px 12px;align-self:center}
+.a-hold i{width:10px;height:10px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon);animation:abuzz 1.4s steps(1) infinite}
+.a-caps{display:flex;justify-content:center;gap:10px;margin:auto 0}
+.a-caps .cap{width:46px;height:46px;font-size:18px;animation:wobble 2.6s ease-in-out infinite}
+.a-caps .cap:nth-child(even){margin-top:22px}
+.a-turn,.a-title{font:400 28px/1.05 "Cabin Sketch",sans-serif;font-weight:700;color:#fff!important;text-align:center;background:#0e1622;border-radius:12px;padding:8px 12px 10px;box-shadow:inset 0 0 0 2px #26344a,0 6px 0 -2px rgba(0,0,0,.25)}
+.a-turn span{color:#ff8fb5;text-shadow:0 0 8px var(--neon)}
+.facedown{width:60px;height:60px;border-radius:50%;background:repeating-conic-gradient(var(--neon) 0 15deg,#fff 15deg 30deg);box-shadow:0 0 0 3px #fff,0 4px 8px rgba(0,0,0,.3);animation:wobble 2.2s ease-in-out infinite}
+@keyframes wobble{50%{transform:rotate(14deg) scale(1.04)}}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;padding:18px 16px 22px;animation:sheetup .55s cubic-bezier(.2,1.1,.3,1) both}
+@keyframes sheetup{from{transform:translateY(100%)}}
+.dim{position:absolute;inset:0;z-index:15;background:rgba(10,14,20,.55)}
+.oA .sheet{background:var(--paper);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.3)}
+.steps{display:flex;gap:6px;margin-bottom:10px}
+.steps span{font:800 11px/1 "Archivo",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:99px}
+.oA .steps span{background:#eef0f2;color:#5a646d}
+.oA .steps span.on{background:var(--ink);color:#fff}
+.oA .sheet h3{font:900 26px/1.05 "Archivo",sans-serif;letter-spacing:-.01em}
+.oA .sheet p{font:500 15px/1.35 "Archivo",sans-serif;color:#4a5560;margin:4px 0 12px}
+.picks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.picks button{aspect-ratio:1/1;min-height:44px;border:0;display:grid;place-items:center;transition:transform .1s}
+.picks button:hover{transform:translateY(-2px)}
+.picks button:active{transform:scale(.94)}
+.oA .picks button{border-radius:50%;font:900 19px "Archivo",sans-serif;color:#fff;background:radial-gradient(circle,#2e3d4b 0 52%,#1c2732 53% 58%,transparent 59%),repeating-conic-gradient(#2e3d4b 0 10deg,#1c2732 10deg 20deg)}
+.oA .picks button.on{background:radial-gradient(circle,var(--cap) 0 52%,#a8221d 53% 58%,transparent 59%),repeating-conic-gradient(var(--cap) 0 10deg,#a8221d 10deg 20deg);transform:scale(1.12);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--neon)}
+.a-real{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px var(--neon),0 0 18px rgba(255,61,127,.5);font:900 64px/1 "Archivo",sans-serif;color:var(--ink);animation:coasterflip .9s cubic-bezier(.3,1.3,.5,1) .2s both}
+.a-legend{font:700 13px/1.35 "Archivo",sans-serif;color:var(--ink);background:rgba(255,255,255,.8);border-radius:12px;padding:10px 12px}
+.a-legend b{color:#1f9d55}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin-top:6px}
+.podium>div{display:flex;flex-direction:column;align-items:center;width:31%}
+.podium .ch{width:86%}
+.podium .blk{width:100%;display:grid;place-items:center;align-content:start;padding-top:8px;gap:2px;text-align:center}
+.podium .p1 .blk{height:118px}.podium .p2 .blk{height:84px}.podium .p3 .blk{height:62px}
+.sc{display:flex;flex-direction:column}
+.sc div{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;padding:9px 4px}
+.oA .podium .blk{background:#fff;border-radius:10px 10px 0 0;box-shadow:inset 0 -6px 0 #e3e7eb;font:900 14px "Archivo",sans-serif;color:var(--ink)}
+.oA .podium .blk b{font:400 30px/1 "Monoton",sans-serif;color:var(--neon)}
+.oA .sc{background:var(--paper);border-radius:12px;padding:6px 10px}
+.oA .sc div{border-top:1px dashed #e1a3a0;font:700 16px "Archivo",sans-serif}
+.oA .sc div:first-child{border-top:0}
+.oA .sc .p{font:900 13px "Archivo",sans-serif;color:#7a2a26}
+.oA .sc .v{font:900 20px "Archivo",sans-serif}
+
+/* =====================================================================
+   B · CARTEADO
+   ===================================================================== */
+.oB{--felt:#0f5a3b;--felt2:#0a4129;--rail:#4a2414;--gold:#e9c46a;--gold2:#b8902f;--ivory:#fbf8f0;--ink:#16181c;--red:#c8202f;--chip1:#c8202f;--chip2:#1f5fbf;
+  background:radial-gradient(70% 420px at 50% 0,rgba(255,236,170,.14),transparent 70%),#0b2a1d;color:#f3efe2}
+.oB .ohead h2{font:400 clamp(34px,7vw,54px)/1 "Alfa Slab One",serif;color:var(--gold)}
+.oB .ph>figcaption{color:var(--gold)}
+.oB .scr{font-family:"IBM Plex Sans Condensed",sans-serif;color:#f3efe2;
+  background:radial-gradient(90% 50% at 50% 30%,rgba(255,240,190,.22),transparent 70%),radial-gradient(rgba(0,0,0,.12) 1px,transparent 1.4px) 0 0/4px 4px,radial-gradient(120% 90% at 50% 40%,#14704a,var(--felt) 45%,var(--felt2))}
+.oB .scr::before{content:"";position:absolute;top:0;left:50%;width:120px;height:20px;margin-left:-60px;border-radius:0 0 60px 60px;background:#1a1a1a;box-shadow:0 8px 40px 20px rgba(255,236,170,.28);z-index:-1}
+.b-title{font:400 64px/1 "Alfa Slab One",serif;color:var(--gold);text-align:center;text-shadow:0 3px 0 #6b4c12,0 8px 18px rgba(0,0,0,.4);margin-top:10px}
+.b-sub{font:600 16px/1.35 "IBM Plex Sans Condensed",sans-serif;text-align:center;color:#d8e8dd}
+.b-fan{position:relative;height:150px;margin:6px 0 4px}
+.b-fan .card{position:absolute;left:50%;bottom:0;width:78px;height:112px;margin-left:-39px;transform-origin:50% 120%;animation:fanin .8s cubic-bezier(.3,1.3,.5,1) both}
+.b-fan .card:nth-child(1){transform:rotate(-24deg);animation-delay:.1s}.b-fan .card:nth-child(2){transform:rotate(-8deg);animation-delay:.2s}.b-fan .card:nth-child(3){transform:rotate(8deg);animation-delay:.3s}.b-fan .card:nth-child(4){transform:rotate(24deg);animation-delay:.4s}
+@keyframes fanin{from{transform:rotate(0) translateY(30px);opacity:0}}
+.card{position:relative;background:var(--ivory);color:var(--ink);border-radius:9px;box-shadow:0 0 0 1px #d8d2c2,0 8px 16px rgba(0,0,0,.35);font-family:"DM Serif Display",serif}
+.card .ix{position:absolute;display:flex;flex-direction:column;align-items:center;line-height:.9;font-size:22px}
+.card .ix small{font-size:16px}
+.card .ix.tl{top:6px;left:7px}.card .ix.br{bottom:6px;right:7px;transform:rotate(180deg)}
+.card.red{color:var(--red)}
+.card .mid{position:absolute;inset:0;display:grid;place-items:center;font-size:40px}
+.b-panel{background:rgba(0,0,0,.22);border:1.5px solid rgba(233,196,106,.35);border-radius:14px;padding:16px 14px;backdrop-filter:blur(2px)}
+.b-lab{display:block;font:700 12px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.b-in{display:block;width:100%;min-height:50px;padding:0 14px;border:1.5px solid rgba(233,196,106,.55);border-radius:10px;background:rgba(0,0,0,.3);color:#fff;font:600 18px "IBM Plex Sans Condensed",sans-serif;outline:none}
+.b-in::placeholder{color:#93b3a2}
+.b-in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,196,106,.2)}
+.b-code{letter-spacing:.3em;text-transform:uppercase;text-align:center;font-family:"Alfa Slab One",serif;font-size:20px}
+.b-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:10px;border:0;border-radius:99px;background:linear-gradient(180deg,#f6dc93,var(--gold) 50%,var(--gold2));color:#2a1d05;font:700 17px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 4px 0 #7a5a17,0 8px 16px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s,filter .15s}
+.b-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.b-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7a5a17}
+.b-btn.alt{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+.b-or{text-align:center;font:400 20px/1 "DM Serif Display",serif;color:var(--gold);margin:12px 0 6px}
+.oB .tbl .top{background:radial-gradient(circle at 50% 40%,#17804f,#0c5233);box-shadow:0 0 0 10px var(--rail),0 0 0 12px #2a1309,inset 0 0 0 2px rgba(233,196,106,.5),inset 0 0 0 8px transparent,inset 0 0 30px rgba(0,0,0,.4)}
+.oB .tbl .top::after{content:"";position:absolute;inset:12%;border-radius:50%;border:1.5px dashed rgba(233,196,106,.45)}
+.oB .seat .av{background:#d9cfb8;box-shadow:0 0 0 3px var(--gold2),0 4px 8px rgba(0,0,0,.4)}
+.oB .seat .nm{background:#111;color:var(--gold);font-family:"IBM Plex Sans Condensed",sans-serif;font-size:13px}
+.oB .seat.on .av{box-shadow:0 0 0 3px var(--gold),0 0 0 6px rgba(233,196,106,.35),0 0 20px rgba(255,236,170,.6)}
+.oB .seat.on .nm{background:var(--gold);color:#2a1d05}
+.oB .seat .gs i{background:var(--ivory);color:var(--ink);font-family:"DM Serif Display",serif;font-size:14px;font-weight:400}
+.oB .seat .gs i.ok{background:var(--gold);color:#2a1d05}
+.oB .seat .pts{background:var(--gold);color:#2a1d05}
+.dealer{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:var(--ivory);color:var(--ink);font:400 18px/1 "Alfa Slab One",serif;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--ink),0 3px 6px rgba(0,0,0,.45)}
+.b-center{font:600 12px/1.3 "IBM Plex Sans Condensed",sans-serif;color:#cfe3d6;padding:0 16%}
+.b-center b{display:block;font:400 30px/1 "Alfa Slab One",serif;color:var(--gold);letter-spacing:.1em}
+.b-turn{font:400 30px/1.05 "Alfa Slab One",serif;color:var(--gold);text-align:center}
+.b-big{width:210px;height:300px;margin:4px auto 0;perspective:900px}
+.b-big .card{width:100%;height:100%;animation:deal 1s cubic-bezier(.3,1.2,.5,1) .3s both}
+@keyframes deal{from{transform:translate(120px,-260px) rotate(40deg) rotateY(180deg);opacity:0}}
+.b-big .ix{font-size:38px}.b-big .ix small{font-size:28px}
+.b-big .pips{position:absolute;inset:44px 40px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);place-items:center;font-size:34px}
+.b-big .pips span:nth-child(7){grid-column:1/3;grid-row:2/4;align-self:center}
+.b-big .num{position:absolute;inset:0;display:grid;place-items:center;font:400 120px/1 "DM Serif Display",serif;color:var(--red);opacity:.12}
+.b-hold{display:flex;align-items:center;justify-content:center;gap:8px;font:600 14px/1.2 "IBM Plex Sans Condensed",sans-serif;color:#e7f1ea;background:rgba(0,0,0,.3);border-radius:99px;padding:8px 14px;align-self:center}
+.b-back{width:44px;height:62px;border-radius:6px;background:repeating-linear-gradient(45deg,#8b1520 0 4px,#b51d2b 4px 8px);box-shadow:inset 0 0 0 3px var(--ivory),0 4px 8px rgba(0,0,0,.4);animation:wobble 2.2s ease-in-out infinite}
+.b-q{position:relative;background:var(--ivory);color:var(--ink);border-radius:14px;padding:30px 24px 30px;box-shadow:0 0 0 1px #d8d2c2,0 14px 26px rgba(0,0,0,.4);text-align:center;animation:deal .9s cubic-bezier(.3,1.2,.5,1) .2s both}
+.b-q .ix{position:absolute;font:400 22px/1 "DM Serif Display",serif;color:var(--red)}
+.b-q .ix.tl{top:10px;left:12px}.b-q .ix.br{bottom:10px;right:12px;transform:rotate(180deg)}
+.b-q small{font:700 12px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7b6f55}
+.b-q h3{font:400 29px/1.12 "DM Serif Display",serif;margin-top:10px;text-wrap:balance}
+.b-q p{font:600 15px/1.35 "IBM Plex Sans Condensed",sans-serif;color:#4c4a43;margin-top:12px}
+.b-note{font:600 14px/1.35 "IBM Plex Sans Condensed",sans-serif;text-align:center;color:#d8e8dd}
+.oB .sheet{background:linear-gradient(180deg,#123e2b,#0b2a1d);border-top:3px solid var(--gold);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.4)}
+.oB .steps span{background:rgba(0,0,0,.3);color:#b9cfc2}
+.oB .steps span.on{background:var(--gold);color:#2a1d05}
+.oB .sheet h3{font:400 28px/1.05 "Alfa Slab One",serif;color:var(--gold)}
+.oB .sheet p{font:600 15px/1.35 "IBM Plex Sans Condensed",sans-serif;color:#cfe3d6;margin:4px 0 12px}
+.oB .picks button{border-radius:50%;font:400 19px "Alfa Slab One",serif;color:#fff;background:radial-gradient(circle,var(--c,#2c2c2c) 0 50%,#fff 51% 55%,var(--c,#2c2c2c) 56%),repeating-conic-gradient(var(--c,#2c2c2c) 0 22deg,#fff 22deg 30deg);box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.oB .picks button:nth-child(5n+1){--c:#c8202f}.oB .picks button:nth-child(5n+2){--c:#1f5fbf}.oB .picks button:nth-child(5n+3){--c:#2b2b2b}.oB .picks button:nth-child(5n+4){--c:#1d8a52}.oB .picks button:nth-child(5n){--c:#d9731a}
+.oB .picks button.on{transform:translateY(-8px) scale(1.1);box-shadow:0 0 0 3px var(--gold),0 10px 16px rgba(0,0,0,.45)}
+.b-real{width:88px;height:124px;animation:deal .9s cubic-bezier(.3,1.2,.5,1) .2s both}
+.b-real .mid{font-size:56px;color:var(--red)}
+.b-legend{font:600 14px/1.35 "IBM Plex Sans Condensed",sans-serif;background:rgba(0,0,0,.28);border:1.5px solid rgba(233,196,106,.35);border-radius:12px;padding:10px 12px}
+.b-legend b{color:var(--gold)}
+.oB .podium .blk{background:linear-gradient(180deg,#f6dc93,var(--gold) 50%,var(--gold2));border-radius:8px 8px 0 0;color:#2a1d05;font:700 14px "IBM Plex Sans Condensed",sans-serif;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.oB .podium .blk b{font:400 28px/1 "Alfa Slab One",serif}
+.oB .sc{background:rgba(0,0,0,.25);border:1.5px solid rgba(233,196,106,.35);border-radius:12px;padding:4px 12px}
+.oB .sc div{border-top:1px solid rgba(233,196,106,.2);font:600 17px "IBM Plex Sans Condensed",sans-serif}
+.oB .sc div:first-child{border-top:0}
+.oB .sc .p{font:400 15px "Alfa Slab One",serif;color:var(--gold)}
+.oB .sc .v{font:400 22px "Alfa Slab One",serif;color:var(--gold)}
+
+/* =====================================================================
+   C · JANTAR DE FAMÍLIA
+   ===================================================================== */
+.oC{--blue:#2d5bd1;--blue2:#9cb6f5;--white:#ffffff;--tomato:#e5452e;--leaf:#3c9a5f;--ink:#1d2340;--card:#ffffff;
+  background:repeating-linear-gradient(0deg,rgba(45,91,209,.55) 0 22px,transparent 22px 44px),repeating-linear-gradient(90deg,rgba(45,91,209,.55) 0 22px,transparent 22px 44px),#fff;color:var(--ink)}
+.oC .ohead{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 0 -4px rgba(29,35,64,.15)}
+.oC .ohead h2{font:800 clamp(34px,7vw,54px)/1 "Baloo 2",sans-serif;color:var(--tomato)}
+.oC .ph>figcaption{display:inline-block;background:#fff;color:var(--ink);padding:5px 10px;border-radius:99px;opacity:1}
+.oC .scr{font-family:"Baloo 2",sans-serif;color:var(--ink);
+  background:repeating-linear-gradient(0deg,rgba(45,91,209,.38) 0 18px,transparent 18px 36px),repeating-linear-gradient(90deg,rgba(45,91,209,.38) 0 18px,transparent 18px 36px),#fdfdff}
+.c-napkin{position:relative;background:#fff;border-radius:6px;padding:18px 16px;box-shadow:0 10px 18px rgba(29,35,64,.16);transform:rotate(-1deg)}
+.c-napkin::before{content:"";position:absolute;inset:7px;border:2px solid var(--blue2);border-radius:4px;pointer-events:none}
+.c-title{font:800 66px/.9 "Baloo 2",sans-serif;color:var(--tomato);text-align:center;letter-spacing:-.02em;text-shadow:0 4px 0 #b3301e}
+.c-title span{display:inline-block;animation:cbounce 2.4s ease-in-out infinite}
+.c-title span:nth-child(2){animation-delay:.1s}.c-title span:nth-child(3){animation-delay:.2s}.c-title span:nth-child(4){animation-delay:.3s}.c-title span:nth-child(5){animation-delay:.4s}.c-title span:nth-child(6){animation-delay:.5s}
+@keyframes cbounce{0%,60%,100%{transform:none}30%{transform:translateY(-6px)}}
+.c-sub{font:500 17px/1.3 "Baloo 2",sans-serif;text-align:center;color:#3c4466}
+.c-plate{position:relative;width:170px;height:170px;margin:4px auto;border-radius:50%;background:radial-gradient(circle,#fff 0 54%,#eef2fd 55% 60%,#fff 61% 70%,var(--blue2) 71% 73%,#fff 74%);box-shadow:0 10px 18px rgba(29,35,64,.2)}
+.c-plate .ch{position:absolute;left:50%;top:50%;width:110px;margin:-74px 0 0 -55px}
+.c-lab{display:block;font:700 14px/1 "Baloo 2",sans-serif;color:#3c4466;margin:0 0 4px}
+.c-in{display:block;width:100%;min-height:50px;padding:0 16px;border:2.5px solid var(--ink);border-radius:16px;background:#fff;font:600 18px "Baloo 2",sans-serif;outline:none}
+.c-in:focus{box-shadow:0 0 0 4px rgba(45,91,209,.2)}
+.c-code{letter-spacing:.3em;text-transform:uppercase;text-align:center;font-weight:800}
+.c-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:10px;border:2.5px solid var(--ink);border-radius:18px;background:var(--tomato);color:#fff;font:800 19px "Baloo 2",sans-serif;box-shadow:0 5px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.c-btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.c-btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.c-btn.alt{background:var(--blue)}
+.c-or{text-align:center;font:700 16px "Patrick Hand",cursive;color:#3c4466;margin:10px 0 2px}
+.oC .tbl .top{background:radial-gradient(circle at 50% 50%,#fff 0 30%,transparent 30.5%),repeating-linear-gradient(0deg,rgba(229,69,46,.55) 0 10px,transparent 10px 20px),repeating-linear-gradient(90deg,rgba(229,69,46,.55) 0 10px,transparent 10px 20px),#fff;box-shadow:0 0 0 5px #fff,0 0 0 8px var(--ink),0 10px 18px rgba(29,35,64,.25)}
+.oC .seat .av{background:radial-gradient(circle,#fff 0 58%,var(--blue2) 59% 64%,#fff 65%);box-shadow:0 0 0 3px var(--ink),0 4px 0 rgba(29,35,64,.25)}
+.oC .seat .nm{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink);font-family:"Baloo 2",sans-serif;font-size:13px;padding:2px 7px}
+.oC .seat.on .av{box-shadow:0 0 0 3px var(--ink),0 0 0 7px var(--tomato)}
+.oC .seat.on .nm{background:var(--tomato);color:#fff}
+.oC .seat .gs i{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink);font-family:"Baloo 2",sans-serif;font-size:13px}
+.oC .seat .gs i.ok{background:var(--leaf);color:#fff}
+.oC .seat .pts{background:var(--leaf);color:#fff;box-shadow:0 0 0 2px var(--ink)}
+.shaker{width:100%;height:100%;display:grid;place-items:center}
+.shaker svg{width:30px;height:40px;animation:shake 1.6s ease-in-out infinite}
+@keyframes shake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-16deg)}85%{transform:rotate(14deg)}}
+.c-center{font:600 12px/1.2 "Baloo 2",sans-serif;color:var(--ink);padding:0 20%}
+.c-center b{display:block;font:800 28px/1 "Baloo 2",sans-serif;letter-spacing:.12em;color:var(--blue)}
+.c-turn{font:800 32px/1 "Baloo 2",sans-serif;color:var(--ink);text-align:center;background:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 0 0 2.5px var(--ink)}
+.c-turn span{color:var(--tomato)}
+.c-dialwrap{position:relative;background:#fff;border-radius:26px;padding:18px 16px 20px;box-shadow:0 0 0 2.5px var(--ink),0 8px 0 var(--ink);text-align:center}
+.c-dialwrap small{font:700 14px/1 "Baloo 2",sans-serif;color:#3c4466}
+.c-dial{position:relative;width:230px;height:230px;margin:6px auto 0}
+.c-dial svg{width:100%;height:100%;overflow:visible}
+.c-dial .knob{transform-origin:115px 115px;animation:knob 1.6s cubic-bezier(.3,1.4,.5,1) .4s both}
+@keyframes knob{from{transform:rotate(-200deg)}}
+.c-dial .n{position:absolute;inset:0;display:grid;place-items:center;font:800 70px/1 "Baloo 2",sans-serif;color:#fff;pointer-events:none;animation:popn .5s cubic-bezier(.3,1.6,.5,1) 1.6s both}
+@keyframes popn{from{transform:scale(0)}}
+.c-hold{display:flex;align-items:center;justify-content:center;gap:8px;font:700 14px/1.2 "Baloo 2",sans-serif;background:#fff;border-radius:99px;padding:6px 14px;box-shadow:0 0 0 2px var(--ink);align-self:center}
+.c-cloche{width:62px;height:46px;animation:wobble 2.2s ease-in-out infinite}
+.c-recipe{position:relative;background:#fff;border-radius:6px;padding:16px 16px 18px 26px;box-shadow:0 10px 18px rgba(29,35,64,.2);background-image:linear-gradient(90deg,transparent 18px,rgba(229,69,46,.6) 18px 20px,transparent 20px),repeating-linear-gradient(180deg,transparent 0 31px,#cdd9f7 31px 32px);transform:rotate(-1.2deg);animation:cardin .7s cubic-bezier(.3,1.3,.5,1) .2s both}
+@keyframes cardin{from{transform:rotate(-12deg) translateY(30px);opacity:0}}
+.c-recipe small{font:800 13px/1 "Baloo 2",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--tomato)}
+.c-recipe h3{font:400 30px/1.1 "Patrick Hand",cursive;margin-top:6px;color:#1d2a66;text-wrap:balance}
+.c-recipe p{font:400 18px/1.3 "Patrick Hand",cursive;color:#3c4466;margin-top:10px}
+.c-note{font:600 15px/1.3 "Baloo 2",sans-serif;text-align:center;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 0 0 2px var(--ink)}
+.oC .sheet{background:#fff;border-top:3px solid var(--ink);border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(29,35,64,.3)}
+.oC .steps span{background:#eef2fd;color:#3c4466;font-family:"Baloo 2",sans-serif}
+.oC .steps span.on{background:var(--blue);color:#fff}
+.oC .sheet h3{font:800 28px/1.05 "Baloo 2",sans-serif}
+.oC .sheet p{font:500 15px/1.3 "Baloo 2",sans-serif;color:#3c4466;margin:2px 0 12px}
+.oC .picks button{border-radius:50%;font:800 21px "Baloo 2",sans-serif;color:var(--ink);background:radial-gradient(circle,#fff 0 56%,var(--blue2) 57% 62%,#fff 63%);box-shadow:0 0 0 2.5px var(--ink),0 4px 0 var(--ink)}
+.oC .picks button.on{background:radial-gradient(circle,var(--tomato) 0 56%,#fff 57% 62%,var(--tomato) 63%);color:#fff;transform:translateY(-6px) scale(1.08)}
+.c-real{display:grid;place-items:center;width:100px;height:100px;border-radius:50%;background:var(--tomato);color:#fff;font:800 60px/1 "Baloo 2",sans-serif;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ink);animation:popn .6s cubic-bezier(.3,1.6,.5,1) .3s both}
+.c-legend{font:600 14px/1.35 "Baloo 2",sans-serif;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 0 0 2px var(--ink)}
+.c-legend b{color:var(--leaf)}
+.oC .podium .blk{background:#fff;border-radius:12px 12px 0 0;box-shadow:0 0 0 2.5px var(--ink);font:700 14px "Baloo 2",sans-serif}
+.oC .podium .blk b{font:800 30px/1 "Baloo 2",sans-serif;color:var(--tomato)}
+.oC .sc{background:#fff;border-radius:16px;padding:4px 12px;box-shadow:0 0 0 2.5px var(--ink)}
+.oC .sc div{border-top:2px dotted var(--blue2);font:600 17px "Baloo 2",sans-serif}
+.oC .sc div:first-child{border-top:0}
+.oC .sc .p{font:800 15px "Baloo 2",sans-serif;color:var(--tomato)}
+.oC .sc .v{font:800 22px "Baloo 2",sans-serif}
+.toggle2{display:flex;gap:8px}
+.toggle2 button{flex:1;min-height:44px;transition:transform .1s}
+.toggle2 button:active{transform:scale(.97)}
+.oA .toggle2 button{border:2px solid var(--ink);border-radius:10px;background:#fff;font:800 15px "Archivo",sans-serif}
+.oA .toggle2 button.on{background:var(--ink);color:#fff}
+.oB .toggle2 button{border:1.5px solid rgba(233,196,106,.55);border-radius:99px;background:transparent;color:var(--gold);font:700 15px "IBM Plex Sans Condensed",sans-serif}
+.oB .toggle2 button.on{background:var(--gold);color:#2a1d05}
+.oC .toggle2 button{border:2.5px solid var(--ink);border-radius:14px;background:#fff;font:800 16px "Baloo 2",sans-serif}
+.oC .toggle2 button.on{background:var(--blue);color:#fff}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mt-auto{margin-top:auto}
+</style>
+
+<nav class="tabs" role="tablist" aria-label="Opções de identidade">
+  <button class="tab" role="tab" data-o="A" aria-selected="true"><span class="lg">A · Boteco</span><span class="sm">A · Boteco</span></button>
+  <button class="tab" role="tab" data-o="B" aria-selected="false"><span class="lg">B · Carteado</span><span class="sm">B · Carteado</span></button>
+  <button class="tab" role="tab" data-o="C" aria-selected="false"><span class="lg">C · Jantar de família</span><span class="sm">C · Jantar</span></button>
+</nav>
+
+<section class="opt oA on" id="opt-A" role="tabpanel">
+  <header class="ohead">
+    <p class="k">Opção A</p>
+    <h2>Boteco</h2>
+    <p class="d">Mesa de alumínio de bar vista de cima, parede de azulejo, jogo americano de papel e cardápio de giz. A vez é marcada por uma tampinha que gira e corre pela mesa; a nota secreta vem numa bolacha de chope.</p>
+    <ul class="spec"><li><i style="background:#1f4fa0"></i>Azulejo #1F4FA0</li><li><i style="background:#c3c9cf"></i>Alumínio #C3C9CF</li><li><i style="background:#1d2a26"></i>Lousa #1D2A26</li><li><i style="background:#ff3d7f"></i>Neon #FF3D7F</li><li><i style="background:#d8322b"></i>Tampinha #D8322B</li><li>Monoton + Cabin Sketch + Archivo</li></ul>
+  </header>
+  <div class="phones" data-build="A"></div>
+</section>
+
+<section class="opt oB" id="opt-B" role="tabpanel">
+  <header class="ohead">
+    <p class="k">Opção B</p>
+    <h2>Carteado</h2>
+    <p class="d">Mesa de feltro verde com borda de madeira e uma luminária de cassino. Quem joga é marcado pelo botão do dealer; a nota secreta chega como uma carta de baralho, com os naipes contando a nota.</p>
+    <ul class="spec"><li><i style="background:#0f5a3b"></i>Feltro #0F5A3B</li><li><i style="background:#4a2414"></i>Borda #4A2414</li><li><i style="background:#e9c46a"></i>Ouro #E9C46A</li><li><i style="background:#fbf8f0"></i>Carta #FBF8F0</li><li><i style="background:#c8202f"></i>Copas #C8202F</li><li>Alfa Slab One + DM Serif Display + IBM Plex Sans Condensed</li></ul>
+  </header>
+  <div class="phones" data-build="B"></div>
+</section>
+
+<section class="opt oC" id="opt-C" role="tabpanel">
+  <header class="ohead">
+    <p class="k">Opção C</p>
+    <h2>Jantar de família</h2>
+    <p class="d">Toalha xadrez azul de domingo, pratos como lugares, e a pergunta escrita num cartão de receita. Um saleiro passa de prato em prato marcando a vez; a nota secreta é o botão do forno girando até o número.</p>
+    <ul class="spec"><li><i style="background:#2d5bd1"></i>Xadrez #2D5BD1</li><li><i style="background:#e5452e"></i>Tomate #E5452E</li><li><i style="background:#3c9a5f"></i>Manjericão #3C9A5F</li><li><i style="background:#1d2340"></i>Tinta #1D2340</li><li>Baloo 2 + Patrick Hand</li></ul>
+  </header>
+  <div class="phones" data-build="C"></div>
+</section>
+
+<script>
+/* ---------- personagens (copiado de modelos2.html) ---------- */
+const F = n => `style="fill:var(--k-${n})"`;
+const O = 'class="ol"';
+const limb = (d, c) => `<path d="${d}" class="lo"/><path d="${d}" class="li" style="stroke:var(--k-${c})"/>`;
+const legs = c => `<rect ${O} x="61" y="150" width="15" height="32" rx="6" ${F(c)}/><rect ${O} x="84" y="150" width="15" height="32" rx="6" ${F(c)}/><ellipse ${O} cx="66" cy="184" rx="13" ry="6" ${F("shoe")}/><ellipse ${O} cx="94" cy="184" rx="13" ry="6" ${F("shoe")}/>`;
+const TORSO = "M42 162 Q40 106 80 104 Q120 106 118 162 Z";
+const head = `<circle ${O} cx="80" cy="66" r="34" ${F("skin")}/>`;
+const cheeks = `<circle cx="61" cy="78" r="5" ${F("cheek")} opacity=".6"/><circle cx="99" cy="78" r="5" ${F("cheek")} opacity=".6"/>`;
+let uid = 0;
+const star = (x, y, s, d) => `<path class="twinkle" style="animation-delay:${d}s;fill:var(--k-halo)" d="M${x} ${y - s}L${x + s * .3} ${y - s * .3}L${x + s} ${y}L${x + s * .3} ${y + s * .3}L${x} ${y + s}L${x - s * .3} ${y + s * .3}L${x - s} ${y}L${x - s * .3} ${y - s * .3}Z"/>`;
+
+const CH = {
+  assassino() {
+    const id = "cl" + (uid++);
+    return `<g class="sneak">${legs("dark")}
+      <clipPath id="${id}"><path d="${TORSO}"/></clipPath>
+      <path ${O} d="${TORSO}" ${F("dark")}/>
+      <g clip-path="url(#${id})"><rect x="30" y="116" width="100" height="8" ${F("stripe")}/><rect x="30" y="132" width="100" height="8" ${F("stripe")}/><rect x="30" y="148" width="100" height="8" ${F("stripe")}/></g>
+      ${limb("M50 118 Q32 136 46 150", "dark")}<circle ${O} cx="46" cy="152" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q132 116 132 96", "dark")}
+      <polygon ${O} points="127,86 137,86 132,52" ${F("blade")}/><rect ${O} x="122" y="84" width="20" height="6" rx="3" ${F("acc")}/>
+      <circle ${O} cx="132" cy="94" r="8" ${F("skin")}/>
+      ${head}
+      <path ${O} d="M46 58 Q46 22 80 22 Q114 22 114 58 Z" ${F("dark")}/><rect ${O} x="43" y="50" width="74" height="11" rx="5" ${F("stripe")}/>
+      <rect ${O} x="45" y="61" width="70" height="17" rx="8" ${F("mask")}/>
+      <ellipse cx="67" cy="69" rx="8" ry="5.5" ${F("eye")}/><ellipse cx="93" cy="69" rx="8" ry="5.5" ${F("eye")}/>
+      <g class="eyes"><circle cx="67" cy="69" r="3.4" ${F("pupil")}/><circle cx="93" cy="69" r="3.4" ${F("pupil")}/></g>
+      <path class="line" d="M68 88 Q82 95 95 85"/>
+    </g>`;
+  },
+  detetive() {
+    return `<g class="bob">${legs("pants")}
+      <path ${O} d="M40 166 Q38 106 80 104 Q122 106 120 166 Z" ${F("coat")}/>
+      <path class="line" style="stroke:var(--ol);stroke-width:2.5px" d="M80 106 L80 164 M66 108 L80 128 L94 108"/>
+      <rect ${O} x="41" y="136" width="78" height="9" ${F("hat")}/><circle cx="72" cy="150" r="2.5" ${F("hat")}/><circle cx="72" cy="158" r="2.5" ${F("hat")}/>
+      ${limb("M50 118 Q34 136 48 152", "coat")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${head}
+      <g class="eyes"><circle cx="68" cy="68" r="4.2" ${F("pupil")}/><circle cx="92" cy="68" r="4.2" ${F("pupil")}/></g>
+      <path class="line" d="M60 56 L74 58 M86 54 Q94 50 101 54"/>
+      <path ${O} d="M64 84 Q72 77 80 83 Q88 77 96 84 Q88 90 80 86 Q72 90 64 84Z" ${F("hat")}/>
+      <ellipse ${O} cx="80" cy="40" rx="47" ry="9" ${F("hat")}/><path ${O} d="M54 40 Q53 12 80 12 Q107 12 106 40 Z" ${F("hat")}/><rect x="55" y="30" width="50" height="7" ${F("acc")}/>
+      <g class="scan">${limb("M110 120 L120 124", "coat")}<circle ${O} cx="120" cy="124" r="8" ${F("skin")}/>
+        <path d="M124 118 L136 100" style="stroke:var(--k-hat);stroke-width:7px;stroke-linecap:round"/>
+        <circle cx="146" cy="86" r="17" style="fill:rgba(220,240,255,.28)"/><circle cx="146" cy="86" r="17" style="fill:none;stroke:var(--k-acc);stroke-width:5px"/>
+        <path d="M138 80 Q142 75 148 76" style="fill:none;stroke:#fff;stroke-width:2.5px;stroke-linecap:round;opacity:.8"/></g>
+    </g>`;
+  },
+  anjo() {
+    return `<g class="bob">
+      <path ${O} class="ol flap-l" d="M54 118 Q8 92 16 142 Q34 154 58 138 Z" ${F("wing")}/>
+      <path ${O} class="ol flap-r" d="M106 118 Q152 92 144 142 Q126 154 102 138 Z" ${F("wing")}/>
+      <ellipse ${O} cx="68" cy="184" rx="11" ry="5" ${F("skin")}/><ellipse ${O} cx="92" cy="184" rx="11" ry="5" ${F("skin")}/>
+      <path ${O} d="M44 184 Q46 108 80 104 Q114 108 116 184 Z" ${F("robe")}/>
+      <path d="M70 150 Q80 156 90 150" style="fill:none;stroke:var(--k-halo);stroke-width:3px"/>
+      ${limb("M54 120 Q60 140 76 140", "robe")}${limb("M106 120 Q100 140 84 140", "robe")}<circle ${O} cx="80" cy="140" r="8" ${F("skin")}/>
+      ${head}
+      <circle ${O} cx="58" cy="44" r="10" ${F("hair")}/><circle ${O} cx="74" cy="36" r="11" ${F("hair")}/><circle ${O} cx="90" cy="36" r="11" ${F("hair")}/><circle ${O} cx="104" cy="45" r="10" ${F("hair")}/>
+      <path class="line" d="M62 68 Q68 62 74 68 M86 68 Q92 62 98 68"/><path class="line" d="M70 82 Q80 90 90 82"/>${cheeks}
+      <ellipse class="halo" cx="80" cy="16" rx="24" ry="7" style="fill:none;stroke:var(--k-halo);stroke-width:5px"/>
+      ${star(24, 70, 7, 0)}${star(140, 60, 6, .6)}${star(132, 168, 5, 1.1)}${star(22, 160, 5, .3)}
+    </g>`;
+  },
+  civil() {
+    return `<g class="bob">${legs("pj")}
+      <path ${O} d="${TORSO}" ${F("pj")}/>
+      <circle cx="62" cy="124" r="3" ${F("pjdot")}/><circle cx="96" cy="120" r="3" ${F("pjdot")}/><circle cx="80" cy="140" r="3" ${F("pjdot")}/><circle cx="58" cy="150" r="3" ${F("pjdot")}/><circle cx="102" cy="148" r="3" ${F("pjdot")}/>
+      ${limb("M50 118 Q36 136 48 152", "pj")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q124 136 112 152", "pj")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/>
+      ${head}
+      <path ${O} d="M46 56 Q58 14 122 6 Q102 30 114 56 Z" ${F("cap")}/><rect ${O} x="44" y="50" width="72" height="10" rx="5" ${F("pjdot")}/><circle ${O} cx="122" cy="7" r="7" ${F("pjdot")}/>
+      <path class="line" d="M62 70 Q68 75 74 70 M86 70 Q92 75 98 70"/><ellipse cx="80" cy="86" rx="5" ry="4" ${F("pupil")}/>${cheeks}
+      <g style="font:800 18px var(--fd);fill:var(--ink)"><text class="zzz" x="116" y="44">z</text><text class="zzz" x="128" y="28" style="animation-delay:1s;font-size:22px">z</text><text class="zzz" x="142" y="12" style="animation-delay:2s;font-size:26px">Z</text></g>
+    </g>`;
+  },
+  pessoa(shirt, hair, word, imp, i) {
+    return `<g class="bob" style="animation-delay:${i * .25}s">${legs("pants")}
+      <path ${O} d="${TORSO}" style="fill:${shirt}"/>
+      ${imp ? `<text x="80" y="138" text-anchor="middle" style="font:800 13px var(--fd);fill:#fff;letter-spacing:.02em">IMPOSTOR</text>` : ""}
+      ${limb("M50 118 Q36 136 48 152", "pants")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q124 136 112 152", "pants")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/>
+      ${head}<path ${O} d="M46 62 Q44 28 80 28 Q118 28 114 62 Q100 44 80 46 Q60 44 46 62Z" style="fill:${hair}"/>
+      ${imp ? `<g class="eyes"><circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/></g><path class="line" d="M68 88 Q74 84 80 88 Q86 92 92 88"/><path class="sweat" d="M110 56 Q114 64 110 68 Q106 64 110 56Z" style="fill:#7fd3ff"/>`
+            : `<circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/><path class="line" d="M70 84 Q80 92 90 84"/>${cheeks}`}
+      <g class="bubble" style="animation-delay:${i * .4}s"><rect ${O} x="34" y="-34" width="92" height="34" rx="12" style="fill:${imp ? "var(--acc)" : "#fff"}"/><path d="M72 -1 L80 10 L88 -1Z" style="fill:${imp ? "var(--acc)" : "#fff"}"/>
+        <text x="80" y="-11" text-anchor="middle" style="font:800 17px var(--fd);fill:${imp ? "var(--bg)" : "#151515"}">${word}</text></g>
+    </g>`;
+  }
+};
+
+/* pessoa andando (Impostor): pernas balançando, holofote só no impostor */
+const walkLegs = c => `<g class="leg"><rect ${O} x="61" y="148" width="15" height="34" rx="6" ${F(c)}/><ellipse ${O} cx="66" cy="184" rx="13" ry="6" ${F("shoe")}/></g><g class="leg leg2"><rect ${O} x="84" y="148" width="15" height="34" rx="6" ${F(c)}/><ellipse ${O} cx="94" cy="184" rx="13" ry="6" ${F("shoe")}/></g>`;
+CH.pessoa = (shirt, hair, word, imp, i) => `<g class="walk" style="animation-delay:${-i * .17}s">${walkLegs("pants")}
+  <path ${O} d="${TORSO}" style="fill:${shirt}"/>
+  ${imp ? `<text x="80" y="138" text-anchor="middle" style="font:800 10.5px var(--fd);fill:#fff">IMPOSTOR</text>` : ""}
+  <g class="arm">${limb("M50 118 Q36 136 48 152", "pants")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/></g>
+  <g class="arm arm2">${limb("M110 118 Q124 136 112 152", "pants")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/></g>
+  ${head}<path ${O} d="M46 62 Q44 28 80 28 Q118 28 114 62 Q100 44 80 46 Q60 44 46 62Z" style="fill:${hair}"/>
+  ${imp ? `<g class="eyes"><circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/></g><path class="line" d="M68 88 Q74 84 80 88 Q86 92 92 88"/><path class="sweat" d="M110 56 Q114 64 110 68 Q106 64 110 56Z" style="fill:#7fd3ff"/>`
+        : `<circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/><path class="line" d="M70 84 Q80 92 90 84"/>${cheeks}`}
+  <g class="bubble" style="animation-delay:${i * .4}s"><rect ${O} x="34" y="-34" width="92" height="34" rx="12" style="fill:${imp ? "var(--acc)" : "#fff"}"/><path d="M72 -1 L80 10 L88 -1Z" style="fill:${imp ? "var(--acc)" : "#fff"}"/>
+    <text x="80" y="-11" text-anchor="middle" style="font:800 17px var(--fd);fill:${imp ? "#fff" : "#151515"}">${word}</text></g></g>`;
+/* jogadores de exemplo, em ordem horária a partir de Ana; Duda é você */
+const PEOPLE = [["var(--p1)", "#3a2a1e"], ["var(--p2)", "#e8b04a"], ["var(--p5)", "#1c1c1c"], ["var(--p3)", "#6b3b1f"], ["var(--p4)", "#c9673a"]];
+const P = [{ n: "Ana", a: 234 }, { n: "Bia", a: 306 }, { n: "Caio", a: 18 }, { n: "Duda", a: 90, me: 1 }, { n: "Edu", a: 162 }];
+const strip = s => s.replace(/<g class="bubble"[\s\S]*?<\/g><\/g>$/, "</g>");
+const headSvg = i => `<svg class="chr crop" viewBox="38 24 84 84" aria-hidden="true">${strip(CH.pessoa(PEOPLE[i][0], PEOPLE[i][1], "", false, i))}</svg>`;
+const bodySvg = (i, word) => `<div class="ch${word ? "" : " still"}">${`<svg class="chr${word ? "" : " crop"}" viewBox="${word ? "0 -40 160 240" : "0 20 160 172"}" aria-hidden="true">${word ? CH.pessoa(PEOPLE[i][0], PEOPLE[i][1], word, false, i) : strip(CH.pessoa(PEOPLE[i][0], PEOPLE[i][1], "", false, i))}</svg>`}</div>`;
+
+const MARK = {
+  A: `<div class="cap">D</div>`,
+  B: `<div class="dealer">D</div>`,
+  C: `<div class="shaker"><svg viewBox="0 0 30 40" aria-hidden="true"><path d="M7 14 Q7 6 15 6 Q23 6 23 14 L25 36 Q25 39 22 39 L8 39 Q5 39 5 36Z" fill="#fff" stroke="#1d2340" stroke-width="2.5"/><path d="M7 14 L23 14" stroke="#1d2340" stroke-width="2.5"/><circle cx="12" cy="10" r="1.4" fill="#1d2340"/><circle cx="18" cy="10" r="1.4" fill="#1d2340"/><circle cx="15" cy="8" r="1.4" fill="#1d2340"/><path d="M10 22 h10 M10 28 h10" stroke="#9cb6f5" stroke-width="3" stroke-linecap="round"/></svg></div>`
+};
+/* mesa: assentos em círculo e marcador de vez que anda no sentido horário até o jogador da vez */
+function table(o, { turn = null, center = "", guesses = null, pts = null, dim = false } = {}) {
+  const seats = P.map((p, i) => {
+    const x = 50 + 41 * Math.cos(p.a * Math.PI / 180), y = 50 + 41 * Math.sin(p.a * Math.PI / 180);
+    const g = guesses && guesses[i];
+    return `<div class="seat ${turn === i ? "on" : ""}" style="left:${x}%;top:${y}%">
+      <div class="av">${headSvg(i)}</div><span class="nm">${p.me ? "Você" : p.n}</span>
+      ${g ? `<div class="gs"><i class="${g[0] === 7 ? "ok" : ""}">${g[0]}</i><i class="${g[1] === 7 ? "ok" : ""}">${g[1]}</i></div>` : ""}
+      ${pts && pts[i] ? `<span class="pts">+${pts[i]}</span>` : ""}</div>`;
+  }).join("");
+  const mark = turn == null ? "" : `<div class="markrot" style="--ang:${P[turn].a}deg"><div class="mark"><div class="in">${MARK[o]}</div></div></div>`;
+  return `<div class="tbl" ${dim ? 'style="filter:saturate(.7)"' : ""}><div class="top">${center}</div>${mark}${seats}</div>`;
+}
+const picks = (sel, label) => `<div class="picks" role="group" aria-label="${label}">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button class="${n === sel ? "on" : ""}" ${n === sel ? 'aria-pressed="true"' : ""}>${n}</button>`).join("")}</div>`;
+const GUESS = { 0: [5, 7], 1: [8, 8], 2: [3, 6], 4: [7, 7] };
+const PTS = { 0: 1, 3: 2, 4: 1 };
+const SCORES = [["Duda", 6], ["Ana", 5], ["Edu", 4], ["Bia", 3], ["Caio", 2]];
+
+/* ---------- conteúdo por opção ---------- */
+const Q1 = "Se a sua nota fosse uma pizza, qual pizza seria?";
+const B = {
+  A: {
+    entry: `<div class="a-signbox"><p style="margin:0 0 2px;color:#9fd0ff;font-size:12px;letter-spacing:.2em">ABERTO ATÉ A ÚLTIMA RODADA</p><div class="a-neon">Duvido</div><p>Cada um tira uma nota secreta. Os outros descobrem no papo.</p></div>
+      <div class="a-caps" aria-hidden="true">${[3, 7, 1, 10, 5].map((n, i) => `<span class="cap" style="animation-delay:${-i * .4}s">${n}</span>`).join("")}</div>
+      <div class="a-mat mt-auto"><label class="a-lab" for="a-nome">Seu nome</label><input id="a-nome" class="a-in" placeholder="Ex.: Duda" autocomplete="off">
+      <button class="a-btn">Criar sala</button><div class="a-or">ou</div>
+      <label class="a-lab" for="a-cod">Código da sala</label><input id="a-cod" class="a-in a-code" placeholder="KQ7M" maxlength="4" autocomplete="off">
+      <button class="a-btn alt">Entrar com código</button></div>`,
+    lobby: () => `<div class="row2"><span class="a-hint" style="padding:6px 10px">Mesa de 5</span><span class="a-hint" style="padding:6px 10px">Sala KQ7M</span></div>
+      <p class="a-title" style="color:var(--ink)">Todo mundo na mesa?</p>
+      ${table("A", { center: `<div class="a-center">Código<span class="a-code-big">KQ7M</span>Mande para a galera</div>` })}
+      <div class="a-mat"><span class="a-lab">Voltas na mesa</span><div class="toggle2"><button class="on" aria-pressed="true">1 volta</button><button>2 voltas</button></div>
+      <button class="a-btn">Começar</button></div>`,
+    secret: `<p class="a-turn">Sua vez, <span>Duda</span></p>
+      <div class="a-coaster"><div class="face"><svg class="ring" viewBox="0 0 250 250" aria-hidden="true"><defs><path id="rA" d="M125 125 m-96 0 a96 96 0 1 1 192 0 a96 96 0 1 1 -192 0"/></defs><text style="font:800 12px Archivo;letter-spacing:4px;fill:#b45a7a"><textPath href="#rA">NOTA SECRETA · SÓ VOCÊ VÊ · NOTA SECRETA · SÓ VOCÊ VÊ ·</textPath></text></svg><span class="n">7<small>/10</small></span></div><span class="a-foam"></span></div>
+      <span class="a-hold"><i></i>Segurando · solte para esconder</span>
+      <div class="a-mat mt-auto" style="padding:12px 14px"><p style="font:600 14px/1.35 Archivo">Responda as perguntas no personagem da sua nota: 1 é péssimo, 10 é perfeito.</p></div>`,
+    others: () => `<p class="a-turn">Vez da <span>Duda</span></p>
+      ${table("A", { turn: 3, center: `<div class="facedown" aria-label="Bolacha virada"></div>` })}
+      <p class="a-hint">A Duda está olhando a nota dela. Prestem atenção na resposta.</p>`,
+    r1: () => `<div class="row2"><span class="a-hint" style="padding:6px 10px">Rodada 1 de 2</span><span class="a-hint" style="padding:6px 10px">Sua nota: 7</span></div>
+      <div class="a-chalk write"><small>Pergunta da casa</small><h3>${Q1}</h3><p>Responda em voz alta, no personagem da sua nota.</p><span class="scrib">?!</span></div>
+      ${table("A", { turn: 3 })}`,
+    guess: () => `${table("A", { turn: 3 })}<div class="dim"></div>
+      <div class="sheet"><div class="steps"><span class="on">Primeiro palpite</span><span>Palpite final</span></div><h3>Qual a nota da Duda?</h3><p>Seu palpite fica escondido até a revelação.</p>${picks(6, "Notas de 1 a 10")}<button class="a-btn" style="margin-top:14px">Confirmar palpite</button></div>`,
+    r2: () => `<div class="row2"><span class="a-hint" style="padding:6px 10px">Rodada 2 de 2</span><span class="a-hint" style="padding:6px 10px">Vez da Duda</span></div>
+      <div class="a-chalk write"><small>Agora é com vocês</small><h3>Façam uma pergunta entre vocês</h3><p>Qualquer um pergunta, a Duda responde no personagem. Depois vem o palpite final.</p></div>
+      ${table("A", { turn: 3 })}<button class="a-btn">Ir para o palpite final</button>`,
+    reveal: () => `<p class="a-turn">A nota da Duda era</p>
+      ${table("A", { turn: 3, guesses: GUESS, pts: PTS, center: `<div class="a-real">7</div>` })}
+      <p class="a-legend">Primeiro e último palpite em cada lugar. <b>Ana e Edu</b> acertaram: +1 cada. <b>Duda</b> ganha +2, um por acerto.</p>
+      <button class="a-btn">Próximo: Edu</button>`,
+    podium: () => `<p class="a-title" style="color:var(--ink);margin-top:4px">Fim de papo!</p>
+      <div class="podium"><div class="p2">${bodySvg(0, "SABIA!")}<div class="blk"><b>2</b>Ana · 5</div></div><div class="p1">${bodySvg(3, "7!")}<div class="blk"><b>1</b>Duda · 6</div></div><div class="p3">${bodySvg(4)}<div class="blk"><b>3</b>Edu · 4</div></div></div>
+      <div class="sc">${SCORES.map(([n, v], i) => `<div><span class="p">${i + 1}º</span><span>${n}</span><span class="v">${v}</span></div>`).join("")}</div>
+      <button class="a-btn">Jogar de novo</button>`
+  },
+  B: {
+    entry: `<div class="b-fan" aria-hidden="true">${[["A", "♠", ""], ["7", "♥", "red"], ["3", "♣", ""], ["10", "♦", "red"]].map(([v, s, c]) => `<div class="card ${c}"><span class="ix tl">${v}<small>${s}</small></span><span class="mid">${s}</span></div>`).join("")}</div>
+      <h3 class="b-title">Duvido</h3><p class="b-sub">Cada um recebe uma nota secreta de 1 a 10. A mesa tenta adivinhar pelo papo.</p>
+      <div class="b-panel mt-auto"><label class="b-lab" for="b-nome">Seu nome</label><input id="b-nome" class="b-in" placeholder="Ex.: Duda" autocomplete="off">
+      <button class="b-btn">Criar sala</button><p class="b-or">ou</p>
+      <label class="b-lab" for="b-cod">Código da sala</label><input id="b-cod" class="b-in b-code" placeholder="KQ7M" maxlength="4" autocomplete="off">
+      <button class="b-btn alt">Entrar com código</button></div>`,
+    lobby: () => `<p class="b-turn" style="font-size:26px;margin-top:4px">Sentem-se à mesa</p>
+      ${table("B", { center: `<div class="b-center">Sala<b>KQ7M</b>5 de 12 lugares</div>` })}
+      <div class="b-panel"><span class="b-lab">Voltas na mesa</span><div class="toggle2"><button class="on" aria-pressed="true">1 volta</button><button>2 voltas</button></div>
+      <button class="b-btn">Começar</button></div>`,
+    secret: `<p class="b-turn">Sua vez, Duda</p>
+      <div class="b-big"><div class="card red"><span class="ix tl">7<small>♥</small></span><span class="ix br">7<small>♥</small></span><span class="num">7</span><div class="pips">${"<span>♥</span>".repeat(7)}</div></div></div>
+      <span class="b-hold">Segurando · solte para esconder a carta</span>
+      <p class="b-note mt-auto">Sete de copas: sua nota é <b style="color:var(--gold)">7</b>. Responda no personagem; 1 é péssimo, 10 é perfeito.</p>`,
+    others: () => `<p class="b-turn">Vez da Duda</p>
+      ${table("B", { turn: 3, center: `<div class="b-back" aria-label="Carta virada"></div>` })}
+      <p class="b-note">A Duda está espiando a carta. Observem a cara dela.</p>`,
+    r1: () => `<div class="row2"><span class="b-lab" style="margin:0">Rodada 1 de 2</span><span class="b-lab" style="margin:0">Sua nota: 7♥</span></div>
+      <div class="b-q"><span class="ix tl">?</span><span class="ix br">?</span><small>Carta da mesa</small><h3>${Q1}</h3><p>Responda em voz alta, no personagem da sua nota.</p></div>
+      ${table("B", { turn: 3 })}`,
+    guess: () => `${table("B", { turn: 3 })}<div class="dim"></div>
+      <div class="sheet"><div class="steps"><span class="on">Primeiro palpite</span><span>Palpite final</span></div><h3>Qual a nota da Duda?</h3><p>Aposte uma ficha. Ninguém vê até a revelação.</p>${picks(6, "Notas de 1 a 10")}<button class="b-btn" style="margin-top:16px">Apostar</button></div>`,
+    r2: () => `<div class="row2"><span class="b-lab" style="margin:0">Rodada 2 de 2</span><span class="b-lab" style="margin:0">Vez da Duda</span></div>
+      <div class="b-q"><span class="ix tl">♠</span><span class="ix br">♠</span><small>Agora é com a mesa</small><h3>Façam uma pergunta entre vocês</h3><p>Qualquer um pergunta, a Duda responde no personagem. Depois, palpite final.</p></div>
+      ${table("B", { turn: 3 })}<button class="b-btn">Palpite final</button>`,
+    reveal: () => `<p class="b-turn">Carta na mesa</p>
+      ${table("B", { turn: 3, guesses: GUESS, pts: PTS, center: `<div class="card red b-real"><span class="ix tl">7<small>♥</small></span><span class="mid">7</span></div>` })}
+      <p class="b-legend">Primeiro e último palpite de cada um. <b>Ana e Edu</b> cravaram o 7: +1 cada. <b>Duda</b> leva +2.</p>
+      <button class="b-btn">Próximo: Edu</button>`,
+    podium: () => `<p class="b-turn" style="margin-top:4px">Mesa encerrada</p>
+      <div class="podium"><div class="p2">${bodySvg(0)}<div class="blk"><b>2</b>Ana · 5</div></div><div class="p1">${bodySvg(3, "7♥")}<div class="blk"><b>1</b>Duda · 6</div></div><div class="p3">${bodySvg(4)}<div class="blk"><b>3</b>Edu · 4</div></div></div>
+      <div class="sc">${SCORES.map(([n, v], i) => `<div><span class="p">${i + 1}º</span><span>${n}</span><span class="v">${v}</span></div>`).join("")}</div>
+      <button class="b-btn">Nova partida</button>`
+  },
+  C: {
+    entry: `<div class="c-napkin" style="transform:rotate(1deg);margin-top:6px"><h3 class="c-title" aria-label="Duvido">${[..."Duvido"].map(c => `<span>${c}</span>`).join("")}</h3>
+      <p class="c-sub">Cada um ganha uma nota secreta. A família descobre conversando.</p></div>
+      <div class="c-plate" aria-hidden="true">${bodySvg(3)}</div>
+      <div class="c-napkin mt-auto"><label class="c-lab" for="c-nome">Seu nome</label><input id="c-nome" class="c-in" placeholder="Ex.: Duda" autocomplete="off">
+      <button class="c-btn">Criar sala</button><p class="c-or">ou</p>
+      <label class="c-lab" for="c-cod">Código da sala</label><input id="c-cod" class="c-in c-code" placeholder="KQ7M" maxlength="4" autocomplete="off">
+      <button class="c-btn alt">Entrar com código</button></div>`,
+    lobby: () => `<p class="c-turn" style="font-size:26px">A mesa está posta</p>
+      ${table("C", { center: `<div class="c-center">Sala<b>KQ7M</b>chame a família</div>` })}
+      <div class="c-napkin" style="transform:none"><span class="c-lab">Voltas na mesa</span><div class="toggle2"><button class="on" aria-pressed="true">1 volta</button><button>2 voltas</button></div>
+      <button class="c-btn">Começar</button></div>`,
+    secret: `<p class="c-turn">Sua vez, <span>Duda</span></p>
+      <div class="c-dialwrap"><small>Sua nota secreta</small><div class="c-dial">${dial(7)}<span class="n">7</span></div></div>
+      <span class="c-hold">Segurando · solte para esconder</span>
+      <p class="c-note mt-auto">Fale no ponto da sua nota: 1 é queimado, 10 é no capricho.</p>`,
+    others: () => `<p class="c-turn">Vez da <span>Duda</span></p>
+      ${table("C", { turn: 3, center: `<svg class="c-cloche" viewBox="0 0 62 46" aria-label="Prato tampado"><path d="M6 38 Q6 10 31 10 Q56 10 56 38Z" fill="#dfe6f7" stroke="#1d2340" stroke-width="3"/><circle cx="31" cy="7" r="4" fill="#dfe6f7" stroke="#1d2340" stroke-width="3"/><rect x="2" y="37" width="58" height="6" rx="3" fill="#fff" stroke="#1d2340" stroke-width="3"/></svg>` })}
+      <p class="c-note">A Duda está espiando a nota. Olho nela!</p>`,
+    r1: () => `<div class="row2"><span class="c-note" style="padding:4px 10px">Rodada 1 de 2</span><span class="c-note" style="padding:4px 10px">Sua nota: 7</span></div>
+      <div class="c-recipe"><small>Pergunta do dia</small><h3>${Q1}</h3><p>Responda em voz alta, no ponto da sua nota.</p></div>
+      ${table("C", { turn: 3 })}`,
+    guess: () => `${table("C", { turn: 3 })}<div class="dim" style="background:rgba(29,35,64,.45)"></div>
+      <div class="sheet"><div class="steps"><span class="on">Primeiro palpite</span><span>Palpite final</span></div><h3>Qual a nota da Duda?</h3><p>Ninguém vê seu palpite até a revelação.</p>${picks(6, "Notas de 1 a 10")}<button class="c-btn" style="margin-top:16px">Confirmar palpite</button></div>`,
+    r2: () => `<div class="row2"><span class="c-note" style="padding:4px 10px">Rodada 2 de 2</span><span class="c-note" style="padding:4px 10px">Vez da Duda</span></div>
+      <div class="c-recipe"><small>Agora é com vocês</small><h3>Façam uma pergunta entre vocês</h3><p>Qualquer um pergunta, a Duda responde no ponto. Depois, palpite final.</p></div>
+      ${table("C", { turn: 3 })}<button class="c-btn">Palpite final</button>`,
+    reveal: () => `<p class="c-turn">A nota da Duda era</p>
+      ${table("C", { turn: 3, guesses: GUESS, pts: PTS, center: `<div class="c-real">7</div>` })}
+      <p class="c-legend">Primeiro e último palpite de cada um. <b>Ana e Edu</b> acertaram: +1 cada. <b>Duda</b> ganha +2.</p>
+      <button class="c-btn">Próximo: Edu</button>`,
+    podium: () => `<p class="c-turn" style="margin-top:4px">Sobremesa para quem ganhou!</p>
+      <div class="podium"><div class="p2">${bodySvg(0)}<div class="blk"><b>2</b>Ana · 5</div></div><div class="p1">${bodySvg(3, "OBA!")}<div class="blk"><b>1</b>Duda · 6</div></div><div class="p3">${bodySvg(4)}<div class="blk"><b>3</b>Edu · 4</div></div></div>
+      <div class="sc">${SCORES.map(([n, v], i) => `<div><span class="p">${i + 1}º</span><span>${n}</span><span class="v">${v}</span></div>`).join("")}</div>
+      <button class="c-btn">Jogar de novo</button>`
+  }
+};
+/* botão do forno: 10 marcas, ponteiro gira até a nota */
+function dial(n) {
+  const ang = k => -135 + (k - 1) * 30;
+  const ticks = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => { const a = (ang(k) - 90) * Math.PI / 180, x = 115 + 100 * Math.cos(a), y = 115 + 100 * Math.sin(a); return `<text x="${x}" y="${y + 6}" text-anchor="middle" style="font:800 17px 'Baloo 2';fill:${k === n ? "#e5452e" : "#1d2340"}">${k}</text>`; }).join("");
+  return `<svg viewBox="0 0 230 230" aria-hidden="true">${ticks}<circle cx="115" cy="115" r="80" fill="#eef2fd" stroke="#1d2340" stroke-width="3"/>
+    <g class="knob" style="transform:rotate(${ang(n)}deg)"><circle cx="115" cy="115" r="62" fill="#e5452e" stroke="#1d2340" stroke-width="4"/><rect x="108" y="44" width="14" height="40" rx="7" fill="#fff" stroke="#1d2340" stroke-width="3"/></g></svg>`;
+}
+
+const SCREENS = [["1 · Entrada", "entry"], ["2 · Mesa / lobby", "lobby"], ["3 · Sua vez (você)", "secret"], ["3 · Sua vez (os outros)", "others"], ["4 · Rodada 1", "r1"], ["5 · Palpite (visão da Ana)", "guess"], ["6 · Rodada 2", "r2"], ["7 · Revelação", "reveal"], ["8 · Placar", "podium"]];
+document.querySelectorAll("[data-build]").forEach(el => {
+  const o = el.dataset.build;
+  el.innerHTML = SCREENS.map(([cap, k]) => { const v = B[o][k]; return `<figure class="ph"><figcaption>${cap}</figcaption><div class="dev"><div class="scr" data-k="${k}">${typeof v === "function" ? v() : v}</div></div></figure>`; }).join("");
+});
+
+/* ---------- abas ---------- */
+const tabs = [...document.querySelectorAll(".tab")];
+function show(o) {
+  tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.o === o));
+  document.querySelectorAll(".opt").forEach(s => s.classList.toggle("on", s.id === "opt-" + o));
+  try { localStorage.setItem("duvido-visual-opt", o); } catch (e) {}
+}
+tabs.forEach(t => t.addEventListener("click", () => { show(t.dataset.o); window.scrollTo({ top: 0 }); }));
+let start = "A"; try { start = localStorage.getItem("duvido-visual-opt") || "A"; } catch (e) {}
+show(["A", "B", "C"].includes(start) ? start : "A");
+/* tocar numa tela repete as animações dela */
+document.addEventListener("click", e => {
+  const scr = e.target.closest(".scr");
+  if (!scr || e.target.closest("button,input")) return;
+  scr.replaceWith(scr.cloneNode(true));
+});
+</script>
