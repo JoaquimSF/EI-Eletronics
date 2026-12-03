@@ -67,6 +67,7 @@ button.b[aria-pressed="true"] small{color:inherit;opacity:.7}
       <button class="b" data-music="home" aria-pressed="false">Início<small>home</small></button>
       <button class="b" data-music="cidade" aria-pressed="false">Cidade Dorme<small>cidade</small></button>
       <button class="b" data-music="impostor" aria-pressed="false">Impostor<small>impostor</small></button>
+      <button class="b" data-music="duvido" aria-pressed="false">Duvido<small>duvido</small></button>
       <button class="b" data-music="" aria-pressed="true">Parar<small>null</small></button>
     </div>
     <div class="int">
@@ -313,6 +314,60 @@ button.b[aria-pressed="true"] small{color:inherit;opacity:.7}
     },
     riser: function (E, out, t, len, v) {
       noise(E, { out: out, t: t, a: len, d: 0.08, fc: 300, fc2: 5000, q: 4, vol: 0.12 * v, rv: 0.3 });
+    },
+    xylo: function (E, out, t, m, v, pan) {
+      var f = mf(m);
+      tone(E, { out: out, t: t, f: f, d: 0.24, vol: 0.2 * v, pan: pan, rv: 0.18 });
+      tone(E, { out: out, t: t, f: f * 3, d: 0.05, vol: 0.06 * v, pan: pan });
+      noise(E, { out: out, t: t, fc: 3000, q: 2, d: 0.008, vol: 0.05 * v, pan: pan });
+    },
+    glock: function (E, out, t, m, v, pan) {
+      fm(E, { out: out, t: t, f: mf(m), ratio: 3.5, index: 0.6, d: 0.9, vol: 0.075 * v, pan: pan, rv: 0.35 });
+    },
+    ep: function (E, out, t, m, v, pan, len) {
+      fm(E, { out: out, t: t, f: mf(m), ratio: 1, index: 0.9, d: len || 0.6, vol: 0.055 * v, pan: pan, rv: 0.2, mdec: 0.3 });
+    },
+    pizz: function (E, out, t, m, v, pan) {
+      tone(E, { out: out, t: t, f: mf(m), type: 'sawtooth', d: 0.18, vol: 0.06 * v, fc: 2200, fc2: 450, q: 1.5, fgl: 0.12, pan: pan, rv: 0.25 });
+    },
+    upright: function (E, out, t, m, v) {
+      var f = mf(m);
+      tone(E, { out: out, t: t, f: f, type: 'triangle', a: 0.006, d: 0.36, vol: 0.2 * v, fc: 900, fc2: 300, fgl: 0.3 });
+      tone(E, { out: out, t: t, f: f * 2, type: 'triangle', d: 0.12, vol: 0.06 * v });
+      noise(E, { out: out, t: t, ft: 'lowpass', fc: 1100, d: 0.025, vol: 0.06 * v });
+    },
+    eraser: function (E, out, t, v) {
+      tone(E, { out: out, t: t, f: 170, f2: 75, gl: 0.08, d: 0.16, vol: 0.36 * v });
+      noise(E, { out: out, t: t, ft: 'lowpass', fc: 800, d: 0.05, vol: 0.16 * v });
+    },
+    slap: function (E, out, t, v) {
+      noise(E, { out: out, t: t, fc: 1700, q: 0.7, d: 0.1, vol: 0.2 * v, rv: 0.2 });
+      tone(E, { out: out, t: t, f: 230, f2: 150, d: 0.05, vol: 0.1 * v, type: 'triangle' });
+    },
+    pencil: function (E, out, t, v, pan) {
+      noise(E, { out: out, t: t, fc: 2800 + Math.random() * 600, q: 5, d: 0.02, vol: 0.13 * v, pan: pan });
+      tone(E, { out: out, t: t, f: 950 + Math.random() * 200, d: 0.018, vol: 0.05 * v, pan: pan });
+    },
+    chalk: function (E, out, t, v) {
+      noise(E, { out: out, t: t, ft: 'highpass', fc: 3500, q: 2, d: 0.016, vol: 0.11 * v, pan: 0.35 });
+      tone(E, { out: out, t: t, f: 2600, f2: 2300, d: 0.03, vol: 0.02 * v, pan: 0.35 });
+    },
+    boing: function (E, out, t, v) {
+      var c = E.ctx, end = t + 0.75;
+      if (!voice(E, out.cat, t, end)) return;
+      var o = c.createOscillator(), l = c.createOscillator(), lg = E.G(0), f = c.createBiquadFilter(), g = c.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(150, end);
+      l.frequency.setValueAtTime(17, t); l.frequency.linearRampToValueAtTime(11, end);
+      lg.gain.setValueAtTime(320, t); lg.gain.exponentialRampToValueAtTime(8, end);
+      l.connect(lg); lg.connect(o.detune);
+      f.type = 'lowpass'; f.frequency.value = 1800;
+      o.connect(f); f.connect(g); envelope(g, { a: 0.004, d: 0.7, vol: 0.2 * v }, t, end);
+      o.start(t); l.start(t); l.stop(end + 0.03);
+      route(E, o, g, { out: out, rv: 0.2 }, end, [o, l, lg, f]);
+      noise(E, { out: out, t: t, fc: 1200, q: 2, d: 0.02, vol: 0.12 * v });
+    },
+    hmm: function (E, out, t, m1, m2) {
+      tone(E, { out: out, t: t, f: mf(m1), f2: mf(m2), gl: 0.22, type: 'triangle', a: 0.03, dur: 0.28, r: 0.12, vol: 0.09, fc: 1900, q: 1, vib: [6, 25, 0.2], pan: -0.2, rv: 0.25 });
     }
   };
 
@@ -341,6 +396,29 @@ button.b[aria-pressed="true"] small{color:inherit;opacity:.7}
     var c = pick(r, cands);
     if (c > 84 && r() < 0.6) c = pick(r, cands.filter(function (m) { return m <= c; })) || c;
     return c;
+  }
+
+  /* Duvido: F major lo-fi 7th chords (semitones from F) */
+  var DV = { I: [0, 4, 7, 11], ii: [2, 5, 9, 12], iii: [4, 7, 11, 14], IV: [5, 9, 12, 16], iv: [5, 8, 12, 14], V: [7, 11, 14, 17],
+    vi: [9, 12, 16, 19], I7: [0, 4, 7, 10], III7: [4, 8, 11, 14], VI7: [9, 13, 16, 19] };
+  var DUV_PROGS = [
+    [DV.I, DV.vi, DV.ii, DV.V, DV.I, DV.vi, DV.ii, DV.V],
+    [DV.I, DV.I7, DV.IV, DV.iv, DV.iii, DV.VI7, DV.ii, DV.V],
+    [DV.IV, DV.III7, DV.vi, DV.I7, DV.IV, DV.iv, DV.ii, DV.V],
+    [DV.ii, DV.V, DV.iii, DV.VI7, DV.ii, DV.V, DV.I, DV.V]
+  ];
+  var DUV_TPL = [ // [step within 2 bars, semitones from F5]; 6 = the sly raised 4th
+    [[0, 7], [3, 9], [6, 7], [10, 4], [14, 6], [16, 7], [22, 4], [24, 2]],
+    [[0, 12], [2, 9], [6, 7], [8, 8], [9, 9], [14, 7], [16, 4], [22, 2], [24, 0]],
+    [[2, 4], [4, 5], [6, 6], [8, 7], [14, 9], [16, 12], [18, 11], [20, 9], [24, 7]],
+    [[0, 9], [6, 9], [8, 7], [10, 4], [16, 5], [19, 6], [22, 7], [28, 12]],
+    [[0, 4], [3, 7], [6, 11], [8, 12], [14, 11], [16, 9], [19, 6], [22, 7]]
+  ];
+  var DUV_COMP = [[0, 6], [2, 8, 14], [0, 10], [3, 6, 11]];
+  function snapChord(m, ch) {
+    var offs = [0, -1, 1, -2, 2];
+    for (var j = 0; j < offs.length; j++) if (chordTone(m + offs[j], ch)) return m + offs[j];
+    return m;
   }
 
   var THEMES = {
@@ -503,6 +581,84 @@ button.b[aria-pressed="true"] small{color:inherit;opacity:.7}
           if (s % every === 0 && (x > 0.4 || s < 8)) I.heart(E, o, t, 0.8 + x * 0.3);
         }
       }
+    },
+
+    duvido: {
+      bpm: 104, swing: 0.12, gain: 1.25,
+      init: function (P) { P.st = { last: 79 }; },
+      step: function (P, bar, s, t) {
+        var E = P.E, o = P.out, r = P.rng, st = P.st, sd = P.sd, cyc = bar % 16, B = cyc >= 8, k;
+        if (s === 0) {
+          if (cyc === 0) { st.pa = st.paNext || DUV_PROGS[r() < 0.5 ? 0 : 1]; st.pb = DUV_PROGS[r() < 0.5 ? 2 : 3]; st.paNext = DUV_PROGS[r() < 0.5 ? 0 : 1]; }
+          var prog = B ? st.pb : st.pa, ci = cyc % 8;
+          st.ch = prog[ci];
+          st.nx = ci < 7 ? prog[ci + 1] : (B ? st.paNext[0] : st.pb[0]);
+          if (cyc % 4 === 0) {
+            var tpl = pick(r, DUV_TPL), two = r() < 0.55 ? tpl : pick(r, DUV_TPL);
+            st.mel = {};
+            tpl.forEach(function (n) { st.mel[n[0]] = n[1]; });
+            two.forEach(function (n, j) { if (j === 0 || r() > 0.2) st.mel[32 + n[0]] = n[1]; });
+            st.hmm = r() < (B ? 0.35 : 0.6);
+            st.comp = pick(r, DUV_COMP);
+            st.walk = B || r() < 0.3;
+            st.melOn = !B || r() < 0.5;
+            st.glockOn = B;
+          }
+        }
+        var ch = st.ch, root = ch[0];
+        // percussion: eraser thump, book slap, pencil taps
+        var fillBar = cyc % 8 === 7, fill = fillBar && s >= 12;
+        if (s === 0 || (s === 10 && !fill) || (s === 7 && r() < 0.2)) I.eraser(E, o, t, s === 0 ? 1 : 0.8);
+        if (s === 4 || s === 12) I.slap(E, o, t, s === 12 && fill ? 0.6 : 1);
+        if (s % 2 === 0 && !fill) I.pencil(E, o, t, s % 4 === 2 ? 1 : 0.6, 0.3);
+        else if (s % 2 === 1 && r() < (B ? 0.3 : 0.15)) I.pencil(E, o, t, 0.35, -0.25);
+        if (B && (s === 4 || s === 12)) noise(E, { out: o, t: t, a: 0.03, d: 0.16, fc: 4200, q: 0.9, vol: 0.035, pan: -0.3 });
+        // fills: ruler boing or chalk ticks
+        if (fillBar && s === 12) {
+          if (cyc === 7) I.boing(E, o, t, 0.9);
+          else for (k = 0; k < 4; k++) I.chalk(E, o, t + k * sd, 0.7 + k * 0.1);
+        }
+        // upright-ish bass
+        var bm = 41 + root; if (bm > 47) bm -= 12;
+        var nr = 41 + st.nx[0]; if (nr > 47) nr -= 12;
+        if (st.walk) {
+          if (s % 4 === 0) {
+            var q = s / 4, wm = q === 0 ? bm : q === 1 ? bm + (ch[1] - root) : q === 2 ? bm + (ch[2] - root) : nr + (r() < 0.5 ? -1 : 1);
+            I.upright(E, o, t, wm, q === 0 ? 1 : 0.8);
+          }
+        } else {
+          if (s === 0) I.upright(E, o, t, bm, 1);
+          else if (s === 6) I.upright(E, o, t, bm + 7, 0.75);
+          else if (s === 8 && r() < 0.6) I.upright(E, o, t, bm + 12, 0.6);
+          else if (s === 14) I.upright(E, o, t, nr + (r() < 0.5 ? -1 : 1), 0.7);
+        }
+        // electric-piano comping
+        if (st.comp.indexOf(s) >= 0) {
+          for (k = 0; k < ch.length; k++) {
+            var cm = 53 + ch[k]; if (cm < 57) cm += 12; if (cm > 72) cm -= 12;
+            I.ep(E, o, t, cm, s === 0 ? 1 : 0.75, (k - 1.5) * 0.25, s === 0 ? 1.1 : 0.45);
+          }
+        }
+        // pizzicato arpeggio in B
+        if (B && s % 4 === 2) {
+          var pm = 65 + ch[(s >> 2) % ch.length]; if (pm > 79) pm -= 12;
+          I.pizz(E, o, t, pm, 0.8, 0.2);
+        }
+        // xylophone motif (+ glock answers in B)
+        var idx = (cyc % 4) * 16 + s, n = st.mel[idx];
+        if (n != null && (st.melOn || (cyc % 4) >= 2)) {
+          var m = 77 + n;
+          if (s % 8 === 0) m = snapChord(m, ch);
+          st.last = m;
+          if (st.glockOn && (cyc % 4) >= 2) I.glock(E, o, t, m + 12, 0.9, -0.2);
+          else I.xylo(E, o, t, m, s % 4 === 0 ? 1 : 0.8, 0.15);
+        }
+        // sly "hmm?" question at the end of a phrase
+        if (st.hmm && cyc % 4 === 3 && s === 8 && !fillBar) {
+          var hm = 65 + root; if (hm > 72) hm -= 12;
+          I.hmm(E, o, t, hm + 7, hm + 13);
+        }
+      }
     }
   };
 
@@ -543,7 +699,7 @@ button.b[aria-pressed="true"] small{color:inherit;opacity:.7}
   /* ---------- SFX ---------- */
   var SFX_ORDER = ['click', 'back', 'swipe', 'cardFlip', 'join', 'start', 'stamp', 'paperDrop', 'dust', 'spotlight', 'lock',
     'revealAssassino', 'revealDetetive', 'revealAnjo', 'revealCivil', 'revealNarrador', 'revealCrew', 'revealImpostor',
-    'night', 'dawn', 'kill', 'saved', 'vote', 'clue', 'yourTurn', 'tick', 'win', 'lose', 'error', 'toast'];
+    'night', 'dawn', 'kill', 'saved', 'vote', 'clue', 'yourTurn', 'tick', 'win', 'lose', 'error', 'toast', 'pen', 'bell'];
 
   // each returns its approximate length in seconds
   var SFX = {
@@ -738,13 +894,41 @@ button.b[aria-pressed="true"] small{color:inherit;opacity:.7}
       tone(E, { out: o, t: t, f: 1320, d: 0.25, vol: 0.09, rv: 0.25 });
       tone(E, { out: o, t: t + 0.06, f: 1980, d: 0.3, vol: 0.07, rv: 0.25 });
       return 0.4;
+    },
+    pen: function (E, o, t) {
+      // red pen circling a grade: four quick felt-tip strokes, sweeping up and down
+      for (var k = 0; k < 4; k++) {
+        var up = k % 2 === 0;
+        noise(E, { out: o, t: t + k * 0.11, a: 0.03, d: 0.1, fc: up ? 1700 : 3300, fc2: up ? 3300 : 1700, q: 1.6, vol: 0.5 - k * 0.04, pan: up ? -0.15 : 0.15 });
+      }
+      tone(E, { out: o, t: t + 0.36, f: 1900, f2: 2300, gl: 0.06, d: 0.07, vol: 0.05 });
+      noise(E, { out: o, t: t + 0.44, fc: 2600, q: 2, d: 0.03, vol: 0.3 });
+      return 0.52;
+    },
+    bell: function (E, o, t) {
+      // electric school bell: inharmonic gong partials chopped by a ~24 Hz hammer
+      var c = E.ctx, end = t + 0.85;
+      if (!voice(E, 'sfx', t, end)) return 0.85;
+      var am = c.createGain(), g = c.createGain(), l = c.createOscillator(), lg = E.G(0.45), oscs = [];
+      am.gain.value = 0.55; l.type = 'square'; l.frequency.value = 24;
+      l.connect(lg); lg.connect(am.gain);
+      [[1180, 0.5], [3260, 0.25], [6370, 0.12], [1192, 0.3]].forEach(function (p) {
+        var x = c.createOscillator(), xg = E.G(p[1]); x.frequency.value = p[0]; x.connect(xg); xg.connect(am); x.start(t); x.stop(end + 0.03); oscs.push(x, xg);
+      });
+      am.connect(g);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.22, t + 0.01);
+      g.gain.setValueAtTime(0.22, t + 0.6); g.gain.exponentialRampToValueAtTime(0.0001, end);
+      l.start(t);
+      route(E, l, g, { out: o, rv: 0.35 }, end, oscs.concat([lg, am]));
+      return 0.85;
     }
   };
 
   var VIB = {
     stamp: [30, 20, 60], lock: [40, 30, 90], vote: [25], error: [60, 40, 60], yourTurn: [80, 60, 80], kill: [200, 80, 300],
     revealAssassino: [80, 40, 80, 40, 220], revealDetetive: [60, 60, 60], revealAnjo: [40, 90, 40], revealCivil: [50],
-    revealNarrador: [40, 40, 40], revealCrew: [50, 30, 50], revealImpostor: [120, 60, 120, 60, 240], win: [50, 50, 50, 50, 150]
+    revealNarrador: [40, 40, 40], revealCrew: [50, 30, 50], revealImpostor: [120, 60, 120, 60, 240], win: [50, 50, 50, 50, 150],
+    pen: [20, 30, 20], bell: [60, 40, 60]
   };
 
   /* ---------- offline rendering (previews / tests) ---------- */
@@ -945,7 +1129,8 @@ button.b[aria-pressed="true"] small{color:inherit;opacity:.7}
   var GROUPS = [
     ['Geral', [['click', 'Clique'], ['back', 'Voltar'], ['swipe', 'Deslizar'], ['cardFlip', 'Virar carta'], ['join', 'Entrou no lobby'], ['start', 'Começar'], ['yourTurn', 'Sua vez'], ['tick', 'Contagem'], ['win', 'Vitória'], ['lose', 'Derrota'], ['error', 'Erro'], ['toast', 'Aviso']]],
     ['Cidade Dorme', [['stamp', 'Carimbo'], ['paperDrop', 'Pasta na mesa'], ['dust', 'Poeira'], ['spotlight', 'Holofote'], ['lock', 'Mira travada'], ['revealAssassino', 'Assassino'], ['revealDetetive', 'Detetive'], ['revealAnjo', 'Anjo'], ['revealCivil', 'Civil'], ['revealNarrador', 'Narrador'], ['night', 'Anoitece'], ['dawn', 'Amanhece'], ['kill', 'Alguém morreu'], ['saved', 'Ninguém morreu']]],
-    ['Impostor', [['revealCrew', 'Você sabe a palavra'], ['revealImpostor', 'Você é o impostor'], ['clue', 'Dica enviada'], ['vote', 'Voto']]]
+    ['Impostor', [['revealCrew', 'Você sabe a palavra'], ['revealImpostor', 'Você é o impostor'], ['clue', 'Dica enviada'], ['vote', 'Voto']]],
+    ['Duvido', [['pen', 'Caneta vermelha'], ['bell', 'Sinal da escola']]]
   ];
   var box = document.getElementById('sfx');
   box.innerHTML = GROUPS.map(function (g) {
