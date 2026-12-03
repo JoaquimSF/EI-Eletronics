@@ -1,0 +1,543 @@
+<title>Transições Duvido</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: page chrome (title, option tabs, play/reset) beside a fixed 390x720 phone stage that JS scales to fit.
+   Inside the stage: .dent (neutral Duvido entry, own CSS block) under .home (Divertido), with .fx layer for transition pieces. */
+:root{
+  --ol:#0a0a0a;--sw:3.5px;
+  --k-skin:#f2c29b;--k-cheek:#e8907a;--k-eye:#ffffff;--k-pupil:#141414;--k-dark:#262626;--k-stripe:#e9e3d6;--k-mask:#111;
+  --k-blade:#d9dde3;--k-acc:#b11226;--k-shoe:#3a3a3a;--k-coat:#b8874f;--k-hat:#5b3a22;--k-pants:#3b4252;
+  --k-robe:#f7f3ea;--k-wing:#ffffff;--k-halo:#ffcf4a;--k-hair:#f0c35a;--k-pj:#6f9fd8;--k-pjdot:#e6f0ff;--k-cap:#4f7fc0;
+  --p1:#d0453b;--p2:#3f8f6a;--p3:#d9a13b;--p4:#4a78c2;--p5:#b11226;--acc:#b11226;
+  --fd:"Bricolage Grotesque",system-ui,sans-serif;
+  --bg:#ffd23f;--ink:#141414;--coral:#ff6b57;--teal:#1fb5a8;--navy:#24305e;--paper:#fffaf0;
+  --pg:#f3ead6;--pg-ink:#141414;--pg-mut:#5d5444;--pg-dot:rgba(20,20,20,.07);--pg-sh:#141414;
+  --s:1;color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#17140f;--pg-ink:#f4efe4;--pg-mut:#b9ad99;--pg-dot:rgba(255,255,255,.05);--pg-sh:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--pg:#17140f;--pg-ink:#f4efe4;--pg-mut:#b9ad99;--pg-dot:rgba(255,255,255,.05);--pg-sh:#000;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(var(--pg-dot) 1.5px,transparent 2px) 0 0/18px 18px,var(--pg);color:var(--pg-ink);font-family:"DM Sans",system-ui,sans-serif;font-size:16px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
+h1,h2,p{margin:0}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #ff6b57;outline-offset:3px}
+svg{overflow:visible}
+
+/* ---------- page chrome ---------- */
+.app{max-width:1040px;margin:0 auto;padding:18px 0 40px;display:grid;gap:18px}
+@media(min-width:900px){.app{grid-template-columns:minmax(0,1fr) 406px;gap:56px;align-items:center;min-height:100vh;padding-block:28px}}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.eyebrow{font:800 .78rem var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--pg-mut)}
+.side h1{font:800 clamp(1.7rem,6vw,3rem)/1 var(--fd);letter-spacing:-.02em}
+.side .intro{color:var(--pg-mut);max-width:44ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{min-height:46px;padding:0 14px;border:3px solid #141414;border-radius:12px;background:#fffaf0;color:#141414;font:800 .95rem var(--fd);box-shadow:3px 3px 0 var(--pg-sh);transition:transform .1s,box-shadow .1s}
+.tab:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pg-sh)}
+.tab[aria-pressed="true"]{background:#24305e;color:#fff}
+.desc{min-height:3em;color:var(--pg-ink);max-width:46ch}
+.desc b{font-family:var(--fd)}
+.desc .dur{display:inline-block;margin-left:6px;padding:1px 8px;border:2px solid currentColor;border-radius:999px;font:700 .78rem var(--fd);vertical-align:2px}
+.actions{display:flex;gap:10px}
+.play,.again{min-height:56px;border:3px solid #141414;border-radius:14px;font:800 1.12rem var(--fd);box-shadow:5px 5px 0 var(--pg-sh);transition:transform .1s,box-shadow .1s}
+.play{flex:1;background:#ff6b57;color:#fff;max-width:300px}
+.again{padding:0 20px;background:#fffaf0;color:#141414}
+.play:active,.again:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--pg-sh)}
+.hint{font-size:.85rem;color:var(--pg-mut)}
+
+.stagecol{display:flex;justify-content:center;min-width:0}
+.fit{position:relative;width:calc(406px * var(--s));height:calc(736px * var(--s));flex:none}
+.phone{position:absolute;left:0;top:0;width:406px;height:736px;padding:8px;border-radius:48px;background:#141414;transform:scale(var(--s));transform-origin:0 0;box-shadow:0 2px 0 3px #3a3a3a inset,10px 12px 0 rgba(0,0,0,.18)}
+.screen{position:relative;width:390px;height:720px;border-radius:40px;overflow:hidden;background:#f3f1ec;isolation:isolate;contain:paint}
+
+
+/* ---------- stage layers / states ---------- */
+.home,.dent{position:absolute;inset:0}
+.dent{z-index:1}.home{z-index:2}
+.fx{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.screen[data-state="home"] .dent{visibility:hidden}
+.screen[data-state="end"] .home{visibility:hidden}
+.screen[data-state="playing"] .home{pointer-events:none}
+
+/* ---------- HOME · Divertido (index.html homeView + new Duvido card) ---------- */
+.home{--fink:#141414;--fbg:#ffd23f;--ink:#141414;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;padding:26px 18px 14px;display:flex;flex-direction:column}
+.home .logo{display:flex;flex-wrap:wrap;gap:6px}
+.home .logo span{font:800 42px/1 var(--fd);padding:3px 12px 7px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--paper);animation:wob 3s ease-in-out infinite}
+.home .logo span:nth-child(1){rotate:-3deg;background:var(--coral);color:#fff}
+.home .logo span:nth-child(2){rotate:2deg;animation-delay:.3s}
+.home .logo span:nth-child(3){rotate:-1.5deg;background:var(--teal);color:#fff;animation-delay:.6s}
+@keyframes wob{50%{translate:0 -4px}}
+.home .say{font-size:15.5px;font-weight:500;max-width:32ch;margin-top:14px}
+.home .pickt{font:800 21px var(--fd);margin:18px 0 10px}
+.home .peek{font:700 12.5px "DM Sans",sans-serif;opacity:.7;margin:-4px 0 10px}
+.gcard .swipe{border-radius:22px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.spanel{padding:18px;display:flex;flex-direction:column;gap:9px}
+.g-duvido .spanel{background:var(--teal);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.home .pill{align-self:flex-start;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:3px 11px;font-weight:700;font-size:13px}
+.spanel h2{font:800 38px/1 var(--fd)}
+.spanel p{font-size:14.5px;font-weight:500;max-width:32ch}
+.scene{position:relative;height:172px;margin-top:0}
+.scene .people{position:absolute;left:0;right:0;top:0;display:flex;justify-content:center}
+.scene .people .ch{width:25%;margin:0 -5px}
+.scene .people svg{width:100%;height:auto;display:block}
+.g-duvido .walk,.g-duvido .leg,.g-duvido .arm{animation:none}
+.dtable{position:absolute;left:50%;bottom:4px;width:262px;margin-left:-131px;height:74px}
+.dtable .leg2d{position:absolute;bottom:0;width:14px;height:40px;background:#6b3c22;border:3px solid var(--ink);border-radius:4px}
+.dtable .ttop{position:absolute;left:0;right:0;top:0;height:46px;border-radius:50%;background:radial-gradient(60% 60% at 50% 40%,#c07a4c,#a0623d);border:3px solid var(--ink);box-shadow:0 7px 0 #6b3c22,0 7px 0 3px var(--ink)}
+.dqcard{position:absolute;left:50%;top:-34px;width:46px;height:62px;margin-left:-23px;background:var(--paper);border:3px solid var(--ink);border-radius:7px;box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;font:800 34px/1 var(--fd);color:var(--coral);rotate:-6deg;animation:qbob 2.2s ease-in-out infinite}
+@keyframes qbob{50%{translate:0 -4px;rotate:4deg}}
+.dmini{position:absolute;top:2px;width:26px;height:18px;background:var(--paper);border:2.5px solid var(--ink);border-radius:4px;font:800 11px/13px var(--fd);text-align:center}
+.home .play{align-self:stretch;min-height:54px;font:800 17px var(--fd);border:3px solid var(--ink);border-radius:14px;background:var(--fbg);color:var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.home .play:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.home .hint{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-inline:4px;font-weight:700;font-size:13px}
+.home .dots{display:flex;gap:5px}
+.home .dots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink)}
+.home .dots i.on{background:var(--ink);width:20px;border-radius:6px}
+
+/* ---------- END · Duvido entry (neutral placeholder: restyle freely, nothing else depends on it) ---------- */
+.dent{--du-bg:#f3f1ec;--du-fg:#1d1c1a;--du-mut:#6f6a62;--du-line:#d8d2c7;--du-card:#ffffff;--du-acc:#1d1c1a;
+  background:radial-gradient(rgba(29,28,26,.05) 1px,transparent 1.5px) 0 0/14px 14px,var(--du-bg);color:var(--du-fg);font-family:"DM Sans",sans-serif;padding:46px 24px 26px;display:flex;flex-direction:column;gap:12px}
+.dent .du-eyebrow{font:700 12px "Space Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--du-mut)}
+.dent h1{font:800 64px/.95 var(--fd);letter-spacing:-.03em}
+.dent .du-line{color:var(--du-mut);font-size:15.5px;max-width:30ch}
+.dent .du-scale{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:6px}
+.dent .du-scale i{height:34px;border-radius:8px;border:1.5px solid var(--du-line);background:var(--du-card);display:grid;place-items:center;font:700 13px "Space Grotesk",sans-serif;font-style:normal;color:var(--du-mut)}
+.dent .du-scale i.q{background:var(--du-fg);border-color:var(--du-fg);color:var(--du-bg);font:800 17px var(--fd)}
+.dent .du-form{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.dent label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13px;color:var(--du-mut)}
+.dent input{min-height:50px;border-radius:12px;border:1.5px solid var(--du-line);background:var(--du-card);color:var(--du-fg);padding:0 14px;font:500 16px "DM Sans",sans-serif}
+.dent input.code{text-transform:uppercase;letter-spacing:.3em;text-align:center;font:700 18px "Space Grotesk",sans-serif}
+.dent .du-btn{min-height:52px;border-radius:12px;border:0;background:var(--du-acc);color:var(--du-bg);font:800 17px var(--fd)}
+.dent .du-btn.o{background:transparent;color:var(--du-fg);border:1.5px solid var(--du-fg)}
+.dent .du-or{text-align:center;font-size:12px;color:var(--du-mut);letter-spacing:.1em}
+
+/* ---------- characters (copied from modelos2.html) ---------- */
+/* personagens compartilhados (Noite Carmesim) */
+svg.chr{overflow:visible}
+.ol{stroke:var(--ol);stroke-width:var(--sw);stroke-linejoin:round}
+.line{fill:none;stroke:var(--k-pupil);stroke-width:3px;stroke-linecap:round}
+.lo{fill:none;stroke:var(--ol);stroke-width:calc(14px + var(--sw) * 2);stroke-linecap:round}
+.li{fill:none;stroke-width:14px;stroke-linecap:round}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.sneak{animation:sneak 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sneak{25%{transform:translateX(-5px) rotate(-3deg)}75%{transform:translateX(5px) rotate(3deg)}}
+.eyes{animation:look 3.2s ease-in-out infinite}
+@keyframes look{0%,20%{transform:translateX(0)}30%,50%{transform:translateX(-3px)}60%,80%{transform:translateX(3px)}}
+.flap-l{animation:flapl 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 30%}
+.flap-r{animation:flapr 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 30%}
+@keyframes flapl{50%{transform:rotate(16deg)}}
+@keyframes flapr{50%{transform:rotate(-16deg)}}
+.halo{animation:halo 2s ease-in-out infinite}
+@keyframes halo{50%{transform:translateY(-5px)}}
+.twinkle{animation:twk 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes twk{50%{transform:scale(.3);opacity:.3}}
+.scan{animation:scan 2.8s ease-in-out infinite;transform-box:view-box;transform-origin:120px 124px}
+@keyframes scan{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-22deg)}}
+.zzz{animation:zz 3s ease-in infinite;opacity:0}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-22px)}}
+.flame{animation:flame .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flame{to{transform:scale(.85,1.12) rotate(4deg)}}
+.sweat{animation:swt 1.6s ease-in infinite}
+@keyframes swt{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+.bubble{animation:bub 3s ease-in-out infinite}
+@keyframes bub{50%{transform:translateY(-3px)}}
+.walk{animation:wbob .45s ease-in-out infinite alternate}
+@keyframes wbob{to{transform:translateY(-3px)}}
+.leg{animation:leg .45s ease-in-out infinite alternate;transform-box:view-box;transform-origin:68px 150px}
+.leg2{animation-direction:alternate-reverse;transform-origin:92px 150px}
+@keyframes leg{from{transform:rotate(12deg)}to{transform:rotate(-12deg)}}
+.arm{animation:arm .45s ease-in-out infinite alternate-reverse;transform-box:view-box;transform-origin:50px 118px}
+.arm2{animation-direction:alternate;transform-origin:110px 118px}
+@keyframes arm{from{transform:rotate(10deg)}to{transform:rotate(-10deg)}}
+
+/* ---------- transition pieces ---------- */
+.fx>*{position:absolute;left:0;top:0}
+.shade{inset:0;width:390px;height:720px;background:#000;opacity:0}
+/* mesa */
+.mesa{width:390px;height:720px;transform-origin:195px 370px;will-change:transform}
+.mesa>*{position:absolute;left:0;top:0}
+.ttd{width:212px;height:212px;border-radius:50%;border:4px solid #141414;background:repeating-radial-gradient(circle at 50% 50%,#b06c42 0 9px,#a4613a 9px 18px);box-shadow:0 0 0 7px #6b3c22,0 0 0 10px #141414,0 14px 0 10px rgba(0,0,0,.25);display:grid;place-items:center;will-change:transform}
+.ttd b{width:58px;height:80px;background:#fffaf0;border:3px solid #141414;border-radius:8px;box-shadow:3px 3px 0 #141414;display:grid;place-items:center;font:800 46px/1 var(--fd);color:#ff6b57;transform:rotate(-8deg)}
+.ring{width:390px;height:720px}
+.ring circle{fill:none;stroke:#fffaf0;stroke-width:5;stroke-dasharray:12 10;stroke-linecap:round}
+.ring path{fill:#fffaf0;stroke:#141414;stroke-width:3;stroke-linejoin:round}
+.seat{width:62px;height:62px;will-change:transform}
+.seat svg{width:100%;height:100%;display:block}
+/* carta */
+.ncard{width:120px;height:168px;transform-style:preserve-3d;transform-origin:50% 100%;will-change:transform}
+.ncard .fc,.ncard .bk{position:absolute;inset:0;border:3px solid #141414;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.ncard .fc{background:#fffaf0;display:grid;place-items:center;font:800 70px/1 var(--fd)}
+.ncard .fc small{position:absolute;left:9px;top:6px;font:800 18px/1 var(--fd)}
+.ncard .fc small+small{left:auto;top:auto;right:9px;bottom:6px;transform:rotate(180deg)}
+.ncard .bk{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#24305e 0 10px,#2f3d74 10px 20px);display:grid;place-items:center}
+.ncard .bk i{width:54px;height:54px;border-radius:50%;background:#fffaf0;border:3px solid #141414;display:grid;place-items:center;font:800 32px/1 var(--fd);font-style:normal;color:#24305e}
+.mys{transform-origin:50% 50%}
+.mys .fc{color:#ff6b57}
+/* duvido! */
+.dbub{width:300px;height:190px;will-change:transform}
+.dbub .el{position:absolute;inset:0;border-radius:50%;background:#fffaf0;border:5px solid #141414;box-shadow:8px 8px 0 #141414}
+.dbub svg.tail{position:absolute;left:44px;bottom:-40px;width:70px;height:56px}
+.dbub b{position:absolute;inset:0;display:grid;place-items:center;font:800 62px/1 var(--fd);color:#ff6b57;-webkit-text-stroke:3px #141414;paint-order:stroke fill;transform:rotate(-6deg);letter-spacing:-.02em}
+.burstl{width:390px;height:720px;opacity:0}
+.burstl line{stroke:#141414;stroke-width:6;stroke-linecap:round}
+</style>
+
+<div class="app">
+  <div class="side">
+    <p class="eyebrow">Noite de Jogos · protótipo</p>
+    <h1>Entrando no Duvido</h1>
+    <p class="intro">Três transições curtas da tela inicial para a entrada do Duvido. Escolha uma e toque em “Ver transição” ou no card do jogo.</p>
+    <div class="tabs" role="group" aria-label="Opção de transição">
+      <button class="tab" data-t="mesa" aria-pressed="true">1 · Rodada de mesa</button>
+      <button class="tab" data-t="carta" aria-pressed="false">2 · Carta da nota</button>
+      <button class="tab" data-t="duvido" aria-pressed="false">3 · DUVIDO!</button>
+    </div>
+    <p class="desc" id="desc" aria-live="polite"></p>
+    <div class="actions"><button class="play" id="play">Ver transição</button><button class="again" id="again">Repetir</button></div>
+  </div>
+
+  <div class="stagecol"><div class="fit"><div class="phone"><div class="screen" id="screen" data-state="home">
+    <div class="dent" id="end">
+      <p class="du-eyebrow">3 a 12 pessoas · 2 rodadas</p>
+      <h1>Duvido</h1>
+      <p class="du-line">Cada um tira uma nota de 1 a 10 em segredo. A galera pergunta e tenta adivinhar.</p>
+      <div class="du-scale" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i class="q">?</i><i>7</i><i>8</i><i>9</i><i>10</i></div>
+      <div class="du-form">
+        <label>Seu nome<input type="text" maxlength="16" placeholder="Como te chamam" autocomplete="nickname"></label>
+        <button class="du-btn">Criar sala</button>
+        <p class="du-or">OU</p>
+        <label>Código da sala<input type="text" class="code" maxlength="4" placeholder="ABCD" autocapitalize="characters"></label>
+        <button class="du-btn o">Entrar com código</button>
+      </div>
+    </div>
+
+    <div class="home" id="home">
+      <div class="logo"><span>Noite</span><span>de</span><span>Jogos</span></div>
+      <p class="say">Junta a galera, cada um pega o celular, e bora descobrir quem está mentindo.</p>
+      <h2 class="pickt">Escolha o jogo</h2>
+      <div class="gcard g-duvido"><div class="swipe"><div class="spanel" id="dcard" role="button" tabindex="0" aria-label="Jogar Duvido (ver transição)">
+        <span class="pill">🎲 3 a 12 pessoas · 2 rodadas</span><h2>Duvido</h2>
+        <p>Cada um tira uma nota de 1 a 10 em segredo. A galera pergunta e tenta adivinhar.</p>
+        <div class="scene"><div class="people" id="people"></div>
+          <div class="dtable" id="dtable"><span class="leg2d" style="left:52px"></span><span class="leg2d" style="right:52px"></span><div class="ttop"></div>
+            <span class="dmini" style="left:46px;rotate:-14deg">7</span><span class="dmini" style="right:46px;rotate:12deg">3</span><span class="dqcard" id="dqcard">?</span></div></div>
+        <button class="play" tabindex="-1">Jogar Duvido</button></div></div>
+        <div class="hint"><span>Arraste para a direita para ver como se joga</span><span class="dots" aria-hidden="true"><i></i><i class="on"></i></span></div></div>
+    </div>
+    <div class="fx" id="fx"></div>
+  </div></div></div></div>
+</div>
+
+<script>
+const F = n => `style="fill:var(--k-${n})"`;
+const O = 'class="ol"';
+const limb = (d, c) => `<path d="${d}" class="lo"/><path d="${d}" class="li" style="stroke:var(--k-${c})"/>`;
+const legs = c => `<rect ${O} x="61" y="150" width="15" height="32" rx="6" ${F(c)}/><rect ${O} x="84" y="150" width="15" height="32" rx="6" ${F(c)}/><ellipse ${O} cx="66" cy="184" rx="13" ry="6" ${F("shoe")}/><ellipse ${O} cx="94" cy="184" rx="13" ry="6" ${F("shoe")}/>`;
+const TORSO = "M42 162 Q40 106 80 104 Q120 106 118 162 Z";
+const head = `<circle ${O} cx="80" cy="66" r="34" ${F("skin")}/>`;
+const cheeks = `<circle cx="61" cy="78" r="5" ${F("cheek")} opacity=".6"/><circle cx="99" cy="78" r="5" ${F("cheek")} opacity=".6"/>`;
+let uid = 0;
+const star = (x, y, s, d) => `<path class="twinkle" style="animation-delay:${d}s;fill:var(--k-halo)" d="M${x} ${y - s}L${x + s * .3} ${y - s * .3}L${x + s} ${y}L${x + s * .3} ${y + s * .3}L${x} ${y + s}L${x - s * .3} ${y + s * .3}L${x - s} ${y}L${x - s * .3} ${y - s * .3}Z"/>`;
+
+const CH = {
+  assassino() {
+    const id = "cl" + (uid++);
+    return `<g class="sneak">${legs("dark")}
+      <clipPath id="${id}"><path d="${TORSO}"/></clipPath>
+      <path ${O} d="${TORSO}" ${F("dark")}/>
+      <g clip-path="url(#${id})"><rect x="30" y="116" width="100" height="8" ${F("stripe")}/><rect x="30" y="132" width="100" height="8" ${F("stripe")}/><rect x="30" y="148" width="100" height="8" ${F("stripe")}/></g>
+      ${limb("M50 118 Q32 136 46 150", "dark")}<circle ${O} cx="46" cy="152" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q132 116 132 96", "dark")}
+      <polygon ${O} points="127,86 137,86 132,52" ${F("blade")}/><rect ${O} x="122" y="84" width="20" height="6" rx="3" ${F("acc")}/>
+      <circle ${O} cx="132" cy="94" r="8" ${F("skin")}/>
+      ${head}
+      <path ${O} d="M46 58 Q46 22 80 22 Q114 22 114 58 Z" ${F("dark")}/><rect ${O} x="43" y="50" width="74" height="11" rx="5" ${F("stripe")}/>
+      <rect ${O} x="45" y="61" width="70" height="17" rx="8" ${F("mask")}/>
+      <ellipse cx="67" cy="69" rx="8" ry="5.5" ${F("eye")}/><ellipse cx="93" cy="69" rx="8" ry="5.5" ${F("eye")}/>
+      <g class="eyes"><circle cx="67" cy="69" r="3.4" ${F("pupil")}/><circle cx="93" cy="69" r="3.4" ${F("pupil")}/></g>
+      <path class="line" d="M68 88 Q82 95 95 85"/>
+    </g>`;
+  },
+  detetive() {
+    return `<g class="bob">${legs("pants")}
+      <path ${O} d="M40 166 Q38 106 80 104 Q122 106 120 166 Z" ${F("coat")}/>
+      <path class="line" style="stroke:var(--ol);stroke-width:2.5px" d="M80 106 L80 164 M66 108 L80 128 L94 108"/>
+      <rect ${O} x="41" y="136" width="78" height="9" ${F("hat")}/><circle cx="72" cy="150" r="2.5" ${F("hat")}/><circle cx="72" cy="158" r="2.5" ${F("hat")}/>
+      ${limb("M50 118 Q34 136 48 152", "coat")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${head}
+      <g class="eyes"><circle cx="68" cy="68" r="4.2" ${F("pupil")}/><circle cx="92" cy="68" r="4.2" ${F("pupil")}/></g>
+      <path class="line" d="M60 56 L74 58 M86 54 Q94 50 101 54"/>
+      <path ${O} d="M64 84 Q72 77 80 83 Q88 77 96 84 Q88 90 80 86 Q72 90 64 84Z" ${F("hat")}/>
+      <ellipse ${O} cx="80" cy="40" rx="47" ry="9" ${F("hat")}/><path ${O} d="M54 40 Q53 12 80 12 Q107 12 106 40 Z" ${F("hat")}/><rect x="55" y="30" width="50" height="7" ${F("acc")}/>
+      <g class="scan">${limb("M110 120 L120 124", "coat")}<circle ${O} cx="120" cy="124" r="8" ${F("skin")}/>
+        <path d="M124 118 L136 100" style="stroke:var(--k-hat);stroke-width:7px;stroke-linecap:round"/>
+        <circle cx="146" cy="86" r="17" style="fill:rgba(220,240,255,.28)"/><circle cx="146" cy="86" r="17" style="fill:none;stroke:var(--k-acc);stroke-width:5px"/>
+        <path d="M138 80 Q142 75 148 76" style="fill:none;stroke:#fff;stroke-width:2.5px;stroke-linecap:round;opacity:.8"/></g>
+    </g>`;
+  },
+  anjo() {
+    return `<g class="bob">
+      <path ${O} class="ol flap-l" d="M54 118 Q8 92 16 142 Q34 154 58 138 Z" ${F("wing")}/>
+      <path ${O} class="ol flap-r" d="M106 118 Q152 92 144 142 Q126 154 102 138 Z" ${F("wing")}/>
+      <ellipse ${O} cx="68" cy="184" rx="11" ry="5" ${F("skin")}/><ellipse ${O} cx="92" cy="184" rx="11" ry="5" ${F("skin")}/>
+      <path ${O} d="M44 184 Q46 108 80 104 Q114 108 116 184 Z" ${F("robe")}/>
+      <path d="M70 150 Q80 156 90 150" style="fill:none;stroke:var(--k-halo);stroke-width:3px"/>
+      ${limb("M54 120 Q60 140 76 140", "robe")}${limb("M106 120 Q100 140 84 140", "robe")}<circle ${O} cx="80" cy="140" r="8" ${F("skin")}/>
+      ${head}
+      <circle ${O} cx="58" cy="44" r="10" ${F("hair")}/><circle ${O} cx="74" cy="36" r="11" ${F("hair")}/><circle ${O} cx="90" cy="36" r="11" ${F("hair")}/><circle ${O} cx="104" cy="45" r="10" ${F("hair")}/>
+      <path class="line" d="M62 68 Q68 62 74 68 M86 68 Q92 62 98 68"/><path class="line" d="M70 82 Q80 90 90 82"/>${cheeks}
+      <ellipse class="halo" cx="80" cy="16" rx="24" ry="7" style="fill:none;stroke:var(--k-halo);stroke-width:5px"/>
+      ${star(24, 70, 7, 0)}${star(140, 60, 6, .6)}${star(132, 168, 5, 1.1)}${star(22, 160, 5, .3)}
+    </g>`;
+  },
+  civil() {
+    return `<g class="bob">${legs("pj")}
+      <path ${O} d="${TORSO}" ${F("pj")}/>
+      <circle cx="62" cy="124" r="3" ${F("pjdot")}/><circle cx="96" cy="120" r="3" ${F("pjdot")}/><circle cx="80" cy="140" r="3" ${F("pjdot")}/><circle cx="58" cy="150" r="3" ${F("pjdot")}/><circle cx="102" cy="148" r="3" ${F("pjdot")}/>
+      ${limb("M50 118 Q36 136 48 152", "pj")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q124 136 112 152", "pj")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/>
+      ${head}
+      <path ${O} d="M46 56 Q58 14 122 6 Q102 30 114 56 Z" ${F("cap")}/><rect ${O} x="44" y="50" width="72" height="10" rx="5" ${F("pjdot")}/><circle ${O} cx="122" cy="7" r="7" ${F("pjdot")}/>
+      <path class="line" d="M62 70 Q68 75 74 70 M86 70 Q92 75 98 70"/><ellipse cx="80" cy="86" rx="5" ry="4" ${F("pupil")}/>${cheeks}
+      <g style="font:800 18px var(--fd);fill:var(--ink)"><text class="zzz" x="116" y="44">z</text><text class="zzz" x="128" y="28" style="animation-delay:1s;font-size:22px">z</text><text class="zzz" x="142" y="12" style="animation-delay:2s;font-size:26px">Z</text></g>
+    </g>`;
+  },
+  pessoa(shirt, hair, word, imp, i) {
+    return `<g class="bob" style="animation-delay:${i * .25}s">${legs("pants")}
+      <path ${O} d="${TORSO}" style="fill:${shirt}"/>
+      ${imp ? `<text x="80" y="138" text-anchor="middle" style="font:800 13px var(--fd);fill:#fff;letter-spacing:.02em">IMPOSTOR</text>` : ""}
+      ${limb("M50 118 Q36 136 48 152", "pants")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q124 136 112 152", "pants")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/>
+      ${head}<path ${O} d="M46 62 Q44 28 80 28 Q118 28 114 62 Q100 44 80 46 Q60 44 46 62Z" style="fill:${hair}"/>
+      ${imp ? `<g class="eyes"><circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/></g><path class="line" d="M68 88 Q74 84 80 88 Q86 92 92 88"/><path class="sweat" d="M110 56 Q114 64 110 68 Q106 64 110 56Z" style="fill:#7fd3ff"/>`
+            : `<circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/><path class="line" d="M70 84 Q80 92 90 84"/>${cheeks}`}
+      <g class="bubble" style="animation-delay:${i * .4}s"><rect ${O} x="34" y="-34" width="92" height="34" rx="12" style="fill:${imp ? "var(--acc)" : "#fff"}"/><path d="M72 -1 L80 10 L88 -1Z" style="fill:${imp ? "var(--acc)" : "#fff"}"/>
+        <text x="80" y="-11" text-anchor="middle" style="font:800 17px var(--fd);fill:${imp ? "var(--bg)" : "#151515"}">${word}</text></g>
+    </g>`;
+  }
+};
+
+/* pessoa andando (Impostor): pernas balançando, holofote só no impostor */
+const walkLegs = c => `<g class="leg"><rect ${O} x="61" y="148" width="15" height="34" rx="6" ${F(c)}/><ellipse ${O} cx="66" cy="184" rx="13" ry="6" ${F("shoe")}/></g><g class="leg leg2"><rect ${O} x="84" y="148" width="15" height="34" rx="6" ${F(c)}/><ellipse ${O} cx="94" cy="184" rx="13" ry="6" ${F("shoe")}/></g>`;
+CH.pessoa = (shirt, hair, word, imp, i) => `<g class="walk" style="animation-delay:${-i * .17}s">${walkLegs("pants")}
+  <path ${O} d="${TORSO}" style="fill:${shirt}"/>
+  ${imp ? `<text x="80" y="138" text-anchor="middle" style="font:800 10.5px var(--fd);fill:#fff">IMPOSTOR</text>` : ""}
+  <g class="arm">${limb("M50 118 Q36 136 48 152", "pants")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/></g>
+  <g class="arm arm2">${limb("M110 118 Q124 136 112 152", "pants")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/></g>
+  ${head}<path ${O} d="M46 62 Q44 28 80 28 Q118 28 114 62 Q100 44 80 46 Q60 44 46 62Z" style="fill:${hair}"/>
+  ${imp ? `<g class="eyes"><circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/></g><path class="line" d="M68 88 Q74 84 80 88 Q86 92 92 88"/><path class="sweat" d="M110 56 Q114 64 110 68 Q106 64 110 56Z" style="fill:#7fd3ff"/>`
+        : `<circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/><path class="line" d="M70 84 Q80 92 90 84"/>${cheeks}`}
+  <g class="bubble" style="animation-delay:${i * .4}s"><rect ${O} x="34" y="-34" width="92" height="34" rx="12" style="fill:${imp ? "var(--acc)" : "#fff"}"/><path d="M72 -1 L80 10 L88 -1Z" style="fill:${imp ? "var(--acc)" : "#fff"}"/>
+    <text x="80" y="-11" text-anchor="middle" style="font:800 17px var(--fd);fill:${imp ? "#fff" : "#151515"}">${word}</text></g></g>`;
+const chr = (inner, vb = "0 0 160 200") => `<svg class="chr" viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
+
+/* ================= página ================= */
+const $ = s => document.querySelector(s);
+const screen = $("#screen"), home = $("#home"), end = $("#end"), fx = $("#fx");
+const W = 390, H = 720;
+
+const SEATED = [["var(--p1)", "#3a2a1e", "É 7?"], ["var(--p2)", "#e8b04a", "DUVIDO!"], ["var(--p3)", "#6b3b1f", "UNS 3"], ["var(--p4)", "#c9673a", "10?"]];
+$("#people").innerHTML = SEATED.map(([sh, h, w], i) => `<div class="ch">${chr(CH.pessoa(sh, h, w, false, i), "0 -40 160 240")}</div>`).join("");
+
+function fit() {
+  const avail = $(".app").clientWidth;
+  let s = Math.min(1, avail / 406);
+  if (innerWidth >= 900) s = Math.min(s, Math.max(.62, (innerHeight - 56) / 736));
+  document.documentElement.style.setProperty("--s", s.toFixed(4));
+}
+addEventListener("resize", fit);
+fit();
+
+/* stage coordinates (unscaled 390x720) of an element */
+const rel = n => { const a = n.getBoundingClientRect(), b = screen.getBoundingClientRect(), s = b.width / W; return { x: (a.left - b.left) / s, y: (a.top - b.top) / s, w: a.width / s, h: a.height / s, cx: (a.left - b.left + a.width / 2) / s, cy: (a.top - b.top + a.height / 2) / s }; };
+
+/* ================= motor ================= */
+let anims = [], timers = [], token = 0;
+const A = (el, kf, opt) => { const a = el.animate(kf, { fill: "both", ...opt }); anims.push(a); return a; };
+const el = (cls, html = "", parent = fx) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; parent.append(d); return d; };
+const done = () => Promise.all(anims.map(a => a.finished));
+const shake = (delay, amp = 6, duration = 260) => A(screen, [{ transform: "none" }, { transform: `translate(${-amp}px,${amp * .6}px)` }, { transform: `translate(${amp * .8}px,${-amp * .5}px)` }, { transform: `translate(${-amp * .4}px,${amp * .3}px)` }, { transform: "none" }], { delay, duration, fill: "none" });
+const at = (x, y) => `translate(${x}px,${y}px) translate(-50%,-50%)`;
+
+function reset() {
+  token++;
+  anims.forEach(a => a.cancel()); anims = [];
+  timers.forEach(clearTimeout); timers = [];
+  fx.innerHTML = "";
+  home.style.cssText = ""; end.style.cssText = "";
+  screen.dataset.state = "home";
+}
+async function play() {
+  reset();
+  const my = token;
+  screen.dataset.state = "playing";
+  try { await T[current].run(my); } catch { return; }
+  if (my !== token) return;
+  screen.dataset.state = "end";
+  anims.forEach(a => a.cancel()); anims = [];
+  fx.innerHTML = "";
+  home.style.cssText = ""; end.style.cssText = "";
+}
+
+/* pessoa vista de cima, para os lugares da mesa */
+const topPerson = (shirt, hair) => `<svg viewBox="0 0 62 62" aria-hidden="true">
+  <rect x="3" y="3" width="56" height="56" rx="14" style="fill:#fffaf0;stroke:#141414;stroke-width:3"/>
+  <ellipse cx="31" cy="26" rx="24" ry="14" style="fill:${shirt};stroke:#141414;stroke-width:3"/>
+  <circle cx="31" cy="34" r="13" style="fill:var(--k-skin);stroke:#141414;stroke-width:3"/>
+  <path d="M18 33 Q18 20 31 20 Q44 20 44 33 Q38 27 31 28 Q24 27 18 33Z" style="fill:${hair};stroke:#141414;stroke-width:2.5;stroke-linejoin:round"/>
+  <circle cx="26" cy="38" r="2" fill="#141414"/><circle cx="36" cy="38" r="2" fill="#141414"/></svg>`;
+
+/* ================= transições ================= */
+const T = {
+  mesa: {
+    name: "Rodada de mesa", dur: "1,5 s",
+    desc: "A mesinha do card sobe girando até o meio da tela, seis jogadores sentam um a um no sentido horário enquanto uma seta dá a volta, e a câmera mergulha no tampo da mesa, que vira a tela do Duvido.",
+    run() {
+      const D = 1500, C = [195, 370], R = 106, ZOOM = 8.8;
+      const src = rel($("#dtable .ttop"));
+      end.style.zIndex = 6;
+      const shade = el("shade");
+      A(shade, [{ opacity: 0 }, { opacity: .72, offset: .2 }, { opacity: .72 }], { duration: D });
+      A($("#dtable"), [{ opacity: 1 }, { opacity: 0 }], { duration: 60 });
+      const mesa = el("mesa");
+      // clockwise arrow ring
+      const RING = 122, circ = 2 * Math.PI * RING;
+      const ring = el("ring", `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><circle cx="${C[0]}" cy="${C[1]}" r="${RING}" transform="rotate(-90 ${C[0]} ${C[1]})"/><g><path d="M${C[0] - 9} ${C[1] - RING - 11} L${C[0] + 12} ${C[1] - RING} L${C[0] - 9} ${C[1] - RING + 11} Z"/></g></svg>`, mesa);
+      const rc = ring.querySelector("circle"), head = ring.querySelector("g");
+      rc.style.strokeDasharray = `${circ}`;
+      A(rc, [{ strokeDashoffset: circ, offset: 0 }, { strokeDashoffset: circ, offset: .4 }, { strokeDashoffset: 0, offset: 1 }], { duration: 1000, easing: "linear" });
+      head.style.transformOrigin = `${C[0]}px ${C[1]}px`;
+      A(head, [{ transform: "rotate(0deg)", opacity: 0, offset: 0 }, { transform: "rotate(0deg)", opacity: 1, offset: .4 }, { transform: "rotate(360deg)", opacity: 1, offset: 1 }], { duration: 1000, easing: "linear" });
+      // the table lifts out of the card and spins to the centre
+      const tt = el("ttd", "<b>?</b>", mesa);
+      const sx = src.w / 212, sy = src.h / 212;
+      A(tt, [{ transform: `${at(src.cx, src.cy)} scale(${sx},${sy}) rotate(-200deg)`, easing: "cubic-bezier(.3,1.25,.5,1)" }, { transform: `${at(C[0], C[1])} scale(1,1) rotate(0deg)` }], { duration: 440 });
+      // six players sit down clockwise, starting at the top
+      const cols = [["var(--p1)", "#3a2a1e"], ["var(--p2)", "#e8b04a"], ["var(--p3)", "#6b3b1f"], ["var(--p4)", "#c9673a"], ["var(--p5)", "#1c1c1c"], ["#1fb5a8", "#7a4a2a"]];
+      cols.forEach(([s, h], i) => {
+        const a = -90 + i * 60, rad = a * Math.PI / 180, x = C[0] + 160 * Math.cos(rad), y = C[1] + 160 * Math.sin(rad);
+        const seat = el("seat", topPerson(s, h), mesa);
+        const tf = sc => `${at(x, y)} rotate(${a + 90}deg) scale(${sc})`;
+        A(seat, [{ transform: tf(0) }, { transform: tf(1.3), offset: .55 }, { transform: tf(1) }], { delay: 400 + i * 85, duration: 240, easing: "ease-out" });
+      });
+      // dive into the tabletop
+      const z = .68;
+      A(mesa, [{ transform: "scale(1)" }, { transform: "scale(1)", offset: z, easing: "cubic-bezier(.65,0,.35,1)" }, { transform: `scale(${ZOOM})` }], { duration: D });
+      A(end, [{ clipPath: `circle(0px at ${C[0]}px ${C[1]}px)`, opacity: 0 }, { clipPath: `circle(0px at ${C[0]}px ${C[1]}px)`, opacity: 0, offset: z - .001 }, { clipPath: `circle(${R}px at ${C[0]}px ${C[1]}px)`, opacity: 0, offset: z, easing: "cubic-bezier(.65,0,.35,1)" }, { clipPath: `circle(${R * ZOOM}px at ${C[0]}px ${C[1]}px)`, opacity: 1 }], { duration: D });
+      return done();
+    }
+  },
+
+  carta: {
+    name: "Carta da nota", dur: "1,55 s",
+    desc: "As cartas de 1 a 10 saem do card e abrem em leque, são embaralhadas, uma carta vem virada para o meio, gira mostrando o “?” e cresce até virar a tela do Duvido.",
+    run() {
+      const D = 1550, C = [195, 340];
+      const src = rel($("#dqcard"));
+      end.style.zIndex = 6;
+      const shade = el("shade");
+      A(shade, [{ opacity: 0 }, { opacity: .6, offset: .15 }, { opacity: .6 }], { duration: D });
+      A($("#dqcard"), [{ opacity: 1 }, { opacity: 0 }], { duration: 60 });
+      const ink = ["#ff6b57", "#1fb5a8", "#24305e"];
+      const cards = Array.from({ length: 10 }, (_, i) => {
+        const n = i + 1, c = el("ncard", `<div class="fc" style="color:${ink[i % 3]}"><small>${n}</small>${n}<small>${n}</small></div><div class="bk"><i>?</i></div>`);
+        return c;
+      });
+      const s0 = src.w / 120;
+      const pose = (x, y, r = 0, s = 1, ry = 0) => `${at(x, y)} perspective(900px) rotate(${r}deg) scale(${s}) rotateY(${ry}deg)`;
+      cards.forEach((c, i) => {
+        const fan = -45 + i * 10, side = i % 2 ? 1 : -1;
+        const fall = C[1] + 560 + (i % 3) * 40;
+        A(c, [
+          { transform: pose(src.cx, src.cy + 30, -6, s0), offset: 0, easing: "cubic-bezier(.3,1.2,.5,1)" },
+          { transform: pose(C[0], C[1], 0, 1), offset: .14, easing: "cubic-bezier(.3,1.3,.5,1)" },
+          { transform: pose(C[0], C[1] - 10, fan, 1), offset: .3 + i * .006, easing: "ease-in-out" },
+          { transform: pose(C[0], C[1] - 10, fan, 1), offset: .38 },
+          { transform: pose(C[0], C[1], 0, 1), offset: .44, easing: "ease-out" },
+          { transform: pose(C[0] + side * 74, C[1] + 6, side * 9, 1), offset: .49 + (i % 5) * .004, easing: "ease-in-out" },
+          { transform: pose(C[0], C[1], 0, 1), offset: .55 },
+          { transform: pose(C[0], C[1], 0, 1), offset: .57 + i * .006, easing: "cubic-bezier(.5,0,.9,.5)" },
+          { transform: pose(C[0] + side * (40 + i * 6), fall, side * (40 + i * 8), .9), offset: .8 + i * .008 },
+          { transform: pose(C[0] + side * (40 + i * 6), fall, side * (40 + i * 8), .9), offset: 1 }
+        ], { duration: D });
+      });
+      // the mystery card: appears on the stack face-down, flies up, flips to "?", grows into the screen
+      const m = el("ncard mys", `<div class="fc"><small>?</small>?<small>?</small></div><div class="bk"><i>?</i></div>`);
+      const SB = 1.3, SE = 5;
+      const g = .82;
+      A(m, [
+        { transform: pose(C[0], C[1], 0, 1, 180), opacity: 0, offset: 0 },
+        { transform: pose(C[0], C[1], 0, 1, 180), opacity: 0, offset: .555 },
+        { transform: pose(C[0], C[1], 0, 1, 180), opacity: 1, offset: .56, easing: "cubic-bezier(.3,1.3,.5,1)" },
+        { transform: pose(C[0], C[1] - 10, -10, SB, 180), opacity: 1, offset: .68, easing: "ease-in-out" },
+        { transform: pose(C[0], C[1] - 10, 0, SB * 1.08, 0), opacity: 1, offset: .79, easing: "ease-out" },
+        { transform: pose(C[0], C[1] - 10, 0, SB, 0), opacity: 1, offset: g, easing: "cubic-bezier(.6,0,.35,1)" },
+        { transform: pose(C[0], C[1] - 10, 0, SE, 0), opacity: 1, offset: 1 }
+      ], { duration: D });
+      // the end screen grows with the card's rectangle and fades in over its "?"
+      const rect = s => { const w = 120 * s, h = 168 * s, cy = C[1] - 10; return `inset(${cy - h / 2}px ${W - C[0] - w / 2}px ${H - cy - h / 2}px ${C[0] - w / 2}px round ${14 * s}px)`; };
+      A(end, [{ clipPath: rect(SB), opacity: 0 }, { clipPath: rect(SB), opacity: 0, offset: g, easing: "cubic-bezier(.6,0,.35,1)" }, { clipPath: rect(SE), opacity: 1 }], { duration: D });
+      shake(D * .2, 3);
+      return done();
+    }
+  },
+
+  duvido: {
+    name: "DUVIDO!", dur: "1,2 s",
+    desc: "O balão “DUVIDO!” do jogador salta do card para o meio da tela com um soco (tela treme, traços de impacto), dá um segundo tranco e cresce até tomar a tela, já mostrando a entrada do Duvido.",
+    run() {
+      const D = 1200, C = [195, 330];
+      const bsrc = rel(document.querySelectorAll("#people .bubble")[1]);
+      end.style.zIndex = 6;
+      const shade = el("shade");
+      A(shade, [{ opacity: 0 }, { opacity: .45, offset: .15 }, { opacity: .45 }], { duration: D });
+      A(document.querySelectorAll("#people .bubble")[1], [{ opacity: 1 }, { opacity: 0 }], { duration: 40 });
+      const lines = Array.from({ length: 18 }, (_, i) => { const a = i / 18 * Math.PI * 2 + .1, r1 = 175 + (i % 3) * 14, r2 = r1 + 40 + (i % 2) * 26; return `<line x1="${C[0] + Math.cos(a) * r1}" y1="${C[1] + Math.sin(a) * r1 * .8}" x2="${C[0] + Math.cos(a) * r2}" y2="${C[1] + Math.sin(a) * r2 * .8}"/>`; }).join("");
+      const burst = el("burstl", `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${lines}</svg>`);
+      burst.style.transformOrigin = `${C[0]}px ${C[1]}px`;
+      A(burst, [{ opacity: 0, transform: "scale(.6)" }, { opacity: 0, transform: "scale(.6)", offset: .13 }, { opacity: 1, transform: "scale(1)", offset: .2 }, { opacity: 1, transform: "scale(1.05)", offset: .36 }, { opacity: 1, transform: "scale(1.15)", offset: .44 }, { opacity: 0, transform: "scale(1.5)", offset: .58 }, { opacity: 0, offset: 1 }], { duration: D });
+      const b = el("dbub", `<div class="el"></div><svg class="tail" viewBox="0 0 70 56" aria-hidden="true"><path d="M8 0 L0 54 L46 4" style="fill:#fffaf0;stroke:#141414;stroke-width:5;stroke-linejoin:round"/><path d="M12 -6 L44 -6" style="stroke:#fffaf0;stroke-width:9"/></svg><b>DUVIDO!</b>`);
+      const word = b.querySelector("b");
+      const s0 = bsrc.w / 300, SE = 6.2, g = .5;
+      const p = (x, y, s, r = 0, sy = s) => `${at(x, y)} rotate(${r}deg) scale(${s},${sy})`;
+      A(b, [
+        { transform: p(bsrc.cx, bsrc.cy, s0), offset: 0, easing: "cubic-bezier(.2,1.5,.45,1)" },
+        { transform: p(C[0], C[1], 1.22, -4, 1.1), offset: .16, easing: "ease-out" },
+        { transform: p(C[0], C[1], 1, 2), offset: .3, easing: "ease-in" },
+        { transform: p(C[0], C[1], .94, 0, 1.04), offset: .38, easing: "cubic-bezier(.2,1.6,.4,1)" },
+        { transform: p(C[0], C[1], 1.16, -3), offset: .44, easing: "ease-out" },
+        { transform: p(C[0], C[1], 1.05, 0), offset: g, easing: "cubic-bezier(.6,0,.4,1)" },
+        { transform: p(C[0], C[1], SE, 0), offset: 1 }
+      ], { duration: D });
+      A(word, [{ opacity: 1 }, { opacity: 1, offset: .6 }, { opacity: 0, offset: .78 }, { opacity: 0 }], { duration: D });
+      shake(D * .15, 9);
+      shake(D * .42, 6, 200);
+      // the end screen opens inside the growing bubble
+      const ell = s => `ellipse(${150 * s}px ${95 * s}px at ${C[0]}px ${C[1]}px)`;
+      A(end, [{ clipPath: ell(1.05), opacity: 0 }, { clipPath: ell(1.05), opacity: 0, offset: g, easing: "cubic-bezier(.6,0,.4,1)" }, { clipPath: ell(SE * .97), opacity: 1 }], { duration: D });
+      return done();
+    }
+  }
+};
+
+/* ================= UI ================= */
+let current = "mesa";
+function choose(k) {
+  current = k;
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === k));
+  $("#desc").innerHTML = `<b>${T[k].name}</b><span class="dur">${T[k].dur}</span><br>${T[k].desc}`;
+  reset();
+}
+document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) choose(b.dataset.t); });
+$("#play").addEventListener("click", play);
+$("#again").addEventListener("click", reset);
+const dc = $("#dcard");
+dc.addEventListener("click", play);
+dc.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
+choose("mesa");
+</script>
