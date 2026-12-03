@@ -1,4 +1,4 @@
-# Duvido: banco de perguntas
+# Nota: banco de perguntas
 
 160 perguntas em 10 categorias. Cada jogador recebe em segredo uma nota de 1 a 10 e responde a pergunta "no personagem" da nota; os outros tentam adivinhar.
 

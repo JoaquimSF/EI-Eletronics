@@ -389,7 +389,7 @@ html[data-theme="imp"] .err{color:var(--ie-acc)}
 .holo .excl{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#ffd23f;border:3px solid #141414;box-shadow:3px 3px 0 #141414;display:grid;place-items:center;font:800 30px/1 "Bricolage Grotesque",sans-serif;color:#141414;opacity:0}
 .holo .ring{position:absolute;left:0;top:0;border-radius:50%;border:6px solid rgba(255,236,170,.9);box-shadow:0 0 30px rgba(255,236,170,.7),inset 0 0 20px rgba(255,236,170,.5);opacity:0}
 
-/* ---------- Duvido · card da home (Divertido) ---------- */
+/* ---------- Nota · card da home (Divertido) ---------- */
 .g-duvido .spanel{background:var(--teal);color:var(--fink)}
 .g-duvido .how{background:#17998e;color:var(--fink)}
 .g-duvido .how li::before{background:var(--paper)}
@@ -406,7 +406,7 @@ html[data-theme="imp"] .err{color:var(--ie-acc)}
 @keyframes qbob{50%{translate:0 -4px;rotate:4deg}}
 .dmini{position:absolute;top:2px;width:26px;height:18px;background:var(--paper);border:2.5px solid var(--fink);border-radius:4px;font:800 11px/13px "Bricolage Grotesque",sans-serif;text-align:center;color:var(--fink)}
 
-/* ---------- transição Carta da nota (home → Duvido) ---------- */
+/* ---------- transição Carta da nota (home → Nota) ---------- */
 .cartafx{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
 .cartafx>*{position:absolute;left:0;top:0}
 .cartafx .shade{width:100%;height:100%;background:#000;opacity:0}
@@ -420,7 +420,7 @@ html[data-theme="imp"] .err{color:var(--ie-acc)}
 .cartafx .mys{transform-origin:50% 50%}
 .cartafx .mys .fc{color:#ff6b57}
 
-/* ---------- Duvido · Boletim (caderno escolar) ----------
+/* ---------- Nota · Boletim (caderno escolar) ----------
    Papel quadriculado, caneta azul e vermelha, marca-texto e post-its. */
 :root{--dv-paper:#fbfdff;--dv-grid:#d6e5f7;--dv-pen:#d7263d;--dv-blue:#1f3a93;--dv-hl:#a4f56b;--dv-pink:#ff9ec8;--dv-sky:#86e1ff;--dv-desk:#dfe8e2;--dv-ink:#1c2340}
 html[data-theme="duv"]{--bg:#fbfdff;--surf:#ffffff;--surf2:#eef3fb;--line:#c7d3e6;--fg:#1c2340;--ink:#1c2340;--mut:#5c6b8f;--acc:#1f3a93;--lamp:#d7263d;--red:#d7263d;--sky:#1f3a93;--fd:"Permanent Marker",cursive;--fb:"Chivo",system-ui,sans-serif;color-scheme:light;
@@ -936,7 +936,7 @@ html[data-theme="imp"]{--mix-bg:#141414;--mix-fg:#f3eee6;--mix-acc:#ff6b57;--mix
     return c;
   }
 
-  /* Duvido: F major lo-fi 7th chords (semitones from F) */
+  /* Nota: F major lo-fi 7th chords (semitones from F) */
   var DV = { I: [0, 4, 7, 11], ii: [2, 5, 9, 12], iii: [4, 7, 11, 14], IV: [5, 9, 12, 16], iv: [5, 8, 12, 14], V: [7, 11, 14, 17],
     vi: [9, 12, 16, 19], I7: [0, 4, 7, 10], III7: [4, 8, 11, 14], VI7: [9, 13, 16, 19] };
   var DUV_PROGS = [
@@ -1694,7 +1694,7 @@ const BANK = {
   "Música BR":["Anitta","Roberto Carlos","Ivete Sangalo","Caetano Veloso","Gilberto Gil","Marília Mendonça","Gusttavo Lima","Ludmilla","Jorge Ben Jor","Tim Maia","Elis Regina","Rita Lee","Cazuza","Legião Urbana","Mamonas Assassinas","Paralamas do Sucesso","Pabllo Vittar","Zeca Pagodinho","Alcione","Chico Buarque","Djavan","Seu Jorge","Luan Santana","Jorge & Mateus","Henrique & Juliano","Wesley Safadão","Claudia Leitte","Sandy & Junior","Raul Seixas","Titãs","Charlie Brown Jr.","Racionais MC's","Gal Costa","Maria Bethânia","Luísa Sonza"]
 };
 
-/* Banco de perguntas do Duvido (pt-BR). */
+/* Banco de perguntas do Nota (pt-BR). */
 const DUVIDO_PERGUNTAS = [
   { c: "Comida", t: "Se a sua nota fosse uma pizza, qual pizza seria?" },
   { c: "Comida", t: "Você chegou em casa morrendo de fome e só tem isso pra comer: o que é?" },
@@ -2178,7 +2178,7 @@ function impFinish(info) {
   setRoom({ phase: "roundEnd", scores, imp: { ...im, accused: info.accused ?? im.accused, guessWord: info.guess ?? null, early: info.early || null, word: h.word, theme: h.theme, impIds: h.imps, result, delta } });
 }
 
-/* ===================== DUVIDO ===================== */
+/* ===================== NOTA ===================== */
 /* fases: dTurn (sua vez) → dQ1 (pergunta da casa) → dQ2 (pergunta da galera) → dGuess (palpite) → dReveal → próximo; dEnd no fim */
 const duvCur = () => { const r = R(), d = r.duv || {}; return r.order?.[(d.turn || 0) % r.order.length]; };
 function duvStart() {
@@ -2421,7 +2421,7 @@ function soundDirector() {
   const r = R(), SOMx = window.SOM; if (!SOMx) return;
   const gm = r ? r.game : S.pick;
   const theme = S.fatal ? null : !S.code ? (S.pick === "detetive" ? "cidade" : S.pick === "impostor" ? "impostor" : S.pick === "duvido" ? "duvido" : "home") : (r ? (r.game === "detetive" ? "cidade" : r.game === "duvido" ? "duvido" : "impostor") : null);
-  if (theme) { SOMx.music(theme); if (theme === "duvido" && SOMx.current !== "duvido") SOMx.music("home"); } /* o motor ainda não tem trilha do Duvido */
+  if (theme) { SOMx.music(theme); if (theme === "duvido" && SOMx.current !== "duvido") SOMx.music("home"); } /* o motor ainda não tem trilha do Nota */
   void gm;
   SOMx.intensity(r && r.game === "impostor" ? ({ vote: .75, guess: 1, clues: .35 }[r.phase] ?? .15) : 0);
   if (S.err && S.err !== SD.err) sfx("error"); SD.err = S.err;
@@ -2457,7 +2457,7 @@ function soundDirector() {
 }
 /* ---------- convite ---------- */
 const roomLink = () => shareUrl() + "#" + S.code;
-const inviteMsg = () => (R()?.game === "detetive" ? "Bora jogar Cidade Dorme! 🌙" : R()?.game === "duvido" ? "Bora jogar Duvido! 🎲" : "Bora jogar Impostor! 🎭") + " Entra na minha sala: " + S.code + " 👉 " + roomLink();
+const inviteMsg = () => (R()?.game === "detetive" ? "Bora jogar Cidade Dorme! 🌙" : R()?.game === "duvido" ? "Bora jogar Nota! 🎲" : "Bora jogar Impostor! 🎭") + " Entra na minha sala: " + S.code + " 👉 " + roomLink();
 function qrSvg(text) {
   try {
     const q = qrcode(0, "M"); q.addData(text); q.make();
@@ -2488,7 +2488,7 @@ function view() {
   if (!S.code) return homeView();
   if (!R()) return `<div class="panel center"><p class="mut">Entrando na sala…</p>${errLine()}</div>`;
   const r = R();
-  const head = `<div class="top"><button class="chip" data-act="copy" aria-label="Copiar código da sala">Sala <b>${esc(S.code)}</b></button><span class="chip">${r.game === "detetive" ? "Cidade Dorme" : r.game === "duvido" ? "Duvido" : "Impostor"}</span><button class="btn ghost sm" data-act="leave">Sair</button></div>`;
+  const head = `<div class="top"><button class="chip" data-act="copy" aria-label="Copiar código da sala">Sala <b>${esc(S.code)}</b></button><span class="chip">${r.game === "detetive" ? "Cidade Dorme" : r.game === "duvido" ? "Nota" : "Impostor"}</span><button class="btn ghost sm" data-act="leave">Sair</button></div>`;
   const hostGone = r.host && !S.players[r.host] && S.players[uid];
   const take = hostGone ? `<div class="panel"><p>O host saiu da sala.</p>${btn("Assumir o comando", "takeHost", { cls: "ghost" })}</div>` : "";
   let body;
@@ -2522,8 +2522,8 @@ function homeView() {
     [["Sorteio", "Cada um recebe um papel secreto no celular: assassino, detetive, anjo ou civil."], ["Noite", "Olhos fechados. O narrador chama cada papel, que age pelo celular."], ["Dia", "A cidade discute e vota em quem sai. Os civis vencem se acharem os assassinos."]])}
   ${card("impostor", "g-impostor", "🎭 3 a 12 pessoas · 10 temas", "Impostor", "Todo mundo sabe a palavra. Menos um. Ele vai ter que blefar bonito.", party,
     [["A palavra", "Todos recebem a mesma palavra secreta. Menos um: o impostor."], ["As dicas", "Na sua vez, cada um fala uma palavra que lembre a secreta."], ["A votação", "Votem no impostor. Se for pego, ele ainda pode chutar a palavra e vencer."]])}
-  ${card("duvido", "g-duvido", "🎲 3 a 12 pessoas · 2 rodadas", "Duvido", "Cada um tira uma nota de 1 a 10 em segredo. A galera pergunta e tenta adivinhar.",
-    `<div class="people">${[["var(--p1)", "#3a2a1e", "É 7?"], ["var(--p2)", "#e8b04a", "DUVIDO!"], ["var(--p3)", "#6b3b1f", "UNS 3"], ["var(--p4)", "#c9673a", "10?"]].map(([sh, h, w], i) => `<div class="ch">${chr(CH.pessoa(sh, h, w, false, i), "0 -40 160 240")}</div>`).join("")}</div>
+  ${card("duvido", "g-duvido", "🎲 3 a 12 pessoas · 2 rodadas", "Nota", "Cada um tira uma nota de 1 a 10 em segredo. A galera pergunta e tenta adivinhar.",
+    `<div class="people">${[["var(--p1)", "#3a2a1e", "É 7?"], ["var(--p2)", "#e8b04a", "SERÁ 8?"], ["var(--p3)", "#6b3b1f", "UNS 3"], ["var(--p4)", "#c9673a", "10?"]].map(([sh, h, w], i) => `<div class="ch">${chr(CH.pessoa(sh, h, w, false, i), "0 -40 160 240")}</div>`).join("")}</div>
       <div class="dtable" aria-hidden="true"><span class="leg2d" style="left:52px"></span><span class="leg2d" style="right:52px"></span><div class="ttop"></div><span class="dmini" style="left:46px;rotate:-14deg">7</span><span class="dmini" style="right:46px;rotate:12deg">3</span><span class="dqcard">?</span></div>`,
     [["Sorteio", "Só você vê a sua nota de 1 a 10."], ["Duas perguntas", "Uma da casa e uma da galera. Responda no personagem da sua nota."], ["Palpite", "Cada um chuta uma vez. Quem acerta ganha 1 ponto, e você ganha 1 por acerto."]], "scene")}
   ${errLine()}`;
@@ -2605,7 +2605,7 @@ function holofoteTransition(swap) {
 }
 function duvEntry() {
   return `<div id="duvido" class="dv-entry"><button class="backbtn" data-act="unpick">← Jogos</button>
-    <h1 class="dv-title">Duvido<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 Q60 4 120 12 T196 8"/></svg></h1>
+    <h1 class="dv-title">Nota<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 Q60 4 120 12 T196 8"/></svg></h1>
     <div class="dv-note" style="margin-top:12px">Cada um tira uma nota de 1 a 10. Ninguém cola: a turma descobre conversando.</div>
     <div class="dv-sheet">${nameField()}
       <button class="btn" data-act="create" ${S.joining ? "disabled" : ""}>${S.joining ? "Criando…" : "Criar sala"}</button>
@@ -2613,7 +2613,7 @@ function duvEntry() {
       <button class="btn ghost" data-act="join" ${S.joining ? "disabled" : ""}>${S.joining ? "Entrando…" : "Entrar com código"}</button></div>
     ${errLine()}</div>`;
 }
-/* transição Carta da nota: as cartas de 1 a 10 saem do card do Duvido, abrem em leque, são embaralhadas;
+/* transição Carta da nota: as cartas de 1 a 10 saem do card do Nota, abrem em leque, são embaralhadas;
    uma carta virada vem para o meio, gira mostrando o "?" e cresce enquanto a entrada aparece por baixo. */
 function cartaTransition(swap) {
   sfx("cardFlip");
@@ -2940,7 +2940,7 @@ function scoreboard(delta) {
   return `<div class="ix-score"><p class="ix-lab" style="padding-bottom:8px">Placar</p>${ids.map(id => `<div class="${imps.includes(id) ? "isimp" : ""}"><span class="nm">${esc(nameOf(id))}${id === uid ? " <span class='mut small'>(você)</span>" : ""}</span>${delta ? `<span class="ix-pl">+${delta[id] || 0}</span>` : "<span></span>"}<span class="sc">${sc[id] || 0}</span></div>`).join("")}</div>`;
 }
 
-/* ----- telas Duvido (Boletim) ----- */
+/* ----- telas Nota (Boletim) ----- */
 const dvCol = i => PEOPLE_F[i % PEOPLE_F.length];
 const dvStrip = s => s.replace(/<g class="bubble"[\s\S]*?<\/g><\/g>$/, "</g>");
 const dvHead = i => `<svg class="chr crop" viewBox="38 24 84 84" aria-hidden="true">${dvStrip(CH.pessoa(dvCol(i)[0], dvCol(i)[1], "", false, i))}</svg>`;

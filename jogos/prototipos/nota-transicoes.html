@@ -1,11 +1,11 @@
-<title>Transições Duvido</title>
+<title>Transições Nota</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 /* Layout: page chrome (title, option tabs, play/reset) beside a fixed 390x720 phone stage that JS scales to fit.
-   Inside the stage: .dent (neutral Duvido entry, own CSS block) under .home (Divertido), with .fx layer for transition pieces. */
+   Inside the stage: .dent (neutral Nota entry, own CSS block) under .home (Divertido), with .fx layer for transition pieces. */
 :root{
   --ol:#0a0a0a;--sw:3.5px;
   --k-skin:#f2c29b;--k-cheek:#e8907a;--k-eye:#ffffff;--k-pupil:#141414;--k-dark:#262626;--k-stripe:#e9e3d6;--k-mask:#111;
@@ -63,7 +63,7 @@ svg{overflow:visible}
 .screen[data-state="end"] .home{visibility:hidden}
 .screen[data-state="playing"] .home{pointer-events:none}
 
-/* ---------- HOME · Divertido (index.html homeView + new Duvido card) ---------- */
+/* ---------- HOME · Divertido (index.html homeView + new Nota card) ---------- */
 .home{--fink:#141414;--fbg:#ffd23f;--ink:#141414;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;padding:26px 18px 14px;display:flex;flex-direction:column}
 .home .logo{display:flex;flex-wrap:wrap;gap:6px}
 .home .logo span{font:800 42px/1 var(--fd);padding:3px 12px 7px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--paper);animation:wob 3s ease-in-out infinite}
@@ -98,7 +98,7 @@ svg{overflow:visible}
 .home .dots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink)}
 .home .dots i.on{background:var(--ink);width:20px;border-radius:6px}
 
-/* ---------- END · Duvido entry (neutral placeholder: restyle freely, nothing else depends on it) ---------- */
+/* ---------- END · Nota entry (neutral placeholder: restyle freely, nothing else depends on it) ---------- */
 .dent{--du-bg:#f3f1ec;--du-fg:#1d1c1a;--du-mut:#6f6a62;--du-line:#d8d2c7;--du-card:#ffffff;--du-acc:#1d1c1a;
   background:radial-gradient(rgba(29,28,26,.05) 1px,transparent 1.5px) 0 0/14px 14px,var(--du-bg);color:var(--du-fg);font-family:"DM Sans",sans-serif;padding:46px 24px 26px;display:flex;flex-direction:column;gap:12px}
 .dent .du-eyebrow{font:700 12px "Space Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--du-mut)}
@@ -190,12 +190,12 @@ svg.chr{overflow:visible}
 <div class="app">
   <div class="side">
     <p class="eyebrow">Noite de Jogos · protótipo</p>
-    <h1>Entrando no Duvido</h1>
-    <p class="intro">Três transições curtas da tela inicial para a entrada do Duvido. Escolha uma e toque em “Ver transição” ou no card do jogo.</p>
+    <h1>Entrando no Nota</h1>
+    <p class="intro">Três transições curtas da tela inicial para a entrada do Nota. Escolha uma e toque em “Ver transição” ou no card do jogo.</p>
     <div class="tabs" role="group" aria-label="Opção de transição">
       <button class="tab" data-t="mesa" aria-pressed="true">1 · Rodada de mesa</button>
       <button class="tab" data-t="carta" aria-pressed="false">2 · Carta da nota</button>
-      <button class="tab" data-t="duvido" aria-pressed="false">3 · DUVIDO!</button>
+      <button class="tab" data-t="duvido" aria-pressed="false">3 · SERÁ 8?</button>
     </div>
     <p class="desc" id="desc" aria-live="polite"></p>
     <div class="actions"><button class="play" id="play">Ver transição</button><button class="again" id="again">Repetir</button></div>
@@ -204,7 +204,7 @@ svg.chr{overflow:visible}
   <div class="stagecol"><div class="fit"><div class="phone"><div class="screen" id="screen" data-state="home">
     <div class="dent" id="end">
       <p class="du-eyebrow">3 a 12 pessoas · 2 rodadas</p>
-      <h1>Duvido</h1>
+      <h1>Nota</h1>
       <p class="du-line">Cada um tira uma nota de 1 a 10 em segredo. A galera pergunta e tenta adivinhar.</p>
       <div class="du-scale" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i class="q">?</i><i>7</i><i>8</i><i>9</i><i>10</i></div>
       <div class="du-form">
@@ -220,13 +220,13 @@ svg.chr{overflow:visible}
       <div class="logo"><span>Noite</span><span>de</span><span>Jogos</span></div>
       <p class="say">Junta a galera, cada um pega o celular, e bora descobrir quem está mentindo.</p>
       <h2 class="pickt">Escolha o jogo</h2>
-      <div class="gcard g-duvido"><div class="swipe"><div class="spanel" id="dcard" role="button" tabindex="0" aria-label="Jogar Duvido (ver transição)">
-        <span class="pill">🎲 3 a 12 pessoas · 2 rodadas</span><h2>Duvido</h2>
+      <div class="gcard g-duvido"><div class="swipe"><div class="spanel" id="dcard" role="button" tabindex="0" aria-label="Jogar Nota (ver transição)">
+        <span class="pill">🎲 3 a 12 pessoas · 2 rodadas</span><h2>Nota</h2>
         <p>Cada um tira uma nota de 1 a 10 em segredo. A galera pergunta e tenta adivinhar.</p>
         <div class="scene"><div class="people" id="people"></div>
           <div class="dtable" id="dtable"><span class="leg2d" style="left:52px"></span><span class="leg2d" style="right:52px"></span><div class="ttop"></div>
             <span class="dmini" style="left:46px;rotate:-14deg">7</span><span class="dmini" style="right:46px;rotate:12deg">3</span><span class="dqcard" id="dqcard">?</span></div></div>
-        <button class="play" tabindex="-1">Jogar Duvido</button></div></div>
+        <button class="play" tabindex="-1">Jogar Nota</button></div></div>
         <div class="hint"><span>Arraste para a direita para ver como se joga</span><span class="dots" aria-hidden="true"><i></i><i class="on"></i></span></div></div>
     </div>
     <div class="fx" id="fx"></div>
@@ -341,7 +341,7 @@ const $ = s => document.querySelector(s);
 const screen = $("#screen"), home = $("#home"), end = $("#end"), fx = $("#fx");
 const W = 390, H = 720;
 
-const SEATED = [["var(--p1)", "#3a2a1e", "É 7?"], ["var(--p2)", "#e8b04a", "DUVIDO!"], ["var(--p3)", "#6b3b1f", "UNS 3"], ["var(--p4)", "#c9673a", "10?"]];
+const SEATED = [["var(--p1)", "#3a2a1e", "É 7?"], ["var(--p2)", "#e8b04a", "SERÁ 8?"], ["var(--p3)", "#6b3b1f", "UNS 3"], ["var(--p4)", "#c9673a", "10?"]];
 $("#people").innerHTML = SEATED.map(([sh, h, w], i) => `<div class="ch">${chr(CH.pessoa(sh, h, w, false, i), "0 -40 160 240")}</div>`).join("");
 
 function fit() {
@@ -396,7 +396,7 @@ const topPerson = (shirt, hair) => `<svg viewBox="0 0 62 62" aria-hidden="true">
 const T = {
   mesa: {
     name: "Rodada de mesa", dur: "1,5 s",
-    desc: "A mesinha do card sobe girando até o meio da tela, seis jogadores sentam um a um no sentido horário enquanto uma seta dá a volta, e a câmera mergulha no tampo da mesa, que vira a tela do Duvido.",
+    desc: "A mesinha do card sobe girando até o meio da tela, seis jogadores sentam um a um no sentido horário enquanto uma seta dá a volta, e a câmera mergulha no tampo da mesa, que vira a tela do Nota.",
     run() {
       const D = 1500, C = [195, 370], R = 106, ZOOM = 8.8;
       const src = rel($("#dtable .ttop"));
@@ -435,7 +435,7 @@ const T = {
 
   carta: {
     name: "Carta da nota", dur: "1,55 s",
-    desc: "As cartas de 1 a 10 saem do card e abrem em leque, são embaralhadas, uma carta vem virada para o meio, gira mostrando o “?” e cresce até virar a tela do Duvido.",
+    desc: "As cartas de 1 a 10 saem do card e abrem em leque, são embaralhadas, uma carta vem virada para o meio, gira mostrando o “?” e cresce até virar a tela do Nota.",
     run() {
       const D = 1550, C = [195, 340];
       const src = rel($("#dqcard"));
@@ -488,8 +488,8 @@ const T = {
   },
 
   duvido: {
-    name: "DUVIDO!", dur: "1,2 s",
-    desc: "O balão “DUVIDO!” do jogador salta do card para o meio da tela com um soco (tela treme, traços de impacto), dá um segundo tranco e cresce até tomar a tela, já mostrando a entrada do Duvido.",
+    name: "SERÁ 8?", dur: "1,2 s",
+    desc: "O balão “SERÁ 8?” do jogador salta do card para o meio da tela com um soco (tela treme, traços de impacto), dá um segundo tranco e cresce até tomar a tela, já mostrando a entrada do Nota.",
     run() {
       const D = 1200, C = [195, 330];
       const bsrc = rel(document.querySelectorAll("#people .bubble")[1]);
@@ -501,7 +501,7 @@ const T = {
       const burst = el("burstl", `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${lines}</svg>`);
       burst.style.transformOrigin = `${C[0]}px ${C[1]}px`;
       A(burst, [{ opacity: 0, transform: "scale(.6)" }, { opacity: 0, transform: "scale(.6)", offset: .13 }, { opacity: 1, transform: "scale(1)", offset: .2 }, { opacity: 1, transform: "scale(1.05)", offset: .36 }, { opacity: 1, transform: "scale(1.15)", offset: .44 }, { opacity: 0, transform: "scale(1.5)", offset: .58 }, { opacity: 0, offset: 1 }], { duration: D });
-      const b = el("dbub", `<div class="el"></div><svg class="tail" viewBox="0 0 70 56" aria-hidden="true"><path d="M8 0 L0 54 L46 4" style="fill:#fffaf0;stroke:#141414;stroke-width:5;stroke-linejoin:round"/><path d="M12 -6 L44 -6" style="stroke:#fffaf0;stroke-width:9"/></svg><b>DUVIDO!</b>`);
+      const b = el("dbub", `<div class="el"></div><svg class="tail" viewBox="0 0 70 56" aria-hidden="true"><path d="M8 0 L0 54 L46 4" style="fill:#fffaf0;stroke:#141414;stroke-width:5;stroke-linejoin:round"/><path d="M12 -6 L44 -6" style="stroke:#fffaf0;stroke-width:9"/></svg><b>SERÁ 8?</b>`);
       const word = b.querySelector("b");
       const s0 = bsrc.w / 300, SE = 6.2, g = .5;
       const p = (x, y, s, r = 0, sy = s) => `${at(x, y)} rotate(${r}deg) scale(${s},${sy})`;

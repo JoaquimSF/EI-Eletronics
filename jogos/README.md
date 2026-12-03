@@ -1,12 +1,12 @@
 # Noite de Jogos
 
-Jogos de festa para jogar com os amigos, cada um no seu celular: **Cidade Dorme** e **Impostor**.
+Jogos de festa para jogar com os amigos, cada um no seu celular: **Cidade Dorme**, **Impostor** e **Nota**.
 
 ## Estrutura
 
 | Arquivo | Para que serve |
 |---|---|
-| `index.html` | O jogo completo (tela inicial, Cidade Dorme e Impostor). Roda no claude.ai e em qualquer site. |
+| `index.html` | O jogo completo (tela inicial, Cidade Dorme, Impostor e Nota). Roda no claude.ai e em qualquer site. |
 | `build-site.sh` | Gera `site/index.html`, a versão para hospedar (Netlify). Rode depois de mudar o `index.html`. |
 | `site/` | Pasta que vai para "Noite de jogos" e para o Netlify: `index.html`, `manifest.webmanifest`, `sw.js` e `icons/`. |
 | `pwa/` | Arquivos do app instalável (manifesto, abertura rápida e ícones). O `build-site.sh` copia para `site/`. |
@@ -18,6 +18,7 @@ Jogos de festa para jogar com os amigos, cada um no seu celular: **Cidade Dorme*
 - **Tela inicial:** estilo "Divertido" (amarelo, bordas grossas, cartas que viram ao arrastar).
 - **Cidade Dorme:** "Quadro do caso" (mural de cortiça, polaroids, fichas). Entra com a transição da pasta confidencial.
 - **Impostor:** "Silhuetas" (preto, silhuetas, "?" coral). Entra com a transição do holofote.
+- **Nota:** "Boletim" (caderno quadriculado, caneta vermelha, post-its). Entra com a transição Carta da nota. Perguntas da casa em `prototipos/nota-perguntas.md`. No código o jogo ainda se chama `duvido` (nome interno, invisível para o jogador).
 
 ## Publicar uma atualização
 

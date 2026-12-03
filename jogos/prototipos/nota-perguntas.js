@@ -1,4 +1,4 @@
-/* Banco de perguntas do Duvido (pt-BR). */
+/* Banco de perguntas do Nota (pt-BR). */
 const DUVIDO_PERGUNTAS = [
   { c: "Comida", t: "Se a sua nota fosse uma pizza, qual pizza seria?" },
   { c: "Comida", t: "Você chegou em casa morrendo de fome e só tem isso pra comer: o que é?" },

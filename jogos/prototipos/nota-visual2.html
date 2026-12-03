@@ -1,10 +1,10 @@
-<title>Identidade Duvido 2</title>
+<title>Identidade Nota 2</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@600;700&family=Chivo:wght@600;700;800;900&family=Shrikhand&family=Karla:wght@500;600;700;800&family=Rubik+Mono+One&family=Outfit:wght@500;600;700;800&family=Bowlby+One&family=Work+Sans:wght@500;600;700&display=swap">
 <style>
-/* Quatro identidades para o Duvido (variação 2: um palpite por vez). Cada opção tem seus tokens no escopo da classe (.oA, .oB, .oC);
+/* Quatro identidades para o Nota (variação 2: um palpite por vez). Cada opção tem seus tokens no escopo da classe (.oA, .oB, .oC);
    a mesa (assentos em círculo, marcador de vez que anda no sentido horário) é a mesma estrutura nas três. */
 :root{
   --ol:#0a0a0a;--sw:3.5px;
@@ -661,7 +661,7 @@ const TOAST = ["#fffaf0", "#fbefd5", "#f6dfb0", "#efc98a", "#e6b067", "#d9954a",
 
 const OPT = {
   1: {
-    entry: () => `<h3 class="k1-title">Duvido<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 Q60 4 120 12 T196 8"/></svg></h3>
+    entry: () => `<h3 class="k1-title">Nota<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 Q60 4 120 12 T196 8"/></svg></h3>
       <div class="k1-note" style="margin-top:22px">Cada um tira uma nota de 1 a 10. Ninguém cola: a turma descobre conversando.</div>
       <div class="k1-sheet mt-auto"><label class="k1-lab" for="k1-n">Seu nome</label><input id="k1-n" class="k1-in" placeholder="Duda" autocomplete="off">
       <button class="k1-btn">Criar sala</button><p class="k1-or">ou</p>
@@ -699,7 +699,7 @@ const OPT = {
       <button class="k1-btn">Jogar de novo</button>`
   },
   2: {
-    entry: () => `<h3 class="k2-title">Duvido</h3><p class="k2-sub">Uma nota secreta por vez. A roda descobre no papo, em volta do fogo.</p>
+    entry: () => `<h3 class="k2-title">Nota</h3><p class="k2-sub">Uma nota secreta por vez. A roda descobre no papo, em volta do fogo.</p>
       <div style="display:flex;justify-content:center;margin:8px 0 0"><div class="fire" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div></div>
       <div class="k2-panel mt-auto"><label class="k2-lab" for="k2-n">Seu nome</label><input id="k2-n" class="k2-in" placeholder="Duda" autocomplete="off">
       <button class="k2-btn">Criar sala</button><p class="k2-or">ou</p>
@@ -736,7 +736,7 @@ const OPT = {
     podium: () => `<p class="k2-h">Fim do luau</p>${podium("UHUL!", "", "")}${scList()}<button class="k2-btn">Mais uma roda</button>`
   },
   3: {
-    entry: () => `<div class="k3-sleeve" aria-hidden="true"><span class="stk">Lado A · 33 rpm</span><h3>Duvido</h3></div>
+    entry: () => `<div class="k3-sleeve" aria-hidden="true"><span class="stk">Lado A · 33 rpm</span><h3>Nota</h3></div>
       <p class="k3-sub">Uma nota secreta por faixa. A turma descobre no papo.</p>
       <div class="k3-panel mt-auto"><label class="k3-lab" for="k3-n">Seu nome</label><input id="k3-n" class="k3-in" placeholder="Duda" autocomplete="off">
       <button class="k3-btn">Criar sala</button><p class="k3-or">ou</p>
@@ -769,7 +769,7 @@ const OPT = {
     podium: () => `<p class="k3-h">Paradas da <em>noite</em></p>${podium("HIT!", "", "")}${scList(i => `<span class="s" style="--c:${["#e9c46a", "#c9d6e8", "#d08a52", "#9fd8cb", "#9fd8cb"][i]}"></span>`)}<button class="k3-btn">Tocar de novo</button>`
   },
   4: {
-    entry: () => `<div class="k4-pool"><div class="caustic"></div><h3 class="k4-title" aria-label="Duvido">${[..."Duvido"].map(c => `<span>${c}</span>`).join("")}</h3>
+    entry: () => `<div class="k4-pool"><div class="caustic"></div><h3 class="k4-title" aria-label="Nota">${[..."Nota"].map(c => `<span>${c}</span>`).join("")}</h3>
       <div class="k4-floats" aria-hidden="true">${["#ff6b3d", "#7ed957", "#ff5fa2", "#1c6fb7", "#14b8a6"].map((c, i) => `<i class="ring" style="--c:${c};animation-delay:${-i * .5}s"></i>`).join("")}</div></div>
       <p class="k4-sub">Uma nota secreta de 1 a 10 por vez. Os outros mergulham nas perguntas.</p>
       <div class="k4-panel mt-auto"><label class="k4-lab" for="k4-n">Seu nome</label><input id="k4-n" class="k4-in" placeholder="Duda" autocomplete="off">

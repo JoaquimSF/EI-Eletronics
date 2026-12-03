@@ -1,10 +1,10 @@
-<title>Identidade Duvido</title>
+<title>Identidade Nota</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&family=Cabin+Sketch:wght@400;700&family=Archivo:wght@500;700;900&family=Alfa+Slab+One&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=DM+Serif+Display&family=Baloo+2:wght@500;700;800&family=Patrick+Hand&display=swap">
 <style>
-/* Três identidades para o Duvido. Cada opção tem seus tokens no escopo da classe (.oA, .oB, .oC);
+/* Três identidades para o Nota. Cada opção tem seus tokens no escopo da classe (.oA, .oB, .oC);
    a mesa (assentos em círculo, marcador de vez que anda no sentido horário) é a mesma estrutura nas três. */
 :root{
   --ol:#0a0a0a;--sw:3.5px;
@@ -547,7 +547,7 @@ const SCORES = [["Duda", 6], ["Ana", 5], ["Edu", 4], ["Bia", 3], ["Caio", 2]];
 const Q1 = "Se a sua nota fosse uma pizza, qual pizza seria?";
 const B = {
   A: {
-    entry: `<div class="a-signbox"><p style="margin:0 0 2px;color:#9fd0ff;font-size:12px;letter-spacing:.2em">ABERTO ATÉ A ÚLTIMA RODADA</p><div class="a-neon">Duvido</div><p>Cada um tira uma nota secreta. Os outros descobrem no papo.</p></div>
+    entry: `<div class="a-signbox"><p style="margin:0 0 2px;color:#9fd0ff;font-size:12px;letter-spacing:.2em">ABERTO ATÉ A ÚLTIMA RODADA</p><div class="a-neon">Nota</div><p>Cada um tira uma nota secreta. Os outros descobrem no papo.</p></div>
       <div class="a-caps" aria-hidden="true">${[3, 7, 1, 10, 5].map((n, i) => `<span class="cap" style="animation-delay:${-i * .4}s">${n}</span>`).join("")}</div>
       <div class="a-mat mt-auto"><label class="a-lab" for="a-nome">Seu nome</label><input id="a-nome" class="a-in" placeholder="Ex.: Duda" autocomplete="off">
       <button class="a-btn">Criar sala</button><div class="a-or">ou</div>
@@ -584,7 +584,7 @@ const B = {
   },
   B: {
     entry: `<div class="b-fan" aria-hidden="true">${[["A", "♠", ""], ["7", "♥", "red"], ["3", "♣", ""], ["10", "♦", "red"]].map(([v, s, c]) => `<div class="card ${c}"><span class="ix tl">${v}<small>${s}</small></span><span class="mid">${s}</span></div>`).join("")}</div>
-      <h3 class="b-title">Duvido</h3><p class="b-sub">Cada um recebe uma nota secreta de 1 a 10. A mesa tenta adivinhar pelo papo.</p>
+      <h3 class="b-title">Nota</h3><p class="b-sub">Cada um recebe uma nota secreta de 1 a 10. A mesa tenta adivinhar pelo papo.</p>
       <div class="b-panel mt-auto"><label class="b-lab" for="b-nome">Seu nome</label><input id="b-nome" class="b-in" placeholder="Ex.: Duda" autocomplete="off">
       <button class="b-btn">Criar sala</button><p class="b-or">ou</p>
       <label class="b-lab" for="b-cod">Código da sala</label><input id="b-cod" class="b-in b-code" placeholder="KQ7M" maxlength="4" autocomplete="off">
@@ -618,7 +618,7 @@ const B = {
       <button class="b-btn">Nova partida</button>`
   },
   C: {
-    entry: `<div class="c-napkin" style="transform:rotate(1deg);margin-top:6px"><h3 class="c-title" aria-label="Duvido">${[..."Duvido"].map(c => `<span>${c}</span>`).join("")}</h3>
+    entry: `<div class="c-napkin" style="transform:rotate(1deg);margin-top:6px"><h3 class="c-title" aria-label="Nota">${[..."Nota"].map(c => `<span>${c}</span>`).join("")}</h3>
       <p class="c-sub">Cada um ganha uma nota secreta. A família descobre conversando.</p></div>
       <div class="c-plate" aria-hidden="true">${bodySvg(3)}</div>
       <div class="c-napkin mt-auto"><label class="c-lab" for="c-nome">Seu nome</label><input id="c-nome" class="c-in" placeholder="Ex.: Duda" autocomplete="off">
