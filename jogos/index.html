@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Figtree:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Special+Elite&family=Kalam:wght@400;700&family=Permanent+Marker&family=Caveat:wght@600;700&family=Chivo:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Figtree:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Special+Elite&family=Kalam:wght@400;700&family=Permanent+Marker&family=Caveat:wght@600;700&family=Chivo:wght@600;700;800;900&family=Bagel+Fat+One&family=Outfit:wght@500;600;700;800&display=swap">
 <style>
 /* Layout: one narrow phone column; each phase is a single stacked screen, the action always at the bottom of the flow. */
 :root{
@@ -546,6 +546,199 @@ html[data-theme="duv"] .card.show .back{display:flex}
 .dv-card .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dv-card .v{font:400 26px/1 "Permanent Marker",cursive;color:var(--dv-pen);text-align:right}
 .dv-card .s{font:800 10px/1 "Chivo",sans-serif;letter-spacing:.12em;color:var(--dv-blue);border:2px solid var(--dv-blue);padding:4px 5px;border-radius:3px;transform:rotate(-6deg)}
+
+/* ---------- Stop · card da home (Divertido) ---------- */
+.g-stop .spanel{background:#7b5cd6;color:#fff}
+.g-stop .how{background:#6448bd;color:#fff}
+.g-stop .how li::before{background:var(--paper)}
+.g-stop .sscene{position:relative;height:176px;margin-top:auto}
+.g-stop .sscene>*{position:absolute}
+.g-stop .sscene svg{display:block;width:100%;height:auto}
+.g-stop .sscene .watch{left:50%;top:4px;width:132px;margin-left:-66px}
+.g-stop .sscene .sign{left:6px;bottom:0;width:78px}
+.g-stop .sscene .yell{right:-4px;bottom:-6px;width:96px}
+.g-stop .walk,.g-stop .leg,.g-stop .arm{animation:none}
+.g-stop .wl{font:800 54px "Bricolage Grotesque",sans-serif;fill:#141414}
+.g-stop .hand1{transform-origin:66px 98px;animation:sphand 4s steps(16) infinite}
+@keyframes sphand{to{transform:rotate(360deg)}}
+.g-stop .signsw{animation:spsway 2.6s ease-in-out infinite}
+@keyframes spsway{50%{transform:rotate(-5deg)}}
+
+/* ---------- transição Placa STOP (home → Stop) ---------- */
+.placafx{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.placafx>*{position:absolute;left:0;top:0}
+.placafx .shade{width:100%;height:100%;background:#000;opacity:0}
+.placafx .bigsign{width:300px;height:720px;will-change:transform}
+.placafx .bigsign svg{width:100%;height:100%;display:block;overflow:visible}
+.placafx .dust{width:30px;height:30px;border-radius:50%;background:#fffaf0;border:3px solid #141414;opacity:0}
+.placafx .comic{font:800 46px/1 "Bricolage Grotesque",sans-serif;color:#ffd23f;-webkit-text-stroke:3px #141414;paint-order:stroke fill;white-space:nowrap;opacity:0}
+.placafx .cover{width:100%;height:100%;background:#f2efe8;opacity:0}
+
+/* ---------- Stop · Gelatina (bala de goma) ----------
+   Fundo pêssego, botões gordinhos com volume que amassam no toque; cereja, menta, mirtilo e laranja. */
+:root{--sp-bg:#ffe8e0;--sp-cherry:#ff3b6b;--sp-mint:#2fd6a3;--sp-blue:#3a6bff;--sp-orange:#ff8a1f;--sp-ink:#3a1020;--sp-cream:#fff7f3;--sp-mute:#a0566d;
+  --sp-jel:inset 0 -6px 0 rgba(0,0,0,.16),inset 0 5px 0 rgba(255,255,255,.42),0 8px 0 -2px rgba(58,16,32,.18)}
+html[data-theme="stop"]{--bg:#ffe8e0;--surf:#fff7f3;--surf2:#ffffff;--line:#f2cdd6;--fg:#3a1020;--ink:#3a1020;--mut:#8f4a5f;--acc:#ff3b6b;--lamp:#ff3b6b;--red:#ff3b6b;--sky:#3a6bff;--fd:"Bagel Fat One",system-ui,sans-serif;--fb:"Outfit",system-ui,sans-serif;color-scheme:light;
+  --mix-bg:#fff7f3;--mix-fg:#3a1020;--mix-acc:#ff3b6b;--mix-line:#f2cdd6;--mix-font:"Outfit",system-ui,sans-serif}
+html[data-theme="stop"],html[data-theme="stop"] body{background:radial-gradient(circle at 8% 6%,rgba(47,214,163,.22) 0 70px,transparent 71px) fixed,radial-gradient(circle at 96% 32%,rgba(255,138,31,.16) 0 90px,transparent 91px) fixed,var(--sp-bg);color:var(--sp-ink)}
+html[data-theme="stop"] h1,html[data-theme="stop"] h2,html[data-theme="stop"] h3{font-family:"Bagel Fat One",sans-serif;font-weight:400;letter-spacing:0}
+html[data-theme="stop"] .eyebrow{font-family:"Outfit",sans-serif;font-weight:700;letter-spacing:.1em;color:var(--sp-mute)}
+html[data-theme="stop"] .mut{color:#8f4a5f}
+html[data-theme="stop"] .btn{background:var(--sp-cherry);color:#fff;border-radius:22px;font-family:"Bagel Fat One",sans-serif;font-weight:400;font-size:1.15rem;min-height:56px;box-shadow:var(--sp-jel);transition:transform .15s cubic-bezier(.3,1.8,.5,1)}
+html[data-theme="stop"] .btn:hover{transform:scale(1.03,.97)}
+html[data-theme="stop"] .btn:active{transform:scale(1.08,.86)}
+html[data-theme="stop"] .btn.ghost{background:#fff;color:var(--sp-ink);box-shadow:inset 0 -5px 0 rgba(0,0,0,.08),0 6px 0 -2px rgba(58,16,32,.12)}
+html[data-theme="stop"] .btn.mint{background:var(--sp-mint);color:var(--sp-ink)}
+html[data-theme="stop"] .btn.blue{background:var(--sp-blue)}
+html[data-theme="stop"] .btn.sm{min-height:44px;font-size:.95rem;border-radius:16px}
+html[data-theme="stop"] .btn.wa{background:#25d366;color:#05331b}
+html[data-theme="stop"] .panel{background:var(--sp-cream);border:0;border-radius:28px;box-shadow:0 10px 0 -2px rgba(58,16,32,.1)}
+html[data-theme="stop"] .chip{background:var(--sp-cream);border:0;border-radius:99px;color:var(--sp-ink);font-family:"Outfit",sans-serif}
+html[data-theme="stop"] .codebig{font-family:"Bagel Fat One",sans-serif;font-weight:400;color:var(--sp-cherry);letter-spacing:.14em;font-size:2.8rem}
+html[data-theme="stop"] .pl{background:#fff;border-radius:18px}
+html[data-theme="stop"] .list{gap:6px}
+html[data-theme="stop"] .avatar{background:var(--sp-mint);color:var(--sp-ink);box-shadow:inset 0 -3px 0 rgba(0,0,0,.14),inset 0 2px 0 rgba(255,255,255,.45)}
+html[data-theme="stop"] .hostbar{border-top:2px dashed #f2cdd6}
+html[data-theme="stop"] .err{color:var(--sp-cherry)}
+html[data-theme="stop"] .toast{background:var(--sp-ink);color:#fff;border-radius:18px}
+html[data-theme="stop"] input[type=text]{background:#fff;border:0;border-radius:20px;color:var(--sp-ink);font:700 18px "Outfit",sans-serif;box-shadow:inset 0 3px 0 rgba(58,16,32,.1)}
+html[data-theme="stop"] input[type=text]:focus{outline:none;box-shadow:inset 0 3px 0 rgba(58,16,32,.1),0 0 0 4px rgba(58,107,255,.3)}
+@keyframes spwob{0%,100%{transform:scale(1,1)}20%{transform:scale(1.06,.94)}40%{transform:scale(.96,1.05)}60%{transform:scale(1.02,.98)}}
+/* entrada */
+.sp-entry{display:flex;flex-direction:column;gap:14px}
+.sp-entry .backbtn{align-self:flex-start;margin:0;background:#fff;color:var(--sp-ink);border-radius:99px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08);font-family:"Outfit",sans-serif}
+.sp-title{font:400 clamp(92px,30vw,124px)/1 "Bagel Fat One",sans-serif;color:var(--sp-cherry);text-align:center;margin-top:6px;text-shadow:0 6px 0 #c41e4c,0 14px 20px rgba(196,30,76,.3);animation:spwob 2.6s ease-in-out infinite}
+.sp-lead{font:600 17px/1.35 "Outfit",sans-serif;text-align:center}
+.sp-form{background:var(--sp-cream);border-radius:28px;padding:16px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 0 -2px rgba(58,16,32,.12)}
+.sp-form .field label{font:700 12px/1 "Outfit",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sp-mute)}
+html[data-theme="stop"] .sp-form input.code{text-align:center;letter-spacing:.3em;text-transform:uppercase}
+.sp-or{text-align:center;font:400 18px/1 "Bagel Fat One",sans-serif;color:#c07a8e}
+/* telas da partida */
+.sp-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sp-chip{font:700 12px/1 "Outfit",sans-serif;padding:8px 12px;border-radius:99px;background:var(--sp-cream)}
+.sp-h{font:400 clamp(28px,8.5vw,36px)/1.05 "Bagel Fat One",sans-serif;text-wrap:balance}
+.sp-h em{font-style:normal;color:var(--sp-cherry)}
+.sp-say{font:600 15px/1.4 "Outfit",sans-serif;color:#6e3446}
+.sp-say b{color:var(--sp-ink)}
+.sp-lab{display:block;font:700 12px/1 "Outfit",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sp-mute);margin:10px 0 6px}
+.sp-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.sp-seg button{min-height:46px;border:0;border-radius:16px;background:#fff;font:700 15px "Outfit",sans-serif;color:var(--sp-ink);box-shadow:inset 0 -4px 0 rgba(0,0,0,.08);transition:transform .15s cubic-bezier(.3,1.8,.5,1)}
+.sp-seg button.on{background:var(--sp-blue);color:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.35)}
+.sp-seg button:not(:disabled):active{transform:scale(1.08,.88)}
+.sp-seg button:disabled{cursor:default}
+.sp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sp-chips .c{display:inline-flex;align-items:stretch;border-radius:99px;background:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08);transition:transform .15s cubic-bezier(.3,1.8,.5,1)}
+.sp-chips .c.on{background:var(--sp-mint);box-shadow:inset 0 -4px 0 rgba(0,0,0,.14),inset 0 3px 0 rgba(255,255,255,.45)}
+.sp-chips .c:active{transform:scale(1.08,.9)}
+.sp-chips button{min-height:40px;padding:0 12px;border:0;background:transparent;color:var(--sp-ink);font:700 14px "Outfit",sans-serif}
+.sp-chips .x{padding:0 10px 0 4px;font-weight:900;color:#a8213f}
+.sp-add{display:flex;gap:6px;margin-top:8px}
+html[data-theme="stop"] .sp-add input[type=text]{flex:1;min-height:46px;padding:0 14px;font-size:16px}
+.sp-add button{min-width:52px;min-height:46px;border:0;border-radius:16px;background:var(--sp-cherry);color:#fff;font:400 24px "Bagel Fat One",sans-serif;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.sp-letters{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+.sp-letters button{height:36px;min-width:0;padding:0;border:0;border-radius:12px;background:var(--sp-orange);color:#fff;font:400 15px "Bagel Fat One",sans-serif;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.4)}
+.sp-letters button.off{background:#f6dbe2;color:#c48a99;box-shadow:none;text-decoration:line-through}
+.sp-used{display:flex;flex-wrap:wrap;gap:6px}
+.sp-used i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;font:400 14px/1 "Bagel Fat One",sans-serif;font-style:normal;color:#d5a3b0;text-decoration:line-through}
+.sp-used i.now{background:var(--sp-cherry);color:#fff;text-decoration:none}
+.sp-draw{width:100%;min-height:150px;border:0;border-radius:40px;background:var(--sp-blue);color:#fff;font:400 44px/1 "Bagel Fat One",sans-serif;box-shadow:inset 0 -12px 0 rgba(0,0,0,.18),inset 0 10px 0 rgba(255,255,255,.35),0 14px 0 -4px rgba(58,16,32,.2);transition:transform .2s cubic-bezier(.3,1.8,.5,1);animation:spwob 2.6s ease-in-out infinite}
+.sp-draw:hover{transform:scale(1.03,.97)}
+.sp-draw:active{transform:scale(1.12,.82);transition-duration:.08s}
+.sp-wait{font:400 32px/1.05 "Bagel Fat One",sans-serif;color:#d8a2b0;text-align:center}
+.sp-top{display:flex;gap:12px;align-items:center}
+.sp-letter{display:grid;place-items:center;width:92px;height:92px;flex:none;border-radius:44% 56% 52% 48%/50% 44% 56% 50%;background:var(--sp-cherry);color:#fff;font:400 58px/1 "Bagel Fat One",sans-serif;box-shadow:inset 0 -7px 0 rgba(0,0,0,.18),inset 0 6px 0 rgba(255,255,255,.4);animation:spwob 2.4s ease-in-out infinite}
+.sp-timer{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:var(--sp-cream);border-radius:28px;padding:8px 14px}
+.sp-timer .ring{position:relative;width:70px;height:70px;flex:none;border-radius:50%;background:conic-gradient(var(--sp-mint) calc(var(--p,100) * 1%),#f6d6de 0);animation:spwob 1.8s ease-in-out infinite}
+.sp-timer .ring::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--sp-cream);box-shadow:inset 0 3px 0 rgba(58,16,32,.08)}
+.sp-timer small{display:block;font:700 11px/1 "Outfit",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sp-mute)}
+.sp-timer .t{display:block;font:400 46px/1 "Bagel Fat One",sans-serif;font-variant-numeric:tabular-nums}
+.sp-timer.alarm{background:var(--sp-cherry);color:#fff;animation:spshiver .3s ease-in-out infinite}
+.sp-timer.alarm small{color:#ffe1e8}
+.sp-timer.alarm .ring{background:conic-gradient(#fff calc(var(--p,100) * 1%),rgba(255,255,255,.3) 0);animation-duration:.5s}
+.sp-timer.alarm .ring::after{background:var(--sp-cherry);box-shadow:none}
+@keyframes spshiver{50%{transform:scale(1.03,.97)}}
+html[data-theme="stop"] body.sp-alarm{animation:spflash 1s steps(1) infinite}
+@keyframes spflash{50%{background-color:#ffd2db}}
+.sp-banner{background:var(--sp-ink);color:#fff;border-radius:24px;padding:12px 16px;font:400 28px/1.05 "Bagel Fat One",sans-serif;animation:sppop .5s cubic-bezier(.3,1.8,.5,1) both}
+.sp-banner small{display:block;font:600 13px/1.3 "Outfit",sans-serif;margin-top:4px;color:#f4c6d2}
+@keyframes sppop{from{transform:scale(.4,1.4);opacity:0}}
+.sp-cats{display:flex;flex-direction:column;gap:7px}
+.sp-cat{display:grid;grid-template-columns:30px minmax(66px,auto) 1fr;align-items:center;gap:8px}
+.sp-cat .ln{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c,#ccc);color:#fff;font:400 13px "Bagel Fat One",sans-serif;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.4)}
+.sp-cat:nth-child(5n+1){--c:var(--sp-cherry)}.sp-cat:nth-child(5n+2){--c:var(--sp-mint)}.sp-cat:nth-child(5n+3){--c:var(--sp-blue)}.sp-cat:nth-child(5n+4){--c:var(--sp-orange)}.sp-cat:nth-child(5n){--c:#e05cb0}
+.sp-cat .nm{font:700 14px/1.1 "Outfit",sans-serif;overflow-wrap:anywhere}
+html[data-theme="stop"] .sp-cat input[type=text]{min-height:44px;min-width:0;width:100%;padding:0 14px;border-radius:16px;font-size:18px}
+html[data-theme="stop"] .sp-cat input[type=text]::placeholder{color:#d5a3b0}
+html[data-theme="stop"] .sp-cat input[type=text]:disabled{background:#fbeef1;color:#7a4a58}
+.sp-cat.done input[type=text]{box-shadow:inset 0 3px 0 rgba(58,16,32,.08),0 0 0 2px var(--c)!important}
+.sp-paperlist{display:flex;flex-wrap:wrap;gap:6px}
+.sp-paperlist span{background:#fff;border-radius:99px;padding:8px 12px;font:700 15px "Outfit",sans-serif;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.sp-stopwrap{display:flex;justify-content:center;padding:8px 0 6px}
+.sp-stop{width:180px;height:156px;border:0;border-radius:46% 54% 50% 50%/56% 52% 48% 44%;background:var(--sp-cherry);color:#fff;font:400 46px/1 "Bagel Fat One",sans-serif;box-shadow:inset 0 -14px 0 rgba(0,0,0,.2),inset 0 12px 0 rgba(255,255,255,.4),0 16px 0 -4px rgba(58,16,32,.22);transition:transform .2s cubic-bezier(.3,1.8,.5,1);animation:spwob 2.6s ease-in-out infinite}
+.sp-stop:hover{transform:scale(1.04,.96)}
+.sp-stop:active{transform:scale(1.32,.58);transition-duration:.08s}
+.sp-stop:disabled{background:#f1c9d3;color:#fff;box-shadow:inset 0 -8px 0 rgba(0,0,0,.08);animation:none;cursor:default;transform:scale(1.15,.7)}
+.sp-stop.pulse{animation:spwob .6s ease-in-out infinite}
+/* sorteio: a bala com a letra cai por cima e balança */
+.sp-land{position:fixed;inset:0;z-index:55;background:var(--sp-bg);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:24px;overflow:hidden;animation:spfade .35s ease 1.4s forwards}
+@keyframes spfade{to{opacity:0;visibility:hidden}}
+.sp-land .stage{position:relative;width:250px;height:250px}
+.sp-land .reel{position:absolute;left:25px;top:25px;width:200px;height:200px;border-radius:60px;overflow:hidden;background:var(--sp-blue);box-shadow:inset 0 -12px 0 rgba(0,0,0,.18),inset 0 10px 0 rgba(255,255,255,.35),0 14px 0 -4px rgba(58,16,32,.2);animation:spgone .01s linear .6s forwards}
+.sp-land .reel div{display:flex;flex-direction:column;animation:spreel .35s linear infinite}
+.sp-land .reel b{height:200px;display:grid;place-items:center;font:400 130px/1 "Bagel Fat One",sans-serif;color:#fff}
+@keyframes spreel{to{transform:translateY(-50%)}}
+@keyframes spgone{to{opacity:0;transform:scale(.3)}}
+.sp-land .big{position:absolute;inset:0;display:grid;opacity:0;place-items:center;border-radius:44% 56% 52% 48%/50% 44% 56% 50%;background:var(--sp-cherry);color:#fff;font:400 170px/1 "Bagel Fat One",sans-serif;box-shadow:inset 0 -16px 0 rgba(0,0,0,.18),inset 0 14px 0 rgba(255,255,255,.4),0 18px 0 -6px rgba(58,16,32,.2);animation:spshow .01s linear .6s forwards,spdrop .9s cubic-bezier(.3,1.5,.5,1) .6s both}
+@keyframes spshow{to{opacity:1}}
+@keyframes spdrop{0%{transform:translateY(-140%) scale(.6,1.3)}55%{transform:translateY(0) scale(1.25,.75)}75%{transform:scale(.9,1.1)}100%{transform:none}}
+.sp-land p{font:400 44px/1 "Bagel Fat One",sans-serif;color:var(--sp-blue);opacity:0;animation:sppop2 .5s cubic-bezier(.3,1.8,.5,1) 1s forwards}
+@keyframes sppop2{from{transform:scale(.2,1.6);opacity:0}to{transform:none;opacity:1}}
+/* correção */
+.sp-nav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.sp-nav button{min-width:56px;min-height:48px;border:0;border-radius:16px;background:var(--sp-blue);color:#fff;font:400 22px "Bagel Fat One",sans-serif;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.35);transition:transform .15s cubic-bezier(.3,1.8,.5,1)}
+.sp-nav button:active{transform:scale(1.1,.85)}
+.sp-nav button:disabled{background:#f1d9df;color:#c79aa6;box-shadow:none}
+.sp-nav span{text-align:center;font:700 13px/1 "Outfit",sans-serif;color:var(--sp-mute)}
+.sp-corr{display:flex;flex-direction:column;gap:8px}
+.sp-ans{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;background:#fff;border-radius:20px;padding:8px 8px 8px 12px}
+.sp-ans .w{display:flex;flex-direction:column;min-width:0}
+.sp-ans .w b{font:800 18px/1.1 "Outfit",sans-serif;overflow-wrap:anywhere}
+.sp-ans .w small{font:600 12px/1.3 "Outfit",sans-serif;color:var(--sp-mute)}
+.sp-ans .pts{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--sp-mint);font:400 18px "Bagel Fat One",sans-serif;box-shadow:inset 0 -4px 0 rgba(0,0,0,.16),inset 0 3px 0 rgba(255,255,255,.45)}
+.sp-ans .pts.p5{background:var(--sp-orange);color:#fff}
+.sp-ans .pts.p0{background:#f1d9df;color:#b98a96;box-shadow:none}
+.sp-ans .veto{min-height:44px;padding:0 10px;border:0;border-radius:14px;background:#ffe2ea;color:#c21c46;font:700 12px "Outfit",sans-serif;white-space:nowrap;transition:transform .15s cubic-bezier(.3,1.8,.5,1)}
+.sp-ans .veto:active{transform:scale(1.1,.85)}
+.sp-ans .veto.on{background:var(--sp-cherry);color:#fff}
+.sp-ans.x{background:#fbe9ee}
+.sp-ans.x .w b{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--sp-cherry)}
+.sp-ans.empty .w b{color:#d5a3b0}
+.sp-grp{background:#ffd3c2;border-radius:24px;padding:10px 8px 8px;display:flex;flex-direction:column;gap:6px}
+.sp-grp>small{font:700 11px/1 "Outfit",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sp-mute);padding-left:6px}
+/* papel */
+.sp-step{display:grid;grid-template-columns:58px 1fr 58px;align-items:center;gap:10px}
+.sp-step button{min-height:58px;border:0;border-radius:20px;background:var(--sp-blue);color:#fff;font:400 30px "Bagel Fat One",sans-serif;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 5px 0 rgba(255,255,255,.35);transition:transform .15s cubic-bezier(.3,1.8,.5,1)}
+.sp-step button:active{transform:scale(1.1,.85)}
+html[data-theme="stop"] .sp-step input{width:100%;min-width:0;min-height:96px;border:0;border-radius:28px;background:#fff;text-align:center;font:400 64px/1 "Bagel Fat One",sans-serif;color:var(--sp-cherry);box-shadow:inset 0 4px 0 rgba(58,16,32,.08);outline:none}
+.sp-quick{display:flex;gap:6px;justify-content:center}
+.sp-quick button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--sp-mint);color:var(--sp-ink);font:700 15px "Outfit",sans-serif;box-shadow:inset 0 -3px 0 rgba(0,0,0,.14);transition:transform .15s cubic-bezier(.3,1.8,.5,1)}
+.sp-quick button:active{transform:scale(1.1,.85)}
+/* placar */
+.sp-tbl{display:flex;flex-direction:column;background:var(--sp-cream);border-radius:24px;padding:4px 10px}
+.sp-tbl .tr{display:grid;grid-template-columns:30px 1fr 56px 56px;align-items:center;gap:8px;padding:9px 2px;border-top:2px dashed #f2cdd6;font:700 16px "Outfit",sans-serif}
+.sp-tbl .tr:first-child{border-top:0}
+.sp-tbl .tr .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-tbl .th{font:700 11px "Outfit",sans-serif;color:var(--sp-mute)}
+.sp-tbl .rk{font:400 18px "Bagel Fat One",sans-serif;color:var(--sp-cherry)}
+.sp-tbl .rp{font:800 15px "Outfit",sans-serif;color:#1ea57c;text-align:right}
+.sp-tbl .tt{font:400 22px "Bagel Fat One",sans-serif;text-align:right}
+.sp-pod{display:flex;align-items:flex-end;justify-content:center;gap:6px}
+.sp-pod>div{display:flex;flex-direction:column;align-items:center;width:31%;max-width:140px}
+.sp-pod .ch{width:84%}
+.sp-pod .ch svg{width:100%;height:auto;display:block}
+.sp-pod .blk{width:100%;display:grid;place-items:center;align-content:start;gap:2px;padding:8px 4px 0;text-align:center;border-radius:24px 24px 6px 6px;color:#fff;font:700 13px/1.2 "Outfit",sans-serif;overflow-wrap:anywhere;box-shadow:inset 0 -8px 0 rgba(0,0,0,.16),inset 0 6px 0 rgba(255,255,255,.4)}
+.sp-pod .blk b{font:400 32px/1 "Bagel Fat One",sans-serif}
+.sp-pod .p1 .blk{background:var(--sp-cherry);height:118px}.sp-pod .p2 .blk{background:var(--sp-blue);height:84px}.sp-pod .p3 .blk{background:var(--sp-mint);color:var(--sp-ink);height:62px}
 
 /* ---------- Cidade Dorme (Quadro do caso) ---------- */
 #cidade{color:var(--paper);font-family:"Special Elite",monospace}
@@ -2076,7 +2269,7 @@ async function createRoom() {
   S.code = code;
   await db.doc("rooms/" + code).set({
     host: uid, createdAt: Date.now(), phase: "lobby", step: 1, game: S.pick || "detetive",
-    settings: { det: { a: 1, d: 1, an: 1, reveal: true, narrator: uid }, imp: { themes: ["Diversos"], n: 1, seeTheme: true, clueRounds: 2, rounds: 5 }, duv: { laps: 1 } }
+    settings: { det: { a: 1, d: 1, an: 1, reveal: true, narrator: uid }, imp: { themes: ["Diversos"], n: 1, seeTheme: true, clueRounds: 2, rounds: 5 }, duv: { laps: 1 }, stop: stopDefaultConfig() }
   });
   await enterRoom(code, name);
 }
@@ -2150,7 +2343,7 @@ let ticking = false;
 async function hostTick() {
   if (!isHost() || ticking || !R()) return;
   ticking = true;
-  try { if (R().game === "duvido") duvTick(false); else if (R().game !== "detetive") impTick(false); } finally { ticking = false; }
+  try { if (R().game === "duvido") duvTick(false); else if (R().game === "stop") stopTick(false); else if (R().game !== "detetive") impTick(false); } finally { ticking = false; }
 }
 const doneBy = (ids, field) => ids.every(id => isDone(id, field));
 
@@ -2368,6 +2561,548 @@ function duvNextFromReveal() {
   else duvNextTurn(turn);
 }
 
+/* ===================== STOP ===================== */
+/* =====================================================================
+   STOP (Adedonha) — lógica pura do jogo. Sem DOM, sem Firebase.
+   Para integrar: colar no index.html (declarações `function` e `const`
+   simples). O bloco `module.exports` no fim só existe para os testes em
+   Node e é ignorado no navegador.
+
+   ---------------------------------------------------------------------
+   MODELO DE ESTADO
+   ---------------------------------------------------------------------
+   room.game = "stop"
+
+   room.settings.stop   (configuração do lobby, editada só pelo host)
+     mode     "app" | "papel"     app = todos digitam; papel = só sorteio,
+                                  timer e pontos manuais
+     cats     string[]            categorias ATIVAS, na ordem de exibição
+                                  (padrão ligadas + personalizadas ligadas)
+     custom   string[]            categorias personalizadas criadas pelo host
+                                  (podem estar ligadas ou não em `cats`)
+     dur      60|90|120|180       segundos por rodada (padrão 90)
+     letters  string[]            letras habilitadas (padrão A–Z)
+     limit    0|10|15|20          limite de rodadas (0 = sem limite)
+
+   room.order   string[]          uids que jogam (novos entram no próximo sorteio)
+   room.names   {uid: nome}       nomes congelados (para o ranking de quem saiu)
+   room.scores  {uid: total}      placar acumulado
+
+   room.stop    (estado da partida, escrito só pelo host)
+     mode, cats, dur, letters, limit   cópia congelada de settings.stop no início
+     round      number            rodadas já sorteadas (1 na primeira)
+     letter     "A".."Z" | null   letra da rodada atual
+     used       string[]          letras já sorteadas (nunca voltam)
+     startedAt  ms (relógio do host) início da rodada
+     endsAt     ms (relógio do host) startedAt + dur*1000
+     endedAt    ms | null         quando a rodada acabou (null = correndo)
+     endBy      "stop" | "time" | "host" | null
+     stopper    uid | null        quem apertou STOP (se endBy = "stop")
+     answers    {uid: {cat: texto}} | null   respostas publicadas (sReview, só app)
+     result     { letter, perAnswer, perPlayer, annulledKeys } | null  (sScore)
+     history    [{ round, letter, pts: {uid: n} }]   rodadas encerradas
+     endReason  "limit" | "letters" | "host" | null  (sEnd)
+
+   ---------------------------------------------------------------------
+   FASES (room.phase) — room.step aumenta a cada troca de fase
+   ---------------------------------------------------------------------
+   lobby    config em settings.stop
+   sDraw    esperando o host tocar "Sortear letra"
+   sPlay    letra sorteada, timer correndo, todos digitam (app) ou escrevem
+            no papel; STOP de qualquer um ou fim do tempo encerra.
+            Ao encerrar, o host grava stop.endedAt SEM trocar de fase
+            (step continua igual) e espera o salvamento final (carência).
+   sReview  (app) respostas publicadas em stop.answers; votação "não vale"
+   sPaper   (papel) cada jogador digita os próprios pontos da rodada
+   sScore   resultado da rodada (stop.result) e placar
+   sEnd     ranking final / pódio
+
+   MARCADORES NO DOC PÚBLICO players/{uid} (k = room.step da fase)
+     stopk    = step de sPlay        apertou STOP
+     sfk      = step de sPlay        salvamento final das respostas feito
+     svotes   = { k: step de sReview, keys: [answerKey, …] }
+     pp       = { k: step de sPaper, v: inteiro 0–999 }
+   DOC PRIVADO acts/{uid}
+     answers  = { k: step de sPlay, a: {cat: texto} }
+   ===================================================================== */
+
+const STOP_LETRAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const STOP_DURACOES = [60, 90, 120, 180];
+const STOP_LIMITES = [0, 10, 15, 20];
+const STOP_MAX_CATS = 16;
+const STOP_MAX_CAT_LEN = 24;
+const STOP_MAX_ANSWER_LEN = 40;
+const STOP_MAX_PAPER_POINTS = 999;
+const STOP_GRACE_MS = 1500;       /* carência após o fim para o salvamento final */
+const STOP_AUTOSAVE_MS = 600;     /* debounce do autosave enquanto digita */
+const STOP_SKEW_MS = 5000;        /* acima disso o relógio do cliente é considerado errado */
+const STOP_PTS_UNIQUE = 10;
+const STOP_PTS_REPEATED = 5;
+
+/* on = ligada por padrão */
+const STOP_CATEGORIAS_PADRAO = [
+  { name: "Nome", on: true },
+  { name: "Sobrenome", on: false },
+  { name: "Fruta", on: true },
+  { name: "Cidade", on: false },
+  { name: "País", on: true },
+  { name: "Animal", on: true },
+  { name: "Cor", on: true },
+  { name: "Objeto", on: true },
+  { name: "Profissão", on: false },
+  { name: "Marca", on: false },
+  { name: "Filme ou série", on: true },
+  { name: "Comida", on: true },
+  { name: "Parte do corpo", on: false },
+  { name: "Esporte", on: false },
+  { name: "Flor ou planta", on: false },
+  { name: "Carro", on: false },
+  { name: "Celebridade", on: false },
+  { name: "Música ou cantor", on: false },
+  { name: "Time de futebol", on: false },
+  { name: "Minha sogra é…", on: false }
+];
+
+const STOP_ARTIGOS = ["o", "a", "os", "as", "um", "uma", "uns", "umas"];
+
+/* ---------- configuração ---------- */
+
+function stopDefaultConfig() {
+  return {
+    mode: "app",
+    cats: STOP_CATEGORIAS_PADRAO.filter(c => c.on).map(c => c.name),
+    custom: [],
+    dur: 90,
+    letters: STOP_LETRAS.slice(),
+    limit: 0
+  };
+}
+
+/* Limpa o nome de uma categoria digitada pelo host. "" = inválida. */
+function stopCleanCategory(text) {
+  let s = String(text == null ? "" : text).replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim();
+  s = s.slice(0, STOP_MAX_CAT_LEN).trim();
+  if (/^__.*__$/.test(s)) return ""; /* chaves reservadas do Firestore */
+  return s;
+}
+
+/* Remove vazias e duplicadas (comparando normalizado) e corta em STOP_MAX_CATS. */
+function stopSanitizeCategories(list) {
+  const out = [], seen = new Set();
+  (Array.isArray(list) ? list : []).forEach(c => {
+    const s = stopCleanCategory(c), k = stopNorm(s);
+    if (!s || !k || seen.has(k) || out.length >= STOP_MAX_CATS) return;
+    seen.add(k); out.push(s);
+  });
+  return out;
+}
+
+/* Normaliza a lista de letras: maiúsculas, sem acento, só A–Z, sem repetir, em ordem alfabética. */
+function stopCleanLetters(letters) {
+  const arr = typeof letters === "string" ? letters.split("") : Array.isArray(letters) ? letters : [];
+  const set = new Set(arr.map(l => stopStripAccents(String(l)).toUpperCase()).filter(l => /^[A-Z]$/.test(l)));
+  return STOP_LETRAS.filter(l => set.has(l));
+}
+
+function stopSanitizeConfig(cfg) {
+  const d = stopDefaultConfig(), c = cfg || {};
+  return {
+    mode: c.mode === "papel" ? "papel" : "app",
+    cats: Array.isArray(c.cats) ? stopSanitizeCategories(c.cats) : d.cats,
+    custom: Array.isArray(c.custom) ? stopSanitizeCategories(c.custom) : [],
+    dur: STOP_DURACOES.includes(c.dur) ? c.dur : d.dur,
+    letters: Array.isArray(c.letters) || typeof c.letters === "string" ? stopCleanLetters(c.letters) : d.letters,
+    limit: STOP_LIMITES.includes(c.limit) ? c.limit : 0
+  };
+}
+
+/* Mensagem de erro para o botão "Começar" do lobby, ou "" se pode começar. */
+function stopConfigError(cfg, nPlayers) {
+  const c = stopSanitizeConfig(cfg);
+  if ((nPlayers || 0) < 2) return "Precisa de pelo menos 2 jogadores.";
+  if (!c.letters.length) return "Ligue pelo menos uma letra.";
+  if (c.mode === "app" && !c.cats.length) return "Escolha pelo menos uma categoria.";
+  return "";
+}
+
+/* Liga/desliga uma categoria mantendo a ordem: padrões na ordem da lista, depois personalizadas. */
+function stopToggleCategory(cfg, name) {
+  const c = stopSanitizeConfig(cfg), k = stopNorm(name);
+  const on = c.cats.some(x => stopNorm(x) === k);
+  const wanted = on ? c.cats.filter(x => stopNorm(x) !== k) : [...c.cats, name];
+  if (!on && c.cats.length >= STOP_MAX_CATS) return c;
+  const order = [...STOP_CATEGORIAS_PADRAO.map(x => x.name), ...c.custom];
+  const wk = new Set(wanted.map(stopNorm));
+  const cats = order.filter(x => wk.has(stopNorm(x)));
+  wanted.forEach(x => { if (!cats.some(y => stopNorm(y) === stopNorm(x))) cats.push(x); });
+  return { ...c, cats: stopSanitizeCategories(cats) };
+}
+
+/* Adiciona uma categoria personalizada (já ligada). Retorna { cfg, err }. */
+function stopAddCustomCategory(cfg, text) {
+  const c = stopSanitizeConfig(cfg), s = stopCleanCategory(text), k = stopNorm(s);
+  if (!s || !k) return { cfg: c, err: "Digite o nome da categoria." };
+  const all = [...STOP_CATEGORIAS_PADRAO.map(x => x.name), ...c.custom];
+  if (all.some(x => stopNorm(x) === k)) {
+    const exists = c.cats.some(x => stopNorm(x) === k);
+    return exists ? { cfg: c, err: "Essa categoria já existe." } : { cfg: stopToggleCategory(c, all.find(x => stopNorm(x) === k)), err: "" };
+  }
+  if (c.cats.length >= STOP_MAX_CATS) return { cfg: c, err: "Máximo de " + STOP_MAX_CATS + " categorias." };
+  const next = { ...c, custom: [...c.custom, s] };
+  return { cfg: stopToggleCategory(next, s), err: "" };
+}
+
+/* Remove uma categoria personalizada (e desliga). */
+function stopRemoveCustomCategory(cfg, name) {
+  const c = stopSanitizeConfig(cfg), k = stopNorm(name);
+  return { ...c, custom: c.custom.filter(x => stopNorm(x) !== k), cats: c.cats.filter(x => stopNorm(x) !== k || STOP_CATEGORIAS_PADRAO.some(p => stopNorm(p.name) === k)) };
+}
+
+/* ---------- normalização e validação ---------- */
+
+function stopStripAccents(s) {
+  return String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+
+/* trim, minúsculas, sem acentos, espaços colapsados, sem artigo inicial,
+   sem pontuação nas pontas. Hífen e sublinhado viram espaço. */
+function stopNorm(text) {
+  let s = stopStripAccents(text).toLowerCase();
+  s = s.replace(/[ \s_\-‐-―]+/g, " ").trim();
+  s = s.replace(/^[\s"'`´“”‘’«»(\[{.,;:!?¡¿…*#\/\\|~^]+/, "");
+  s = s.replace(/[\s"'`´“”‘’«»)\]}.,;:!?¡¿…*#\/\\|~^]+$/, "");
+  const parts = s.split(" ").filter(Boolean);
+  while (parts.length > 1 && STOP_ARTIGOS.includes(parts[0])) parts.shift();
+  return parts.join(" ");
+}
+
+/* Texto digitado pelo jogador antes de salvar (sem normalizar). */
+function stopCleanAnswer(text) {
+  return String(text == null ? "" : text).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, STOP_MAX_ANSWER_LEN);
+}
+
+function stopValidAnswer(answer, letter) {
+  const n = stopNorm(answer);
+  const L = stopNorm(letter).charAt(0);
+  if (!n || !/^[a-z]$/.test(L)) return false;
+  return n.charAt(0) === L;
+}
+
+/* ---------- letras ---------- */
+
+function stopLettersLeft(enabledLetters, usedLetters) {
+  const used = new Set(stopCleanLetters(usedLetters || []));
+  return stopCleanLetters(enabledLetters || []).filter(l => !used.has(l));
+}
+
+/* Sorteia uma letra habilitada ainda não usada. null se acabaram. rng() ∈ [0,1). */
+function stopDrawLetter(enabledLetters, usedLetters, rng) {
+  const left = stopLettersLeft(enabledLetters, usedLetters);
+  if (!left.length) return null;
+  const r = typeof rng === "function" ? rng() : Math.random();
+  const i = Math.min(left.length - 1, Math.max(0, Math.floor(r * left.length)));
+  return left[i];
+}
+
+/* Fim de jogo antes de sortear a próxima rodada: "limit" | "letters" | null. */
+function stopGameOverReason(st) {
+  const s = st || {};
+  if (s.limit && (s.round || 0) >= s.limit) return "limit";
+  if (!stopLettersLeft(s.letters, s.used).length) return "letters";
+  return null;
+}
+
+/* Patch de room.stop para começar uma rodada (sPlay). Retorna null se não há letra. */
+function stopNewRoundPatch(st, now, rng) {
+  const letter = stopDrawLetter(st.letters, st.used, rng);
+  if (!letter) return null;
+  const dur = STOP_DURACOES.includes(st.dur) ? st.dur : 90;
+  return {
+    ...st, round: (st.round || 0) + 1, letter, used: [...(st.used || []), letter],
+    startedAt: now, endsAt: now + dur * 1000, endedAt: null, endBy: null, stopper: null,
+    answers: null, result: null
+  };
+}
+
+/* ---------- tempo ---------- */
+
+/* Host: a rodada deve acabar? (STOP de alguém ou tempo esgotado no relógio do host) */
+function stopShouldEnd(st, now, stopPressed) {
+  if (!st || st.endedAt) return false;
+  return !!stopPressed || now >= (st.endsAt || 0);
+}
+
+/* Cliente: prazo local para desenhar a contagem. Se o relógio do cliente difere
+   muito do host (startedAt longe de quando o cliente viu a rodada começar),
+   usa seenAt + duração; senão usa endsAt direto. */
+function stopClientDeadline(st, seenAtLocal) {
+  if (!st || !st.endsAt) return 0;
+  const dur = (st.endsAt - (st.startedAt || st.endsAt));
+  if (seenAtLocal == null || Math.abs(seenAtLocal - (st.startedAt || 0)) <= STOP_SKEW_MS) return st.endsAt;
+  return seenAtLocal + dur;
+}
+
+function stopSecondsLeft(deadline, now) {
+  return Math.max(0, Math.ceil(((deadline || 0) - now) / 1000));
+}
+
+/* Host: pode publicar as respostas? Todos salvaram (marcador + doc privado) ou acabou a carência. */
+function stopReadyToPublish(players, finalDone, endedAt, now, graceMs) {
+  const g = graceMs == null ? STOP_GRACE_MS : graceMs;
+  if ((players || []).every(id => finalDone && finalDone[id])) return true;
+  return now - (endedAt || 0) >= g;
+}
+
+/* ---------- votos "não vale" ---------- */
+
+function stopAnswerKey(uid, cat) { return uid + "|" + cat; }
+
+function stopParseKey(key) {
+  const s = String(key || ""), i = s.indexOf("|");
+  return i < 0 ? null : { uid: s.slice(0, i), cat: s.slice(i + 1) };
+}
+
+/* Conta votos válidos por chave: só de jogadores da rodada, nunca na própria
+   resposta, um voto por (eleitor, chave), só em autores/categorias existentes. */
+function stopTallyVotes(votes, players, categories) {
+  const ps = new Set(players || []), cs = categories ? new Set(categories) : null, tally = {};
+  Object.entries(votes || {}).forEach(([voter, keys]) => {
+    if (!ps.has(voter) || !Array.isArray(keys)) return;
+    new Set(keys).forEach(key => {
+      const p = stopParseKey(key);
+      if (!p || p.uid === voter || !ps.has(p.uid) || (cs && !cs.has(p.cat))) return;
+      tally[key] = (tally[key] || 0) + 1;
+    });
+  });
+  return tally;
+}
+
+/* Anulada se votos > metade dos eleitores possíveis (todos menos o autor). */
+function stopIsAnnulled(key, votes, players, categories) {
+  const p = stopParseKey(key);
+  if (!p || !(players || []).includes(p.uid)) return false;
+  const eligible = (players || []).filter(id => id !== p.uid).length;
+  if (eligible <= 0) return false;
+  const n = stopTallyVotes(votes, players, categories)[key] || 0;
+  return n * 2 > eligible;
+}
+
+/* ---------- pontuação ---------- */
+
+/* { letter, categories, answers: {uid:{cat:text}}, votes: {voter:[keys]}, players: [uids] }
+   → { perAnswer: {uid:{cat:{text, norm, valid, annulled, repeated, votes, points}}},
+       perPlayer: {uid: pontos}, annulledKeys: [keys] } */
+function stopScoreRound(input) {
+  const { letter, categories = [], answers = {}, votes = {}, players = [] } = input || {};
+  const tally = stopTallyVotes(votes, players, categories);
+  const perAnswer = {}, perPlayer = {}, annulledKeys = [];
+  players.forEach(id => { perAnswer[id] = {}; perPlayer[id] = 0; });
+  categories.forEach(cat => {
+    const counts = {};
+    players.forEach(id => {
+      const raw = answers[id] && answers[id][cat];
+      const text = stopCleanAnswer(raw);
+      const n = stopNorm(text);
+      const key = stopAnswerKey(id, cat);
+      const eligible = players.length - 1;
+      const v = tally[key] || 0;
+      const annulled = !!n && eligible > 0 && v * 2 > eligible;
+      const valid = stopValidAnswer(text, letter);
+      if (annulled) annulledKeys.push(key);
+      perAnswer[id][cat] = { text, norm: n, valid, annulled, repeated: false, votes: v, points: 0 };
+      if (valid && !annulled) counts[n] = (counts[n] || 0) + 1;
+    });
+    players.forEach(id => {
+      const a = perAnswer[id][cat];
+      if (!a.valid || a.annulled) return;
+      a.repeated = counts[a.norm] > 1;
+      a.points = a.repeated ? STOP_PTS_REPEATED : STOP_PTS_UNIQUE;
+      perPlayer[id] += a.points;
+    });
+  });
+  return { perAnswer, perPlayer, annulledKeys };
+}
+
+/* ---------- modo papel ---------- */
+
+/* Converte o que o jogador digitou em inteiro 0–999, ou null se inválido. */
+function stopParsePaperPoints(v) {
+  if (v === "" || v == null) return null;
+  const n = typeof v === "number" ? v : Number(String(v).trim().replace(",", "."));
+  if (!Number.isFinite(n)) return null;
+  return Math.min(STOP_MAX_PAPER_POINTS, Math.max(0, Math.round(n)));
+}
+
+/* entries: {uid: valor digitado}. Quem não mandou (ou mandou inválido) fica com 0 e entra em missing. */
+function stopPaperTotals(players, entries) {
+  const perPlayer = {}, missing = [];
+  (players || []).forEach(id => {
+    const n = stopParsePaperPoints(entries ? entries[id] : null);
+    if (n == null) missing.push(id);
+    perPlayer[id] = n == null ? 0 : n;
+  });
+  return { perPlayer, missing };
+}
+
+/* ---------- placar ---------- */
+
+function stopAddScores(totals, perPlayer) {
+  const out = { ...(totals || {}) };
+  Object.entries(perPlayer || {}).forEach(([id, n]) => out[id] = (out[id] || 0) + (n || 0));
+  return out;
+}
+
+/* Ranking com empates dividindo a posição (1, 1, 3). Desempate visual por nome.
+   → [{ uid, name, pts, pos, tie }] */
+function stopRanking(totals, names) {
+  const nm = names || {};
+  const rows = Object.entries(totals || {}).map(([uid, pts]) => ({ uid, name: nm[uid] || "Alguém", pts: pts || 0 }));
+  rows.sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name, "pt-BR") || (a.uid < b.uid ? -1 : 1));
+  rows.forEach((r, i) => {
+    r.pos = i > 0 && rows[i - 1].pts === r.pts ? rows[i - 1].pos : i + 1;
+  });
+  rows.forEach(r => r.tie = rows.filter(x => x.pos === r.pos).length > 1);
+  return rows;
+}
+
+/* Jogadores ativos da rodada: na ordem e ainda na sala. */
+function stopActivePlayers(order, presentIds) {
+  const p = new Set(presentIds || []);
+  return (order || []).filter(id => p.has(id));
+}
+
+/* Ordem para a próxima rodada: mantém quem já jogava e está presente, adiciona quem entrou. */
+function stopNextOrder(order, presentIds) {
+  const cur = stopActivePlayers(order, presentIds);
+  (presentIds || []).forEach(id => { if (!cur.includes(id)) cur.push(id); });
+  return cur;
+}
+/* ---------- Stop: ligação da lógica com a sala (host decide fases; jogadores só marcam no próprio doc) ---------- */
+const stopCfg = () => stopSanitizeConfig(R()?.settings?.stop);
+const stopActive = () => stopActivePlayers(R().order, lobbyIds());
+const stopSetCfg = c => setRoom({ settings: { ...R().settings, stop: stopSanitizeConfig(c) } });
+const stopPP = id => { const p = S.players[id]?.pp; return p && p.k === R().step ? p : null; };
+const stopVotesOf = id => { const v = S.players[id]?.svotes; return v && v.k === R().step && Array.isArray(v.keys) ? v.keys : []; };
+function stopStart() {
+  const ids = lobbyIds(), cfg = stopCfg(), err = stopConfigError(cfg, ids.length);
+  if (err) return toast(err);
+  const names = {}, scores = {}; ids.forEach(id => { names[id] = nameOf(id); scores[id] = 0; });
+  setRoom({ phase: "sDraw", order: ids, names, scores, stop: { ...cfg, round: 0, used: [], letter: null, history: [], endedAt: null, endBy: null, stopper: null, answers: null, result: null, endReason: null } });
+}
+function stopDraw() {
+  const r = R(), order = stopNextOrder(r.order, lobbyIds()), names = { ...(r.names || {}) }, scores = { ...(r.scores || {}) };
+  order.forEach(id => { names[id] = nameOf(id); if (scores[id] == null) scores[id] = 0; });
+  const st = stopNewRoundPatch(r.stop, Date.now());
+  if (!st) return setRoom({ phase: "sEnd", stop: { ...r.stop, endReason: "letters" } });
+  setRoom({ phase: "sPlay", order, names, scores, stop: st });
+}
+function stopPreview() {
+  const r = R(), st = r.stop, players = stopActive(), votes = {};
+  players.forEach(id => votes[id] = stopVotesOf(id));
+  return stopScoreRound({ letter: st.letter, categories: st.cats, answers: st.answers || {}, votes, players });
+}
+function stopConfirm() {
+  const r = R(), st = r.stop, res = stopPreview();
+  setRoom({ phase: "sScore", scores: stopAddScores(r.scores, res.perPlayer), stop: { ...st, result: { letter: st.letter, perAnswer: res.perAnswer, perPlayer: res.perPlayer, annulledKeys: res.annulledKeys }, history: [...(st.history || []), { round: st.round, letter: st.letter, pts: res.perPlayer }] } });
+}
+function stopPaperFinish() {
+  const r = R(), st = r.stop, act = stopActive(), entries = {};
+  act.forEach(id => { const p = stopPP(id); if (p) entries[id] = p.v; });
+  const tot = stopPaperTotals(act, entries);
+  setRoom({ phase: "sScore", scores: stopAddScores(r.scores, tot.perPlayer), stop: { ...st, result: { letter: st.letter, perPlayer: tot.perPlayer, missing: tot.missing }, history: [...(st.history || []), { round: st.round, letter: st.letter, pts: tot.perPlayer }] } });
+}
+function stopTick(force) {
+  const r = R(), st = r.stop; if (!st) return;
+  if (r.phase === "sPlay") {
+    const act = stopActive(), now = Date.now();
+    if (!st.endedAt) {
+      const pressed = act.find(id => isDone(id, "stop"));
+      if (force || stopShouldEnd(st, now, !!pressed)) setRoom({ stop: { ...st, endedAt: now, endBy: pressed ? "stop" : force ? "host" : "time", stopper: pressed || null } });
+      return;
+    }
+    if (st.mode === "papel") return setRoom({ phase: "sPaper" });
+    const fin = {}; act.forEach(id => fin[id] = isDone(id, "sf") && !!actOfP(id, "answers"));
+    if (force || stopReadyToPublish(act, fin, st.endedAt, now)) {
+      const answers = {}; act.forEach(id => answers[id] = actOfP(id, "answers")?.a || {});
+      setRoom({ phase: "sReview", stop: { ...st, answers } });
+    }
+  } else if (r.phase === "sPaper") {
+    if (force || stopActive().every(id => stopPP(id))) stopPaperFinish();
+  }
+}
+function stopNext() {
+  const st = R().stop, reason = stopGameOverReason(st);
+  setRoom(reason ? { phase: "sEnd", stop: { ...st, endReason: reason } } : { phase: "sDraw" });
+}
+/* cliente: rascunho, autosave, salvamento final, sorteio animado e cronômetro */
+const SP = { draft: {}, dk: null, saveT: null, final: {}, seen: {}, landed: {}, ended: {}, cat: 0, catK: null, pp: 0, ppK: null, lastSec: null };
+const stopMyAnswers = () => { const st = R().stop, a = {}; (st.cats || []).forEach(c => { const t = stopCleanAnswer(SP.draft[c]); if (t) a[c] = t; }); return a; };
+function stopAutosave() {
+  clearTimeout(SP.saveT);
+  SP.saveT = setTimeout(() => { const r = R(); if (r?.phase === "sPlay" && !r.stop.endedAt && !SP.final[r.step]) writePriv({ answers: { k: r.step, a: stopMyAnswers() } }); }, STOP_AUTOSAVE_MS);
+}
+function stopFinalSave() {
+  const r = R(), k = r.step;
+  if (SP.final[k]) return; SP.final[k] = true; clearTimeout(SP.saveT);
+  if (r.stop.mode !== "app") return;
+  writePriv({ answers: { k, a: stopMyAnswers() } }).then(() => writeMe({ sfk: k }));
+}
+function stopLanding(letter) {
+  const o = document.createElement("div");
+  o.className = "sp-land"; o.setAttribute("aria-hidden", "true");
+  const az = STOP_LETRAS.slice().sort(() => Math.random() - .5).slice(0, 8);
+  o.innerHTML = `<div class="stage"><div class="reel"><div>${[...az, ...az].map(l => `<b>${l}</b>`).join("")}</div></div><div class="big">${esc(letter)}</div></div><p>Valendo!</p>`;
+  document.body.appendChild(o);
+  sfx("spin"); setTimeout(() => sfx("letter"), 600); setTimeout(() => sfx("go"), 1050);
+  setTimeout(() => o.remove(), 1800);
+}
+function stopEffects() {
+  const r = R();
+  if (!r || r.game !== "stop" || !S.code) return;
+  if (r.phase === "sPlay" && r.stop) {
+    const k = r.step;
+    if (SP.dk !== k) { SP.dk = k; SP.draft = {}; }
+    if (SP.seen[k] == null) SP.seen[k] = Date.now();
+    if (!SP.landed[k] && inGame() && !r.stop.endedAt) { SP.landed[k] = true; stopLanding(r.stop.letter); }
+    if (r.stop.endedAt && !SP.ended[k]) { SP.ended[k] = true; if (inGame()) { sfx(r.stop.endBy === "stop" ? "stopHit" : "timeUp"); stopFinalSave(); } }
+  }
+  if (r.phase === "sReview" && SP.catK !== r.step) { SP.catK = r.step; SP.cat = 0; }
+  if (r.phase === "sPaper" && SP.ppK !== r.step) { SP.ppK = r.step; SP.pp = 0; }
+}
+const stopDeadline = () => { const r = R(); return stopClientDeadline(r.stop, SP.seen[r.step]); };
+const stopIntensity = () => { const r = R(); if (!r || r.game !== "stop" || r.phase !== "sPlay" || !r.stop || r.stop.endedAt) return 0; const s = stopSecondsLeft(stopDeadline(), Date.now()); return s <= 10 ? Math.min(1, (11 - s) / 10) : 0; };
+function stopClock() {
+  const r = R(), alarmOff = () => document.body.classList.remove("sp-alarm");
+  if (!r || r.game !== "stop" || r.phase !== "sPlay" || !r.stop) { alarmOff(); SP.lastSec = null; return; }
+  const el = document.getElementById("stoptimer");
+  const st = r.stop, ended = !!st.endedAt, dl = stopDeadline(), left = ended ? 0 : stopSecondsLeft(dl, Date.now());
+  const alarm = !ended && left <= 10;
+  document.body.classList.toggle("sp-alarm", alarm && left > 0);
+  try { window.SOM && SOM.intensity(stopIntensity()); } catch {}
+  if (alarm && left > 0 && left !== SP.lastSec && inGame()) sfx("countdown");
+  SP.lastSec = left;
+  if (!el) return;
+  el.classList.toggle("alarm", alarm);
+  el.querySelector(".t").textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+  el.querySelector("small").textContent = ended ? "Acabou" : left === 0 ? "Tempo! Aguardando…" : alarm ? "Acabando" : "Tempo";
+  const total = (st.endsAt - st.startedAt) || 1;
+  el.style.setProperty("--p", ended ? 0 : Math.max(0, Math.min(100, (dl - Date.now()) / total * 100)).toFixed(1));
+}
+setInterval(stopClock, 250);
+setInterval(() => { if (isHost() && R()?.game === "stop" && R().phase === "sPlay") hostTick(); }, 500);
+document.addEventListener("input", e => {
+  if (e.target.id === "sppv") { const n = stopParsePaperPoints(e.target.value); if (n != null) SP.pp = n; return; }
+  const i = e.target.closest?.("[data-si]"); if (!i) return;
+  const r = R(); if (!r?.stop) return;
+  const cat = r.stop.cats[+i.dataset.si]; if (cat == null) return;
+  SP.draft[cat] = i.value; i.closest(".sp-cat")?.classList.toggle("done", !!i.value.trim()); stopAutosave();
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const i = e.target.closest?.("[data-si]"); if (!i) return;
+  e.preventDefault(); const nx = document.querySelector(`[data-si="${+i.dataset.si + 1}"]`); nx ? nx.focus() : i.blur();
+});
+
 /* ---------- ações ---------- */
 const ACT = {
   create: () => createRoom().catch(e => { S.joining = false; S.err = "Não consegui criar a sala (" + (e?.code || e) + ")."; render(); }),
@@ -2408,8 +3143,8 @@ const ACT = {
     c[k] = k === "seeTheme" ? !c.seeTheme : Number(val);
     setRoom({ settings: { ...R().settings, imp: c } });
   },
-  start: () => R().game === "detetive" ? detStart() : R().game === "duvido" ? duvStart() : impStartGame(),
-  pick: v => (v === "detetive" ? caseTransition : v === "duvido" ? cartaTransition : holofoteTransition)(() => { S.pick = v; S.err = ""; render(); }),
+  start: () => R().game === "detetive" ? detStart() : R().game === "duvido" ? duvStart() : R().game === "stop" ? stopStart() : impStartGame(),
+  pick: v => (v === "detetive" ? caseTransition : v === "duvido" ? cartaTransition : v === "stop" ? placaTransition : holofoteTransition)(() => { S.pick = v; S.err = ""; render(); }),
   unpick: () => { S.pick = null; S.err = ""; render(); },
   seen: () => writeMe({ seen: R().step }),
   act: v => { writePriv({ act: { k: R().step, t: v } }); writeMe({ actk: R().step }); },
@@ -2422,7 +3157,28 @@ const ACT = {
     sfx("clue");
     writeMe({ clue: { k: R().step, i: R().imp.turn, text: t } });
   },
-  force: () => R().game === "detetive" ? detTick(true) : R().game === "duvido" ? duvTick(true) : impTick(true),
+  force: () => R().game === "detetive" ? detTick(true) : R().game === "duvido" ? duvTick(true) : R().game === "stop" ? stopTick(true) : impTick(true),
+  scfg: v => {
+    if (!isHost()) return;
+    const c = stopCfg(), all = [...STOP_CATEGORIAS_PADRAO.map(x => x.name), ...c.custom];
+    if (v === "add") { const r = stopAddCustomCategory(c, document.getElementById("scatnew")?.value || ""); if (r.err) return toast(r.err); const i = document.getElementById("scatnew"); if (i) i.value = ""; return stopSetCfg(r.cfg); }
+    const k = v.slice(0, v.indexOf(":")), x = v.slice(v.indexOf(":") + 1);
+    if (k === "mode") stopSetCfg({ ...c, mode: x });
+    else if (k === "cat" && all[+x] != null) stopSetCfg(stopToggleCategory(c, all[+x]));
+    else if (k === "rm" && all[+x] != null) stopSetCfg(stopRemoveCustomCategory(c, all[+x]));
+    else if (k === "dur") stopSetCfg({ ...c, dur: +x });
+    else if (k === "lim") stopSetCfg({ ...c, limit: +x });
+    else if (k === "let") stopSetCfg({ ...c, letters: stopCleanLetters(c.letters.includes(x) ? c.letters.filter(l => l !== x) : [...c.letters, x]) });
+  },
+  sdraw: () => { if (!isHost() || R().phase !== "sDraw" || ACT.sdraw.busy === R().step) return; ACT.sdraw.busy = R().step; stopDraw(); },
+  sstop: () => { const r = R(); if (r.phase !== "sPlay" || r.stop.endedAt || isDone(uid, "stop")) return; writeMe({ stopk: r.step }); stopFinalSave(); },
+  svote: v => { const keys = stopVotesOf(uid), on = keys.includes(v); if (!on) sfx("invalid"); writeMe({ svotes: { k: R().step, keys: on ? keys.filter(x => x !== v) : [...keys, v] } }); },
+  scat: v => { SP.cat = Math.max(0, Math.min((R().stop.cats || []).length - 1, SP.cat + Number(v))); render(); },
+  sconfirm: () => { if (isHost() && R().phase === "sReview") stopConfirm(); },
+  snext: () => { if (isHost() && R().phase === "sScore") stopNext(); },
+  send: () => { if (isHost()) setRoom({ phase: "sEnd", stop: { ...R().stop, endReason: "host" } }); },
+  spp: v => { const cur = stopParsePaperPoints(document.getElementById("sppv")?.value) ?? SP.pp; SP.pp = v === "z" ? 0 : Math.max(0, Math.min(STOP_MAX_PAPER_POINTS, cur + Number(v))); render(); },
+  sppsend: () => { const n = stopParsePaperPoints(document.getElementById("sppv")?.value); if (n == null) { S.err = "Digite um número de 0 a 999."; return render(); } SP.pp = n; writeMe({ pp: { k: R().step, v: n } }); },
   duv: v => isHost() && setRoom({ settings: { ...R().settings, duv: { ...(R().settings.duv || {}), laps: v === "2" ? 2 : 1 } } }),
   dnext: () => isHost() ? duvAdvance() : writeMe({ dnextk: R().step }),
   dguess: v => { writePriv({ dg: { k: R().step, v: +v } }); writeMe({ dgk: R().step }); },
@@ -2563,10 +3319,10 @@ const SD = { step: null, code: null, turn: null, n: 0, err: "" };
 function soundDirector() {
   const r = R(), SOMx = window.SOM; if (!SOMx) return;
   const gm = r ? r.game : S.pick;
-  const theme = S.fatal ? null : !S.code ? (S.pick === "detetive" ? "cidade" : S.pick === "impostor" ? "impostor" : S.pick === "duvido" ? "duvido" : "home") : (r ? (r.game === "detetive" ? "cidade" : r.game === "duvido" ? "duvido" : "impostor") : null);
+  const theme = S.fatal ? null : !S.code ? (S.pick === "detetive" ? "cidade" : S.pick === "impostor" ? "impostor" : S.pick === "duvido" ? "duvido" : S.pick === "stop" ? "stop" : "home") : (r ? (r.game === "detetive" ? "cidade" : r.game === "duvido" ? "duvido" : r.game === "stop" ? "stop" : "impostor") : null);
   if (theme) { SOMx.music(theme); if (theme === "duvido" && SOMx.current !== "duvido") SOMx.music("home"); } /* o motor ainda não tem trilha do Nota */
   void gm;
-  SOMx.intensity(r && r.game === "impostor" ? ({ vote: .75, guess: 1, clues: .35 }[r.phase] ?? .15) : 0);
+  SOMx.intensity(r && r.game === "stop" ? stopIntensity() : r && r.game === "impostor" ? ({ vote: .75, guess: 1, clues: .35 }[r.phase] ?? .15) : 0);
   if (S.err && S.err !== SD.err) sfx("error"); SD.err = S.err;
   if (!r || S.code !== SD.code) { SD.code = S.code; SD.step = r ? r.step : null; SD.n = Object.keys(S.players).length; SD.turn = r?.imp?.turn; return; }
   const n = Object.keys(S.players).length;
@@ -2584,6 +3340,10 @@ function soundDirector() {
     else if (ph === "day" || ph === "vote") sfx("tick");
     else if (ph === "verdict") sfx(r.lastVote?.out ? "kill" : "saved");
     else if (ph === "ended") { const role = r.allRoles?.[uid]; sfx(r.narrator === uid || (role === "assassino") === (r.winner === "assassinos") ? "win" : "lose"); }
+  } else if (r.game === "stop") {
+    if (ph === "sReview") sfx("click");
+    else if (ph === "sScore") sfx("point");
+    else if (ph === "sEnd") { const me = stopRanking(r.scores || {}, r.names || {}).find(x => x.uid === uid); sfx(me && me.pos <= 3 ? "win" : "saved"); }
   } else if (r.game === "duvido") {
     if (ph === "dTurn") sfx(duvCur() === uid ? "yourTurn" : "tick");
     else if (ph === "dQ1" || ph === "dQ2") sfx("cardFlip");
@@ -2600,7 +3360,7 @@ function soundDirector() {
 }
 /* ---------- convite ---------- */
 const roomLink = () => shareUrl() + "#" + S.code;
-const inviteMsg = () => (R()?.game === "detetive" ? "Bora jogar Cidade Dorme! 🌙" : R()?.game === "duvido" ? "Bora jogar Nota! 🎲" : "Bora jogar Impostor! 🎭") + " Entra na minha sala: " + S.code + " 👉 " + roomLink();
+const inviteMsg = () => (R()?.game === "detetive" ? "Bora jogar Cidade Dorme! 🌙" : R()?.game === "duvido" ? "Bora jogar Nota! 🎲" : R()?.game === "stop" ? "Bora jogar Stop! 🛑" : "Bora jogar Impostor! 🎭") + " Entra na minha sala: " + S.code + " 👉 " + roomLink();
 function qrSvg(text) {
   try {
     const q = qrcode(0, "M"); q.addData(text); q.make();
@@ -2631,13 +3391,13 @@ function view() {
   if (!S.code) return homeView();
   if (!R()) return `<div class="panel center"><p class="mut">Entrando na sala…</p>${errLine()}</div>`;
   const r = R();
-  const head = `<div class="top"><button class="chip" data-act="copy" aria-label="Copiar código da sala">Sala <b>${esc(S.code)}</b></button><span class="chip">${r.game === "detetive" ? "Cidade Dorme" : r.game === "duvido" ? "Nota" : "Impostor"}</span><button class="btn ghost sm" data-act="leave">Sair</button></div>`;
+  const head = `<div class="top"><button class="chip" data-act="copy" aria-label="Copiar código da sala">Sala <b>${esc(S.code)}</b></button><span class="chip">${r.game === "detetive" ? "Cidade Dorme" : r.game === "duvido" ? "Nota" : r.game === "stop" ? "Stop" : "Impostor"}</span><button class="btn ghost sm" data-act="leave">Sair</button></div>`;
   const hostGone = r.host && !S.players[r.host] && S.players[uid];
   const take = hostGone ? `<div class="panel"><p>O host saiu da sala.</p>${btn("Assumir o comando", "takeHost", { cls: "ghost" })}</div>` : "";
   let body;
   if (r.phase === "lobby") body = lobbyView();
-  else if (!inGame()) body = `<div class="panel center"><h2>Partida em andamento</h2><p class="mut">Você entra na próxima. Espere o host voltar ao lobby.</p></div>`;
-  else body = r.game === "detetive" ? detView() : r.game === "duvido" ? duvView() : impView();
+  else if (!inGame()) body = `<div class="panel center"><h2>Partida em andamento</h2><p class="mut">${r.game === "stop" ? "Você entra na próxima rodada." : "Você entra na próxima. Espere o host voltar ao lobby."}</p></div>`;
+  else body = r.game === "detetive" ? detView() : r.game === "duvido" ? duvView() : r.game === "stop" ? stopView() : impView();
   return head + take + body + errLine();
 }
 
@@ -2645,6 +3405,7 @@ function homeView() {
   if (S.pick === "detetive") return caseEntry();
   if (S.pick === "impostor") return impEntry();
   if (S.pick === "duvido") return duvEntry();
+  if (S.pick === "stop") return stopEntry();
   const party = PEOPLE_F.map(([sh, h], i) => `<div class="ch">${chr(CH.pessoa(sh, h, i === 2 ? "???" : "PIZZA", i === 2, i), "0 -40 160 240")}</div>`).join("");
   const card = (g, cls, pill, title, txt, art, steps, artCls = "row") => `
     <div class="gcard ${cls}">
@@ -2669,6 +3430,11 @@ function homeView() {
     `<div class="people">${[["var(--p1)", "#3a2a1e", "É 7?"], ["var(--p2)", "#e8b04a", "SERÁ 8?"], ["var(--p3)", "#6b3b1f", "UNS 3"], ["var(--p4)", "#c9673a", "10?"]].map(([sh, h, w], i) => `<div class="ch">${chr(CH.pessoa(sh, h, w, false, i), "0 -40 160 240")}</div>`).join("")}</div>
       <div class="dtable" aria-hidden="true"><span class="leg2d" style="left:52px"></span><span class="leg2d" style="right:52px"></span><div class="ttop"></div><span class="dmini" style="left:46px;rotate:-14deg">7</span><span class="dmini" style="right:46px;rotate:12deg">3</span><span class="dqcard">?</span></div>`,
     [["Sorteio", "Só você vê a sua nota de 1 a 10."], ["Duas perguntas", "Uma da casa e uma da galera. Responda no personagem da sua nota."], ["Palpite", "Cada um chuta uma vez. Quem acerta ganha 1 ponto, e você ganha 1 por acerto."]], "scene")}
+  ${card("stop", "g-stop", "🛑 2+ pessoas · letra e cronômetro", "Stop", "Sorteia uma letra, corre o cronômetro e quem terminar grita STOP!",
+    `<div class="sign"><svg viewBox="0 0 78 176" aria-hidden="true"><g class="signsw" style="transform-origin:39px 176px"><rect x="34" y="70" width="10" height="104" rx="3" style="fill:#9aa0aa;stroke:#141414;stroke-width:3"/><polygon points="${spOctAttr(39, 44, 36)}" style="fill:#e23b2e;stroke:#141414;stroke-width:3.5;stroke-linejoin:round"/><polygon points="${spOctAttr(39, 44, 31)}" style="fill:none;stroke:#fff;stroke-width:3"/><text x="39" y="50" text-anchor="middle" style="font:800 17px 'Bricolage Grotesque',sans-serif;fill:#fff">STOP</text></g></svg></div>
+      <div class="watch"><svg viewBox="0 0 132 160" aria-hidden="true"><rect x="60" y="20" width="12" height="14" style="fill:#9aa0aa;stroke:#141414;stroke-width:3"/><rect x="52" y="6" width="28" height="16" rx="5" style="fill:#e23b2e;stroke:#141414;stroke-width:3.5"/><rect x="104" y="34" width="12" height="18" rx="4" transform="rotate(40 110 43)" style="fill:#9aa0aa;stroke:#141414;stroke-width:3"/><circle cx="66" cy="98" r="58" style="fill:#fffaf0;stroke:#141414;stroke-width:4"/><circle cx="66" cy="98" r="50" style="fill:none;stroke:#e23b2e;stroke-width:4;stroke-dasharray:4 9.1"/><text class="wl" x="66" y="117" text-anchor="middle">M</text><line class="hand1" x1="66" y1="98" x2="66" y2="54" style="stroke:#e23b2e;stroke-width:4;stroke-linecap:round"/><circle cx="66" cy="98" r="5" style="fill:#141414"/></svg></div>
+      <div class="yell">${chr(CH.pessoa("var(--p3)", "#3a2a1e", "STOP!", false, 0), "0 -40 160 240")}</div>`,
+    [["Letra", "O host sorteia uma letra que não se repete."], ["Corre!", "Preencha as categorias antes do tempo. Quem terminar aperta STOP."], ["Pontos", "Resposta única vale 10, repetida vale 5, e a galera vota no “não vale”."]], "sscene")}
   ${errLine()}`;
 }
 const PEOPLE_F = [["var(--p1)", "#3a2a1e"], ["var(--p2)", "#e8b04a"], ["var(--p5)", "#1c1c1c"], ["var(--p3)", "#6b3b1f"], ["var(--p4)", "#c9673a"]];
@@ -2809,6 +3575,63 @@ function cartaTransition(swap) {
   setTimeout(doSwap, D * g);
   setTimeout(() => { doSwap(); f.remove(); }, D + 40);
 }
+function stopEntry() {
+  return `<div id="stop" class="sp-entry"><button class="backbtn" data-act="unpick">← Jogos</button>
+    <h1 class="sp-title">Stop</h1>
+    <p class="sp-lead">Uma letra, um minuto e meio. Quem terminar primeiro aperta a bala: STOP!</p>
+    <div class="sp-form">${nameField()}
+      <button class="btn" data-act="create" ${S.joining ? "disabled" : ""}>${S.joining ? "Criando…" : "Criar sala"}</button>
+      <p class="sp-or">ou</p>${codeField()}
+      <button class="btn ghost" data-act="join" ${S.joining ? "disabled" : ""}>${S.joining ? "Entrando…" : "Entrar com código"}</button></div>
+    ${errLine()}</div>`;
+}
+/* transição Placa STOP: a placa cai do céu, se crava no chão (BLAM, tela treme, poeira), balança
+   e o octógono cresce até cobrir a tela; a entrada do Stop aparece por baixo. */
+const spOct = (cx, cy, R) => Array.from({ length: 8 }, (_, k) => { const a = (22.5 + 45 * k) * Math.PI / 180; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+const spOctAttr = (cx, cy, R) => spOct(cx, cy, R).map(p => p.map(v => v.toFixed(1)).join(",")).join(" ");
+function placaTransition(swap) {
+  const W = innerWidth, H = innerHeight, D = 1300, R = 112, C = [W / 2, Math.min(H * .42, 330)];
+  const f = document.createElement("div");
+  f.className = "placafx";
+  f.innerHTML = `<div class="shade"></div><div class="bigsign"><svg viewBox="0 0 300 720" aria-hidden="true">
+    <rect x="136" y="380" width="28" height="${Math.max(360, H)}" rx="6" style="fill:#9aa0aa;stroke:#141414;stroke-width:5"/>
+    <rect x="128" y="404" width="44" height="14" rx="4" style="fill:#6c727c;stroke:#141414;stroke-width:4"/>
+    <polygon points="${spOctAttr(150, 300, R + 8)}" style="fill:#141414"/>
+    <polygon points="${spOctAttr(150, 300, R)}" style="fill:#e23b2e"/>
+    <polygon points="${spOctAttr(150, 300, R - 10)}" style="fill:none;stroke:#fff;stroke-width:7"/>
+    <text x="150" y="322" text-anchor="middle" style="font:800 64px 'Bricolage Grotesque',sans-serif;fill:#fff;letter-spacing:-.02em">STOP</text>
+    <path d="M86 250 Q100 222 128 214" style="fill:none;stroke:rgba(255,255,255,.55);stroke-width:8;stroke-linecap:round"/></svg></div>
+    <div class="dust"></div><div class="dust"></div><div class="dust"></div><div class="comic">BLAM!</div><div class="cover"></div>`;
+  document.body.appendChild(f);
+  const at = (x, y) => `translate(${x}px,${y}px) translate(-50%,-50%)`;
+  const shade = f.querySelector(".shade"), s = f.querySelector(".bigsign"), inner = s.querySelector("svg"), cover = f.querySelector(".cover");
+  const ox = C[0] - 150, oy = C[1] - 300, ground = Math.min(H - 14, C[1] + 406);
+  s.style.transformOrigin = "150px 720px";
+  s.animate([
+    { transform: `translate(${ox}px,${oy - 760}px) rotate(-14deg)`, offset: 0, easing: "cubic-bezier(.55,0,1,.5)" },
+    { transform: `translate(${ox}px,${oy}px) rotate(0deg) scale(1,.9)`, offset: .26, easing: "ease-out" },
+    { transform: `translate(${ox}px,${oy}px) rotate(6deg) scale(1,1.03)`, offset: .36, easing: "ease-in-out" },
+    { transform: `translate(${ox}px,${oy}px) rotate(-3.5deg)`, offset: .45, easing: "ease-in-out" },
+    { transform: `translate(${ox}px,${oy}px) rotate(1.5deg)`, offset: .52, easing: "ease-in-out" },
+    { transform: `translate(${ox}px,${oy}px) rotate(0deg)`, offset: .58 },
+    { transform: `translate(${ox}px,${oy}px) rotate(0deg)`, offset: 1 }
+  ], { duration: D, fill: "both" });
+  shade.animate([{ opacity: 0 }, { opacity: .55, offset: .2 }, { opacity: .55 }], { duration: D, fill: "both" });
+  const g = .58, SE = Math.max(6, Math.hypot(W, H) / R);
+  inner.style.transformOrigin = "150px 300px";
+  inner.animate([{ transform: "scale(1)" }, { transform: "scale(1)", offset: g, easing: "cubic-bezier(.6,0,.35,1)" }, { transform: `scale(${SE})` }], { duration: D, fill: "both" });
+  [...inner.querySelectorAll("text,path")].forEach(n => n.animate([{ opacity: 1 }, { opacity: 1, offset: g }, { opacity: 0, offset: g + .12 }, { opacity: 0 }], { duration: D, fill: "both" }));
+  cover.animate([{ opacity: 0 }, { opacity: 0, offset: .86 }, { opacity: 1 }], { duration: D, fill: "both" });
+  [...f.querySelectorAll(".dust")].forEach((d, i) => { const dx = [-46, 46, 0][i], x = C[0] + [-30, 30, 0][i];
+    d.animate([{ transform: `${at(x, ground)} scale(.4)`, opacity: 1 }, { transform: `${at(x + dx, ground - 22)} scale(1.8)`, opacity: 0 }], { delay: D * .26, duration: 420, easing: "ease-out", fill: "both" }); });
+  const c = f.querySelector(".comic"), bx = Math.min(W - 60, C[0] + 96), by = C[1] - 150;
+  c.animate([{ transform: `${at(bx, by)} scale(.2) rotate(2deg)`, opacity: 1 }, { transform: `${at(bx, by)} scale(1.2) rotate(12deg)`, opacity: 1, offset: .3 }, { transform: `${at(bx, by)} scale(1) rotate(12deg)`, opacity: 1, offset: .75 }, { transform: `${at(bx, by - 16)} scale(1)`, opacity: 0 }], { delay: D * .27, duration: 460, fill: "both" });
+  setTimeout(() => { sfx("stopHit"); [f, $app].forEach(n => n.animate([{ transform: "none" }, { transform: "translate(-11px,7px)" }, { transform: "translate(9px,-5px)" }, { transform: "translate(-4px,3px)" }, { transform: "none" }], { duration: 300 })); }, D * .26);
+  let swapped = false;
+  const doSwap = () => { if (swapped) return; swapped = true; swap(); scrollTo(0, 0); };
+  setTimeout(doSwap, D);
+  setTimeout(() => { doSwap(); f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "both" }); setTimeout(() => f.remove(), 240); }, D + 30);
+}
 function caseTransition(swap) {
   sfx("paperDrop"); setTimeout(() => sfx("dust"), 380); setTimeout(() => sfx("stamp"), 500);
   const f = document.createElement("div");
@@ -2848,7 +3671,10 @@ function playerRow(id, extra = "") {
 function lobbyView() {
   const r = R(), ids = lobbyIds(), N = ids.length, host = isHost();
   let settings = "", err = "";
-  if (r.game === "duvido") {
+  if (r.game === "stop") {
+    err = stopConfigError(stopCfg(), N);
+    settings = stopLobbySettings(host);
+  } else if (r.game === "duvido") {
     const laps = r.settings.duv?.laps === 2 ? 2 : 1; err = N < 3 ? "Precisa de pelo menos 3 jogadores." : "";
     settings = `<div class="panel"><h3>Mesa da turma</h3>${dvTable(ids, { turn: ids[0] })}<p class="dv-say">O lápis aponta quem começa. A vez anda no sentido horário.</p>
       <h3>Voltas na mesa</h3><div class="toggles">${[1, 2].map(k => `<button class="tg ${laps === k ? "on" : ""}" data-act="duv" data-v="${k}" ${host ? "" : "disabled"}>${k} volta${k > 1 ? "s" : ""}</button>`).join("")}</div>
@@ -3171,20 +3997,116 @@ function duvView() {
   return "";
 }
 
+/* ----- telas Stop (Tipo cinético) ----- */
+const spCol = i => PEOPLE_F[((i % PEOPLE_F.length) + PEOPLE_F.length) % PEOPLE_F.length];
+const spStrip = s => s.replace(/<g class="bubble"[\s\S]*?<\/g><\/g>$/, "</g>");
+const spBody = (i, word) => `<div class="ch">${word ? chr(CH.pessoa(spCol(i)[0], spCol(i)[1], word, false, i), "0 -40 160 240") : `<svg class="chr" viewBox="0 20 160 172" aria-hidden="true">${spStrip(CH.pessoa(spCol(i)[0], spCol(i)[1], "", false, i))}</svg>`}</div>`;
+const spUsed = (used, now) => `<div class="sp-used" aria-label="Letras já sorteadas">${(used || []).map(l => `<i class="${l === now ? "now" : ""}">${esc(l)}</i>`).join("") || `<span class="sp-say">Nenhuma letra sorteada ainda.</span>`}</div>`;
+const spName = id => id === uid ? "Você" : esc(nameOf(id));
+function stopLobbySettings(host) {
+  const c = stopCfg(), all = [...STOP_CATEGORIAS_PADRAO.map(x => x.name), ...c.custom], on = new Set(c.cats.map(stopNorm));
+  const dis = host ? "" : "disabled";
+  const seg = (items, cur, key) => `<div class="sp-seg">${items.map(([v, l]) => `<button class="${cur === v ? "on" : ""}" data-act="scfg" data-v="${key}:${v}" ${dis} ${cur === v ? 'aria-pressed="true"' : ""}>${l}</button>`).join("")}</div>`;
+  return `<div class="panel"><h3>Regras da rodada</h3>
+    <span class="sp-lab">Modo</span>${seg([["app", "Jogar no app"], ["papel", "Jogar no papel"]], c.mode, "mode")}
+    <span class="sp-lab">Categorias${c.mode === "papel" ? " (para copiar no papel)" : ""}</span>
+    <div class="sp-chips">${all.map((n, i) => { const custom = i >= STOP_CATEGORIAS_PADRAO.length, isOn = on.has(stopNorm(n));
+      return `<span class="c ${isOn ? "on" : ""}"><button data-act="scfg" data-v="cat:${i}" ${dis} aria-pressed="${isOn}">${esc(n)}</button>${custom && host ? `<button class="x" data-act="scfg" data-v="rm:${i}" aria-label="Remover ${esc(n)}">×</button>` : ""}</span>`; }).join("")}</div>
+    ${host ? `<div class="sp-add"><input type="text" id="scatnew" maxlength="${STOP_MAX_CAT_LEN}" placeholder="Adicionar categoria" aria-label="Nova categoria" autocomplete="off"><button data-act="scfg" data-v="add" aria-label="Adicionar categoria">+</button></div>` : ""}
+    <span class="sp-lab">Tempo</span>${seg(STOP_DURACOES.map(d => [d, d + "s"]), c.dur, "dur")}
+    <span class="sp-lab">Letras · ${c.letters.length} ligadas</span>
+    <div class="sp-letters">${STOP_LETRAS.map(l => `<button class="${c.letters.includes(l) ? "" : "off"}" data-act="scfg" data-v="let:${l}" ${dis} aria-pressed="${c.letters.includes(l)}">${l}</button>`).join("")}</div>
+    <span class="sp-lab">Rodadas</span>${seg(STOP_LIMITES.map(n => [n, n ? String(n) : "Sem limite"]), c.limit, "lim")}
+    ${host ? "" : `<p class="mut small" style="margin-top:8px">Só o host muda as regras.</p>`}</div>`;
+}
+function stopView() {
+  const r = R(), st = r.stop || {}, act = stopActive(), host = isHost();
+  const left = stopLettersLeft(st.letters, st.used).length;
+  const top = (a, b) => `<div class="sp-row"><span class="sp-chip">${a}</span><span class="sp-chip">${b}</span></div>`;
+  const endBtn = hostBar(btn("Encerrar partida", "send", { cls: "ghost sm" }));
+  const rk = stopRanking(r.scores || {}, r.names || {});
+  if (r.phase === "sDraw") {
+    const next = (st.round || 0) + 1;
+    return `${top(`Rodada ${next}${st.limit ? " de " + st.limit : ""}`, `${left} letra${left === 1 ? "" : "s"} sobrando`)}
+      <p class="sp-h">Rodada ${next}</p>
+      ${host ? `<button class="sp-draw" data-act="sdraw">Sortear letra</button>` : `<p class="sp-wait">Esperando o host sortear…</p>`}
+      <span class="sp-lab">Já saíram</span>${spUsed(st.used)}
+      ${rk.length && st.round ? `<div class="sp-tbl">${rk.slice(0, 3).map(x => `<div class="tr"><span class="rk">${x.pos}</span><span class="nm">${spName(x.uid)}</span><span></span><span class="tt">${x.pts}</span></div>`).join("")}</div>` : ""}
+      ${endBtn}`;
+  }
+  if (r.phase === "sPlay") {
+    const ended = !!st.endedAt, me = act.includes(uid), pressed = isDone(uid, "stop"), lock = ended || pressed || !me;
+    const head = `<div class="sp-top"><span class="sp-letter" aria-label="Letra ${esc(st.letter)}">${esc(st.letter)}</span><div class="sp-timer" id="stoptimer" role="timer" aria-live="off"><span class="ring"></span><span><small>Tempo</small><span class="t">${Math.floor(st.dur / 60)}:${String(st.dur % 60).padStart(2, "0")}</span></span></div></div>`;
+    const banner = ended ? `<div class="sp-banner">${st.endBy === "stop" ? `STOP! <small>${st.stopper === uid ? "Você apertou" : esc(nameOf(st.stopper)) + " apertou"}. Recolhendo respostas…</small>` : st.endBy === "host" ? `Rodada encerrada. <small>Pelo host. Recolhendo respostas…</small>` : `Tempo! <small>Recolhendo respostas…</small>`}</div>`
+      : pressed ? `<div class="sp-banner">Você gritou STOP! <small>Parando a rodada para todo mundo…</small></div>` : "";
+    const body = st.mode === "papel"
+      ? `<p class="sp-say"><b>Escreva no seu papel.</b> O app só cuida da letra e do tempo.</p>${st.cats.length ? `<div class="sp-paperlist">${st.cats.map((c, i) => `<span data-n="${i + 1}">${esc(c)}</span>`).join("")}</div>` : ""}`
+      : `<div class="sp-cats">${st.cats.map((c, i) => { const v = SP.draft[c] || ""; return `<label class="sp-cat ${v.trim() ? "done" : ""}"><span class="ln">${i + 1}</span><span class="nm">${esc(c)}</span><input type="text" id="sa-${i}" data-si="${i}" value="${esc(v)}" maxlength="${STOP_MAX_ANSWER_LEN}" placeholder="${esc(st.letter)}…" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" ${lock ? "disabled" : ""}></label>`; }).join("")}</div>`;
+    return `${head}${banner}${body}
+      ${me ? `<div class="sp-stopwrap"><button class="sp-stop" data-act="sstop" ${lock ? "disabled" : ""}>STOP</button></div>` : `<p class="sp-say">Você entra na próxima rodada.</p>`}
+      ${!ended ? hostBar(btn("Encerrar rodada", "force", { cls: "ghost sm" })) : ""}`;
+  }
+  if (r.phase === "sReview") {
+    const cats = st.cats || [], i = Math.max(0, Math.min(SP.cat, cats.length - 1)), cat = cats[i], res = stopPreview(), mine = new Set(stopVotesOf(uid));
+    const row = id => { const a = res.perAnswer[id]?.[cat] || { text: "", points: 0, votes: 0 }, key = stopAnswerKey(id, cat), empty = !a.text;
+      const note = a.annulled ? ` · anulada ${a.votes} de ${act.length - 1}` : !empty && !a.valid ? " · não começa com " + esc(st.letter) : "";
+      return `<div class="sp-ans ${a.annulled ? "x" : ""} ${empty ? "empty" : ""}"><span class="w"><b>${empty ? "—" : esc(a.text)}</b><small>${spName(id)}${note}</small></span><span class="pts ${a.points === 5 ? "p5" : a.points ? "" : "p0"}">${a.points}</span>${empty || id === uid || !act.includes(uid) ? "<span></span>" : `<button class="veto ${mine.has(key) ? "on" : ""}" data-act="svote" data-v="${esc(key)}" aria-pressed="${mine.has(key)}">Não vale${a.votes ? " · " + a.votes : ""}</button>`}</div>`; };
+    const groups = {}, singles = [];
+    act.forEach(id => { const a = res.perAnswer[id]?.[cat]; if (a?.repeated) (groups[a.norm] = groups[a.norm] || []).push(id); else singles.push(id); });
+    return `${top("Correção", `Letra ${esc(st.letter)}`)}
+      <div class="sp-nav"><button data-act="scat" data-v="-1" ${i <= 0 ? "disabled" : ""} aria-label="Categoria anterior">←</button><span>${i + 1} de ${cats.length}</span><button data-act="scat" data-v="1" ${i >= cats.length - 1 ? "disabled" : ""} aria-label="Próxima categoria">→</button></div>
+      <p class="sp-h">${esc(cat || "")} · letra <em>${esc(st.letter)}</em></p>
+      <div class="sp-corr">${Object.values(groups).map(ids => `<div class="sp-grp"><small>Repetida · 5 pontos cada</small>${ids.map(row).join("")}</div>`).join("")}${singles.map(row).join("")}</div>
+      <p class="sp-say">Toque em <b>Não vale</b> nas respostas que não valem. A maioria anula.</p>
+      ${hostBar(btn("Confirmar correção", "sconfirm", { cls: "mint" }))}${endBtn}`;
+  }
+  if (r.phase === "sPaper") {
+    const sent = stopPP(uid), me = act.includes(uid);
+    return `${top("Modo papel", "Tempo esgotado")}<p class="sp-h">Quantos pontos você fez?</p>
+      ${!me ? `<p class="sp-say">Você entra na próxima rodada.</p>` : sent ? `<div class="sp-banner">Enviado: ${sent.v} <small>Esperando os outros…</small></div>`
+        : `<span class="sp-lab">Seus pontos na rodada · letra ${esc(st.letter)}</span>
+        <div class="sp-step"><button data-act="spp" data-v="-5" aria-label="Menos 5">−</button><input type="text" id="sppv" inputmode="numeric" value="${SP.pp}" aria-label="Pontos" autocomplete="off"><button data-act="spp" data-v="5" aria-label="Mais 5">+</button></div>
+        <div class="sp-quick"><button data-act="spp" data-v="5">+5</button><button data-act="spp" data-v="10">+10</button><button data-act="spp" data-v="z">0</button></div>
+        ${btn("Confirmar pontos", "sppsend", { cls: "mint" })}`}
+      <p class="mut small center">${act.filter(id => stopPP(id)).length}/${act.length} mandaram${act.filter(id => !stopPP(id)).length && act.filter(id => !stopPP(id)).length <= 4 ? " · faltam " + act.filter(id => !stopPP(id)).map(id => esc(nameOf(id))).join(", ") : ""}</p>
+      ${hostBar(btn("Fechar pontos sem esperar", "force", { cls: "ghost sm" }))}${endBtn}`;
+  }
+  if (r.phase === "sScore") {
+    const res = st.result || {}, over = stopGameOverReason(st);
+    return `${top(`Rodada ${st.round} · letra ${esc(st.letter)}`, "Placar")}<p class="sp-h">Placar da rodada</p>
+      <div class="sp-tbl"><div class="tr th"><span>#</span><span>Jogador</span><span style="text-align:right">Rod.</span><span style="text-align:right">Total</span></div>
+      ${rk.map(x => `<div class="tr"><span class="rk">${x.pos}</span><span class="nm">${spName(x.uid)}</span><span class="rp">+${(res.perPlayer || {})[x.uid] || 0}</span><span class="tt">${x.pts}</span></div>`).join("")}</div>
+      ${res.missing?.length ? `<p class="mut small">Ficaram com 0 por não mandar: ${res.missing.map(id => esc(nameOf(id))).join(", ")}.</p>` : ""}
+      ${host ? btn(over ? "Ver ranking" : "Próxima rodada", "snext", { cls: "mint" }) : `<p class="sp-say">Esperando o host…</p>`}${over ? "" : endBtn}`;
+  }
+  if (r.phase === "sEnd") {
+    const idx = id => Math.max(0, Object.keys(r.names || {}).indexOf(id)), pod = rk.slice(0, 3);
+    const reason = { limit: "Acabaram as rodadas.", letters: "Acabaram as letras.", host: "O host encerrou a partida." }[st.endReason] || "";
+    const blk = (x, cls) => x ? `<div class="${cls}">${spBody(idx(x.uid), cls === "p1" ? "STOP!" : "")}<div class="blk"><b>${x.pos}</b>${spName(x.uid)} · ${x.pts}</div></div>` : "";
+    return `<p class="sp-h">Ranking <em>final</em></p>${reason ? `<p class="sp-say">${reason}</p>` : ""}
+      <div class="sp-pod">${blk(pod[1], "p2")}${blk(pod[0], "p1")}${blk(pod[2], "p3")}</div>
+      <div class="sp-tbl"><div class="tr th"><span>#</span><span>Jogador</span><span></span><span style="text-align:right">Pontos</span></div>
+      ${rk.map(x => `<div class="tr"><span class="rk">${x.pos}</span><span class="nm">${spName(x.uid)}</span><span></span><span class="tt">${x.pts}</span></div>`).join("")}</div>
+      ${hostBar(btn("Jogar de novo", "lobby", { cls: "mint" }))}`;
+  }
+  return "";
+}
+
 /* ---------- render ---------- */
 let lastHtml = "";
 function render() {
+  stopEffects();
   soundDirector();
   const a = document.activeElement, fid = a && a.id, val = a && "value" in a ? a.value : null;
-  const saved = {}; ["nome", "codigo", "dica"].forEach(id => { const el = document.getElementById(id); if (el) saved[id] = el.value; });
+  const saved = {}; ["nome", "codigo", "dica", "scatnew"].forEach(id => { const el = document.getElementById(id); if (el) saved[id] = el.value; });
   const g = R()?.game;
-  document.documentElement.dataset.theme = S.fatal ? "crimson" : !S.code ? (S.pick === "detetive" ? "case" : S.pick === "impostor" ? "imp" : S.pick === "duvido" ? "duv" : "fun") : (g === "detetive" ? "case" : g === "duvido" || (!R() && S.pick === "duvido") ? "duv" : g === "impostor" || (!R() && S.pick === "impostor") ? "imp" : "crimson");
+  document.documentElement.dataset.theme = S.fatal ? "crimson" : !S.code ? (S.pick === "detetive" ? "case" : S.pick === "impostor" ? "imp" : S.pick === "duvido" ? "duv" : S.pick === "stop" ? "stop" : "fun") : (g === "detetive" ? "case" : g === "stop" || (!R() && S.pick === "stop") ? "stop" : g === "duvido" || (!R() && S.pick === "duvido") ? "duv" : g === "impostor" || (!R() && S.pick === "impostor") ? "imp" : "crimson");
   const html = view();
   if (html === lastHtml) return;
   lastHtml = html;
   $app.innerHTML = html;
   $app.classList.toggle("home", false);
-  const tc = { fun: "#ffd23f", case: "#191512", imp: "#0e0e10", duv: "#fbfdff" }[document.documentElement.dataset.theme] || "#0a0a0a";
+  const tc = { fun: "#ffd23f", case: "#191512", imp: "#0e0e10", duv: "#fbfdff", stop: "#f2efe8" }[document.documentElement.dataset.theme] || "#0a0a0a";
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", tc);
   if (!S.code && S.pick && !render.focused) { const n = document.getElementById("nome"), c = document.getElementById("codigo"); if (n && c && c.value && !n.value) { n.focus(); render.focused = true; } }
   initSwipes();
@@ -3200,7 +4122,7 @@ function toast(msg) {
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
   const act = b.dataset.act, f = ACT[act];
-  const snd = { vote: "vote", act: "vote", unpick: "back", leave: "back", pick: null, clue: null, guess: "vote" }[act];
+  const snd = { vote: "vote", act: "vote", unpick: "back", leave: "back", pick: null, clue: null, guess: "vote", svote: null, sstop: null, sdraw: null }[act];
   if (snd !== null) sfx(snd || "click");
   if (f) { S.err = ""; f(b.dataset.v, b); }
 });
