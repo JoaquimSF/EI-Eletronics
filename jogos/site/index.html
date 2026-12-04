@@ -922,6 +922,26 @@ html[data-theme="imp"]{--mix-bg:#141414;--mix-fg:#f3eee6;--mix-acc:#ff6b57;--mix
     },
     hmm: function (E, out, t, m1, m2) {
       tone(E, { out: out, t: t, f: mf(m1), f2: mf(m2), gl: 0.22, type: 'triangle', a: 0.03, dur: 0.28, r: 0.12, vol: 0.09, fc: 1900, q: 1, vib: [6, 25, 0.2], pan: -0.2, rv: 0.25 });
+    },
+    snare: function (E, out, t, v) {
+      noise(E, { out: out, t: t, fc: 1900, q: 0.8, d: 0.14, vol: 0.26 * v, rv: 0.15 });
+      tone(E, { out: out, t: t, f: 210, f2: 160, d: 0.07, vol: 0.14 * v, type: 'triangle' });
+      noise(E, { out: out, t: t, ft: 'highpass', fc: 5000, d: 0.05, vol: 0.08 * v });
+    },
+    wood: function (E, out, t, v, hi) {
+      tone(E, { out: out, t: t, f: hi ? 1250 : 930, d: 0.04, vol: 0.1 * v, pan: -0.25 });
+      noise(E, { out: out, t: t, fc: hi ? 1250 : 930, q: 8, d: 0.015, vol: 0.09 * v, pan: -0.25 });
+    },
+    rbass: function (E, out, t, m, v) {
+      tone(E, { out: out, t: t, f: mf(m), type: 'sawtooth', d: 0.14, vol: 0.08 * v, fc: 2400, fc2: 450, q: 4, fgl: 0.12 });
+      tone(E, { out: out, t: t, f: mf(m), d: 0.16, vol: 0.05 * v });
+    },
+    brass: function (E, out, t, notes, len, v) {
+      for (var k = 0; k < notes.length; k++) {
+        var f = mf(notes[k]), pan = (k / Math.max(1, notes.length - 1) - 0.5) * 0.6;
+        tone(E, { out: out, t: t, f: f, type: 'sawtooth', det: -8, a: 0.015, d: len, vol: 0.035 * v, fc: 3400, fc2: 700, q: 1.2, fgl: len, pan: pan, rv: 0.2 });
+        tone(E, { out: out, t: t, f: f, type: 'sawtooth', det: 8, a: 0.015, d: len, vol: 0.035 * v, fc: 3400, fc2: 700, q: 1.2, fgl: len, pan: -pan });
+      }
     }
   };
 
@@ -974,6 +994,17 @@ html[data-theme="imp"]{--mix-bg:#141414;--mix-fg:#f3eee6;--mix-acc:#ff6b57;--mix
     for (var j = 0; j < offs.length; j++) if (chordTone(m + offs[j], ch)) return m + offs[j];
     return m;
   }
+
+  /* Stop: A minor / dorian quiz-race (semitones from A) */
+  var SA = { i: [0, 3, 7], III: [3, 7, 10], IV: [5, 9, 12], v: [7, 10, 14], VI: [8, 12, 15], VII: [10, 14, 17] };
+  var STOP_PROGS = [
+    [SA.i, SA.VI, SA.VII, SA.i, SA.i, SA.VI, SA.VII, SA.v],
+    [SA.i, SA.IV, SA.VI, SA.VII, SA.i, SA.IV, SA.VII, SA.VII],
+    [SA.VI, SA.VII, SA.i, SA.v, SA.VI, SA.VII, SA.i, SA.i],
+    [SA.IV, SA.VI, SA.VII, SA.i, SA.IV, SA.VI, SA.III, SA.VII]
+  ];
+  var STOP_STABS = [[0, 3, 6, 10, 16, 19, 22], [0, 6, 12, 14, 16, 22, 28], [0, 3, 8, 11, 16, 24, 27, 30], [2, 6, 10, 18, 22, 26], [0, 10, 16, 26]];
+  var STOP_BASS = [[0, 12, 0, 12, 0, 12, 0, 12], [0, 0, 12, 0, 0, 12, 0, 7], [0, 12, 7, 12, 0, 12, 10, 12]];
 
   var THEMES = {
     home: {
@@ -1213,6 +1244,57 @@ html[data-theme="imp"]{--mix-bg:#141414;--mix-fg:#f3eee6;--mix-acc:#ff6b57;--mix
           I.hmm(E, o, t, hm + 7, hm + 13);
         }
       }
+    },
+
+    stop: {
+      bpm: 128, swing: 0, gain: 1.1,
+      init: function (P) { P.st = {}; P.lpBase = function (x) { return 3800 + 14000 * x * x; }; P.lp.frequency.value = P.lpBase(P.E.intensity); },
+      step: function (P, bar, s, t) {
+        var E = P.E, o = P.out, r = P.rng, st = P.st, x = E.intensity, cyc = bar % 16, B = cyc >= 8, k;
+        if (s === 0) {
+          P.sd = 60 / (P.th.bpm * (1 + 0.07 * x)) / 4; // tempo tightens up to +7% with intensity
+          if (cyc === 0) { st.pa = STOP_PROGS[r() < 0.5 ? 0 : 1]; st.pb = STOP_PROGS[r() < 0.5 ? 2 : 3]; }
+          st.ch = (B ? st.pb : st.pa)[cyc % 8];
+          if (cyc % 2 === 0) { st.stab = pick(r, STOP_STABS); st.stabOn = r() < 0.85; }
+          if (cyc % 4 === 0) { st.arp = B || r() < 0.25; st.bp = pick(r, STOP_BASS); }
+          if (cyc === 0 && bar > 0) noise(E, { out: o, t: t, ft: 'highpass', fc: 5000, a: 0.005, d: 1.2, vol: 0.06, rv: 0.3 });
+          if (x > 0.5 && cyc % 2 === 0) I.riser(E, o, t, P.sd * 32, 0.4 + 0.5 * x);
+        }
+        var sd = P.sd, ch = st.ch, root = ch[0], fill = cyc % 8 === 7 && s >= 8;
+        // drums: four-on-the-floor kick, backbeat snare, snare-roll fill every 8 bars
+        if (s % 4 === 0 && !(fill && s >= 12)) I.kick(E, o, t, s === 0 ? 0.85 : 0.72);
+        if ((s === 4 || s === 12) && !fill) I.snare(E, o, t, 1);
+        if (fill && (s % 2 === 0 || s >= 12)) I.snare(E, o, t, 0.45 + (s - 8) * 0.08);
+        // ticking clock motif + hats (double-time with intensity)
+        if (s % 2 === 0) I.wood(E, o, t, (s / 2) % 2 === 0 ? 1 : 0.7, (s / 2) % 2 === 0);
+        else if (x > 0.6) I.wood(E, o, t, 0.45, false);
+        if (s % 4 === 2) I.hat(E, o, t, 1.1, 0.2);
+        else if (x > 0.3 && s % 2 === 1) I.hat(E, o, t, 0.4 + 0.5 * x, -0.15);
+        else if (B && s % 4 === 0 && r() < 0.5) I.hat(E, o, t, 0.5, 0.1);
+        // pumping octave bass
+        if (s % 2 === 0 && !(fill && s === 14)) {
+          var bm = 45 + root; if (bm > 50) bm -= 12;
+          I.rbass(E, o, t, bm + st.bp[(s / 2) % 8], s % 4 === 0 ? 1 : 0.8);
+        }
+        // brass stabs (2-bar rhythm patterns)
+        if (st.stabOn && st.stab.indexOf(s + (cyc % 2) * 16) >= 0 && !fill) {
+          var vo = [];
+          for (k = 0; k < 3; k++) { var cm = 57 + ch[k]; if (cm < 60) cm += 12; if (cm > 74) cm -= 12; vo.push(cm); }
+          vo.push(vo[0] + 12);
+          I.brass(E, o, t, vo, s === 0 ? 0.3 : 0.13, s === 0 ? 1.8 : 1.5);
+        }
+        // offbeat synth-chord pulse (mid presence for phone speakers)
+        if (s % 4 === 2 && !fill) {
+          for (k = 0; k < 3; k++) { var om = 69 + ch[k]; if (om > 81) om -= 12; tone(E, { out: o, t: t, f: mf(om), type: 'square', d: 0.1, vol: 0.045, fc: 2200, fc2: 700, q: 1, pan: (k - 1) * 0.3 }); }
+        }
+        // 16th arpeggio in B section
+        if (st.arp && !fill) {
+          var am = 69 + ch[s % 3] + (s >= 8 ? 12 : 0);
+          tone(E, { out: o, t: t, f: mf(am), type: 'square', d: 0.08, vol: 0.022, fc: 2600 + x * 2000, fc2: 900, pan: 0.3, rv: 0.15 });
+        }
+        // tension: alarm minor seconds near the end of the timer
+        if (x > 0.7 && s % 4 === 0) tone(E, { out: o, t: t, f: mf(76 + ((s / 4) % 2)), type: 'square', d: 0.08, vol: 0.03 * x, fc: 2500, pan: -0.3 });
+      }
     }
   };
 
@@ -1253,7 +1335,8 @@ html[data-theme="imp"]{--mix-bg:#141414;--mix-fg:#f3eee6;--mix-acc:#ff6b57;--mix
   /* ---------- SFX ---------- */
   var SFX_ORDER = ['click', 'back', 'swipe', 'cardFlip', 'join', 'start', 'stamp', 'paperDrop', 'dust', 'spotlight', 'lock',
     'revealAssassino', 'revealDetetive', 'revealAnjo', 'revealCivil', 'revealNarrador', 'revealCrew', 'revealImpostor',
-    'night', 'dawn', 'kill', 'saved', 'vote', 'clue', 'yourTurn', 'tick', 'win', 'lose', 'error', 'toast', 'pen', 'bell'];
+    'night', 'dawn', 'kill', 'saved', 'vote', 'clue', 'yourTurn', 'tick', 'win', 'lose', 'error', 'toast', 'pen', 'bell',
+    'spin', 'letter', 'go', 'countdown', 'stopHit', 'timeUp', 'invalid', 'point'];
 
   // each returns its approximate length in seconds
   var SFX = {
@@ -1475,6 +1558,65 @@ html[data-theme="imp"]{--mix-bg:#141414;--mix-fg:#f3eee6;--mix-acc:#ff6b57;--mix
       l.start(t);
       route(E, l, g, { out: o, rv: 0.35 }, end, oscs.concat([lg, am]));
       return 0.85;
+    },
+    spin: function (E, o, t) {
+      // letter roulette: clicks speed up, then slow down to a stop
+      var tt = 0, L = 1.15, n = 0;
+      noise(E, { out: o, t: t, a: 0.3, d: 0.85, fc: 700, fc2: 1600, q: 1.2, vol: 0.05 });
+      while (tt < L) {
+        var p = tt / L, last = false;
+        noise(E, { out: o, t: t + tt, fc: 3200, q: 5, d: 0.012, vol: 0.26 });
+        tone(E, { out: o, t: t + tt, f: n % 2 ? 1400 : 1550, d: 0.012, vol: 0.06 });
+        tt += p < 0.3 ? 0.1 - 0.072 * (p / 0.3) : 0.028 + 0.15 * Math.pow((p - 0.3) / 0.7, 2);
+        n++;
+      }
+      return L + 0.1;
+    },
+    letter: function (E, o, t) {
+      I.kick(E, o, t, 1.2); I.snare(E, o, t, 1);
+      [57, 64, 69, 73, 76].forEach(function (m, k) { tone(E, { out: o, t: t, f: mf(m), type: 'sawtooth', det: k % 2 ? 6 : -6, a: 0.01, d: 0.5, vol: 0.035, fc: 4200, fc2: 900, rv: 0.3 }); });
+      I.chime(E, o, t + 0.04, 93, 0.7, 0.2, 0.9);
+      for (var k = 0; k < 6; k++) tone(E, { out: o, t: t + 0.06 + k * 0.05, f: 3000 + Math.random() * 3000, d: 0.09, vol: 0.03, pan: Math.random() - 0.5, rv: 0.4 });
+      return 0.9;
+    },
+    go: function (E, o, t) {
+      // referee whistle, then a short "valendo" brass fanfare
+      tone(E, { out: o, t: t, f: 2900, a: 0.01, dur: 0.26, r: 0.04, vol: 0.09, vib: [32, 90, 0.01] });
+      noise(E, { out: o, t: t, a: 0.01, dur: 0.26, r: 0.04, fc: 2900, q: 3, vol: 0.06 });
+      I.brass(E, o, t + 0.34, [67, 71, 74], 0.1, 1);
+      I.brass(E, o, t + 0.48, [72, 76, 79, 84], 0.45, 1.1);
+      I.kick(E, o, t + 0.48, 1); I.snare(E, o, t + 0.48, 0.9);
+      return 1.05;
+    },
+    countdown: function (E, o, t) {
+      tone(E, { out: o, t: t, f: 2093, d: 0.05, vol: 0.11 });
+      noise(E, { out: o, t: t, fc: 4200, q: 6, d: 0.02, vol: 0.22 });
+      tone(E, { out: o, t: t, f: 1046, type: 'square', d: 0.03, vol: 0.03, fc: 3000 });
+      return 0.1;
+    },
+    stopHit: function (E, o, t) {
+      I.boom(E, o, t, 1.1); I.snare(E, o, t, 1.2);
+      noise(E, { out: o, t: t, ft: 'lowpass', fc: 3000, fc2: 200, d: 0.4, vol: 0.3 });
+      [45, 52, 57, 60].forEach(function (m) { tone(E, { out: o, t: t, f: mf(m), type: 'sawtooth', d: 0.5, vol: 0.05, fc: 3000, fc2: 400, rv: 0.3 }); });
+      [349, 415].forEach(function (f) { tone(E, { out: o, t: t + 0.12, f: f, f2: f * 0.94, gl: 0.35, type: 'sawtooth', a: 0.01, dur: 0.3, r: 0.08, vol: 0.05, fc: 2200, q: 1.5 }); });
+      noise(E, { out: o, t: t + 0.1, a: 0.02, d: 0.35, fc: 2500, fc2: 1200, q: 6, vol: 0.08 });
+      return 0.9;
+    },
+    timeUp: function (E, o, t) {
+      tone(E, { out: o, t: t, f: 98, type: 'sawtooth', a: 0.005, dur: 0.75, r: 0.04, vol: 0.07, fc: 1800, q: 1 });
+      tone(E, { out: o, t: t, f: 104, type: 'square', a: 0.005, dur: 0.75, r: 0.04, vol: 0.06, fc: 1800, q: 1 });
+      return 0.85;
+    },
+    invalid: function (E, o, t) {
+      tone(E, { out: o, t: t, f: 523, f2: 392, gl: 0.12, type: 'triangle', a: 0.01, dur: 0.14, r: 0.04, vol: 0.14, fc: 1500 });
+      tone(E, { out: o, t: t + 0.18, f: 392, f2: 262, gl: 0.2, type: 'triangle', a: 0.01, dur: 0.2, r: 0.06, vol: 0.14, fc: 1500, vib: [8, 30, 0.05] });
+      return 0.5;
+    },
+    point: function (E, o, t) {
+      tone(E, { out: o, t: t, f: 1319, type: 'square', d: 0.06, vol: 0.05, fc: 5000 });
+      tone(E, { out: o, t: t + 0.06, f: 1760, type: 'square', d: 0.2, vol: 0.05, fc: 5000 });
+      tone(E, { out: o, t: t + 0.06, f: 1760, d: 0.25, vol: 0.06, rv: 0.2 });
+      return 0.3;
     }
   };
 
@@ -1482,7 +1624,8 @@ html[data-theme="imp"]{--mix-bg:#141414;--mix-fg:#f3eee6;--mix-acc:#ff6b57;--mix
     stamp: [30, 20, 60], lock: [40, 30, 90], vote: [25], error: [60, 40, 60], yourTurn: [80, 60, 80], kill: [200, 80, 300],
     revealAssassino: [80, 40, 80, 40, 220], revealDetetive: [60, 60, 60], revealAnjo: [40, 90, 40], revealCivil: [50],
     revealNarrador: [40, 40, 40], revealCrew: [50, 30, 50], revealImpostor: [120, 60, 120, 60, 240], win: [50, 50, 50, 50, 150],
-    pen: [20, 30, 20], bell: [60, 40, 60]
+    pen: [20, 30, 20], bell: [60, 40, 60],
+    stopHit: [80, 40, 160], timeUp: [200], countdown: [15], letter: [40, 30, 40], invalid: [30, 30, 30]
   };
 
   /* ---------- offline rendering (previews / tests) ---------- */
@@ -1551,7 +1694,7 @@ html[data-theme="imp"]{--mix-bg:#141414;--mix-fg:#f3eee6;--mix-acc:#ff6b57;--mix
     if (cur) { cur.stop(t, FADE); cur = null; }
     if (want && THEMES[want]) {
       cur = new Player(E, want, t, FADE);
-      if (want === 'impostor') cur.setIntensity(E.intensity, t);
+      cur.setIntensity(E.intensity, t);
       players.push(cur);
       tick();
     }
