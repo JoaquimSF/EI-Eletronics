@@ -1,0 +1,551 @@
+<title>Transições Stop</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: page chrome (title, option tabs, play/reset) beside a fixed 390x720 phone stage that JS scales to fit.
+   Inside the stage: .sent (neutral Stop entry, own CSS block) under .home (Divertido), with .fx layer for transition pieces. */
+:root{
+  --ol:#0a0a0a;--sw:3.5px;
+  --k-skin:#f2c29b;--k-cheek:#e8907a;--k-eye:#ffffff;--k-pupil:#141414;--k-dark:#262626;--k-stripe:#e9e3d6;--k-mask:#111;
+  --k-blade:#d9dde3;--k-acc:#b11226;--k-shoe:#3a3a3a;--k-coat:#b8874f;--k-hat:#5b3a22;--k-pants:#3b4252;
+  --k-robe:#f7f3ea;--k-wing:#ffffff;--k-halo:#ffcf4a;--k-hair:#f0c35a;--k-pj:#6f9fd8;--k-pjdot:#e6f0ff;--k-cap:#4f7fc0;
+  --p1:#d0453b;--p2:#3f8f6a;--p3:#d9a13b;--p4:#4a78c2;--p5:#b11226;--acc:#b11226;
+  --fd:"Bricolage Grotesque",system-ui,sans-serif;
+  --bg:#ffd23f;--ink:#141414;--coral:#ff6b57;--teal:#1fb5a8;--navy:#24305e;--paper:#fffaf0;
+  --pg:#f3ead6;--pg-ink:#141414;--pg-mut:#5d5444;--pg-dot:rgba(20,20,20,.07);--pg-sh:#141414;
+  --s:1;color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#17140f;--pg-ink:#f4efe4;--pg-mut:#b9ad99;--pg-dot:rgba(255,255,255,.05);--pg-sh:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--pg:#17140f;--pg-ink:#f4efe4;--pg-mut:#b9ad99;--pg-dot:rgba(255,255,255,.05);--pg-sh:#000;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(var(--pg-dot) 1.5px,transparent 2px) 0 0/18px 18px,var(--pg);color:var(--pg-ink);font-family:"DM Sans",system-ui,sans-serif;font-size:16px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
+h1,h2,p{margin:0}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #ff6b57;outline-offset:3px}
+svg{overflow:visible}
+
+/* ---------- page chrome ---------- */
+.app{max-width:1040px;margin:0 auto;padding:18px 0 40px;display:grid;gap:18px}
+@media(min-width:900px){.app{grid-template-columns:minmax(0,1fr) 406px;gap:56px;align-items:center;min-height:100vh;padding-block:28px}}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.eyebrow{font:800 .78rem var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--pg-mut)}
+.side h1{font:800 clamp(1.7rem,6vw,3rem)/1 var(--fd);letter-spacing:-.02em}
+.side .intro{color:var(--pg-mut);max-width:44ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{min-height:46px;padding:0 14px;border:3px solid #141414;border-radius:12px;background:#fffaf0;color:#141414;font:800 .95rem var(--fd);box-shadow:3px 3px 0 var(--pg-sh);transition:transform .1s,box-shadow .1s}
+.tab:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pg-sh)}
+.tab[aria-pressed="true"]{background:#24305e;color:#fff}
+.desc{min-height:3em;color:var(--pg-ink);max-width:46ch}
+.desc b{font-family:var(--fd)}
+.desc .dur{display:inline-block;margin-left:6px;padding:1px 8px;border:2px solid currentColor;border-radius:999px;font:700 .78rem var(--fd);vertical-align:2px}
+.actions{display:flex;gap:10px}
+.play,.again{min-height:56px;border:3px solid #141414;border-radius:14px;font:800 1.12rem var(--fd);box-shadow:5px 5px 0 var(--pg-sh);transition:transform .1s,box-shadow .1s}
+.play{flex:1;background:#ff6b57;color:#fff;max-width:300px}
+.again{padding:0 20px;background:#fffaf0;color:#141414}
+.play:active,.again:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--pg-sh)}
+.hint{font-size:.85rem;color:var(--pg-mut)}
+
+.stagecol{display:flex;justify-content:center;min-width:0}
+.fit{position:relative;width:calc(406px * var(--s));height:calc(736px * var(--s));flex:none}
+.phone{position:absolute;left:0;top:0;width:406px;height:736px;padding:8px;border-radius:48px;background:#141414;transform:scale(var(--s));transform-origin:0 0;box-shadow:0 2px 0 3px #3a3a3a inset,10px 12px 0 rgba(0,0,0,.18)}
+.screen{position:relative;width:390px;height:720px;border-radius:40px;overflow:hidden;background:#eef0f3;isolation:isolate;contain:paint}
+
+
+/* ---------- stage layers / states ---------- */
+.home,.sent{position:absolute;inset:0}
+.sent{z-index:1}.home{z-index:2}
+.fx{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.screen[data-state="home"] .sent{visibility:hidden}
+.screen[data-state="end"] .home{visibility:hidden}
+.screen[data-state="playing"] .home{pointer-events:none}
+
+/* ---------- HOME · Divertido (index.html homeView + new Stop card) ---------- */
+.home{--fink:#141414;--fbg:#ffd23f;--ink:#141414;--grape:#7b5cd6;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;padding:26px 18px 14px;display:flex;flex-direction:column}
+.home .logo{display:flex;flex-wrap:wrap;gap:6px}
+.home .logo span{font:800 42px/1 var(--fd);padding:3px 12px 7px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--paper);animation:wob 3s ease-in-out infinite}
+.home .logo span:nth-child(1){rotate:-3deg;background:var(--coral);color:#fff}
+.home .logo span:nth-child(2){rotate:2deg;animation-delay:.3s}
+.home .logo span:nth-child(3){rotate:-1.5deg;background:var(--teal);color:#fff;animation-delay:.6s}
+@keyframes wob{50%{translate:0 -4px}}
+.home .say{font-size:15.5px;font-weight:500;max-width:32ch;margin-top:14px}
+.home .pickt{font:800 21px var(--fd);margin:18px 0 10px}
+.gcard .swipe{border-radius:22px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.spanel{padding:18px;display:flex;flex-direction:column;gap:9px}
+.g-stop .spanel{background:var(--grape);color:#fff;cursor:pointer;touch-action:manipulation}
+.home .pill{align-self:flex-start;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:3px 11px;font-weight:700;font-size:13px}
+.spanel h2{font:800 38px/1 var(--fd)}
+.spanel p{font-size:14.5px;font-weight:500;max-width:32ch}
+.sscene{position:relative;height:176px}
+.sscene>*{position:absolute}
+.sscene svg{display:block;width:100%;height:auto}
+.sscene .watch{left:50%;top:4px;width:132px;margin-left:-66px}
+.sscene .sign{left:6px;bottom:0;width:78px}
+.sscene .yell{right:-4px;bottom:-6px;width:96px}
+.g-stop .walk,.g-stop .leg,.g-stop .arm{animation:none}
+.wl{font:800 54px var(--fd);fill:#141414}
+.hand1{transform-origin:66px 98px;animation:tick 4s steps(16) infinite}
+@keyframes tick{to{transform:rotate(360deg)}}
+.signsw{transform-origin:39px 150px;animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-5deg)}}
+.home .play{align-self:stretch;min-height:54px;font:800 17px var(--fd);border:3px solid var(--ink);border-radius:14px;background:var(--fbg);color:var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.home .play:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.home .hint{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-inline:4px;font-weight:700;font-size:13px}
+.home .dots{display:flex;gap:5px}
+.home .dots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink)}
+.home .dots i.on{background:var(--ink);width:20px;border-radius:6px}
+
+/* ---------- END · Stop entry (neutral placeholder: restyle freely, nothing else depends on it) ---------- */
+.sent{--st-bg:#eef0f3;--st-fg:#16181d;--st-mut:#636874;--st-line:#d3d7de;--st-card:#ffffff;--st-acc:#16181d;
+  background:linear-gradient(rgba(22,24,29,.045) 1px,transparent 1px) 0 0/100% 28px,var(--st-bg);color:var(--st-fg);font-family:"DM Sans",sans-serif;padding:46px 24px 26px;display:flex;flex-direction:column;gap:12px}
+.sent .st-eyebrow{font:700 12px "Space Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--st-mut)}
+.sent .st-head{display:flex;align-items:center;gap:14px}
+.sent h1{font:800 66px/.95 var(--fd);letter-spacing:-.03em}
+.sent .st-letter{width:58px;height:58px;border-radius:14px;background:var(--st-fg);color:var(--st-bg);display:grid;place-items:center;font:800 34px/1 var(--fd)}
+.sent .st-line{color:var(--st-mut);font-size:15.5px;max-width:30ch}
+.sent .st-cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sent .st-cats span{padding:5px 11px;border-radius:999px;border:1.5px solid var(--st-line);background:var(--st-card);font:600 13px "Space Grotesk",sans-serif;color:var(--st-mut)}
+.sent .st-form{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.sent label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13px;color:var(--st-mut)}
+.sent input{min-height:50px;border-radius:12px;border:1.5px solid var(--st-line);background:var(--st-card);color:var(--st-fg);padding:0 14px;font:500 16px "DM Sans",sans-serif}
+.sent input.code{text-transform:uppercase;letter-spacing:.3em;text-align:center;font:700 18px "Space Grotesk",sans-serif}
+.sent .st-btn{min-height:52px;border-radius:12px;border:0;background:var(--st-acc);color:var(--st-bg);font:800 17px var(--fd)}
+.sent .st-btn.o{background:transparent;color:var(--st-fg);border:1.5px solid var(--st-fg)}
+.sent .st-or{text-align:center;font-size:12px;color:var(--st-mut);letter-spacing:.1em}
+
+/* ---------- characters (copied from modelos2.html) ---------- */
+/* personagens compartilhados (Noite Carmesim) */
+svg.chr{overflow:visible}
+.ol{stroke:var(--ol);stroke-width:var(--sw);stroke-linejoin:round}
+.line{fill:none;stroke:var(--k-pupil);stroke-width:3px;stroke-linecap:round}
+.lo{fill:none;stroke:var(--ol);stroke-width:calc(14px + var(--sw) * 2);stroke-linecap:round}
+.li{fill:none;stroke-width:14px;stroke-linecap:round}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.sneak{animation:sneak 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sneak{25%{transform:translateX(-5px) rotate(-3deg)}75%{transform:translateX(5px) rotate(3deg)}}
+.eyes{animation:look 3.2s ease-in-out infinite}
+@keyframes look{0%,20%{transform:translateX(0)}30%,50%{transform:translateX(-3px)}60%,80%{transform:translateX(3px)}}
+.flap-l{animation:flapl 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 30%}
+.flap-r{animation:flapr 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 30%}
+@keyframes flapl{50%{transform:rotate(16deg)}}
+@keyframes flapr{50%{transform:rotate(-16deg)}}
+.halo{animation:halo 2s ease-in-out infinite}
+@keyframes halo{50%{transform:translateY(-5px)}}
+.twinkle{animation:twk 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes twk{50%{transform:scale(.3);opacity:.3}}
+.scan{animation:scan 2.8s ease-in-out infinite;transform-box:view-box;transform-origin:120px 124px}
+@keyframes scan{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-22deg)}}
+.zzz{animation:zz 3s ease-in infinite;opacity:0}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-22px)}}
+.flame{animation:flame .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flame{to{transform:scale(.85,1.12) rotate(4deg)}}
+.sweat{animation:swt 1.6s ease-in infinite}
+@keyframes swt{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+.bubble{animation:bub 3s ease-in-out infinite}
+@keyframes bub{50%{transform:translateY(-3px)}}
+.walk{animation:wbob .45s ease-in-out infinite alternate}
+@keyframes wbob{to{transform:translateY(-3px)}}
+.leg{animation:leg .45s ease-in-out infinite alternate;transform-box:view-box;transform-origin:68px 150px}
+.leg2{animation-direction:alternate-reverse;transform-origin:92px 150px}
+@keyframes leg{from{transform:rotate(12deg)}to{transform:rotate(-12deg)}}
+.arm{animation:arm .45s ease-in-out infinite alternate-reverse;transform-box:view-box;transform-origin:50px 118px}
+.arm2{animation-direction:alternate;transform-origin:110px 118px}
+@keyframes arm{from{transform:rotate(10deg)}to{transform:rotate(-10deg)}}
+
+/* ---------- transition pieces ---------- */
+.fx>*{position:absolute;left:0;top:0}
+.shade{inset:0;width:390px;height:720px;background:#000;opacity:0}
+.comic{font:800 46px/1 var(--fd);color:#ffd23f;-webkit-text-stroke:3px #141414;paint-order:stroke fill;white-space:nowrap;opacity:0}
+.dust{width:30px;height:30px;border-radius:50%;background:#fffaf0;border:3px solid #141414;opacity:0}
+/* roleta */
+.reel{width:170px;height:200px;border-radius:22px;background:#7b5cd6;border:4px solid #141414;box-shadow:8px 8px 0 #141414;will-change:transform}
+.reel .win{position:absolute;left:16px;right:16px;top:22px;bottom:22px;border-radius:12px;background:#fffaf0;border:4px solid #141414;overflow:hidden;box-shadow:inset 0 14px 14px -8px rgba(0,0,0,.35),inset 0 -14px 14px -8px rgba(0,0,0,.35)}
+.reel .strip{position:absolute;left:0;right:0;top:0;will-change:transform}
+.reel .strip span{display:grid;place-items:center;height:148px;font:800 104px/1 var(--fd);color:#141414}
+.reel .bulbs i{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffd23f;border:2px solid #141414;animation:bulb .24s steps(1) infinite}
+.reel .bulbs i:nth-child(odd){animation-delay:-.12s}
+@keyframes bulb{50%{background:#fffaf0}}
+/* cronômetro */
+.bigwatch{width:300px;height:340px;will-change:transform}
+.bigwatch svg{width:100%;height:100%;display:block;overflow:visible}
+/* placa */
+.bigsign{width:300px;height:720px;will-change:transform}
+.bigsign svg{width:100%;height:100%;display:block;overflow:visible}
+</style>
+
+<div class="app">
+  <div class="side">
+    <p class="eyebrow">Noite de Jogos · protótipo</p>
+    <h1>Entrando no Stop</h1>
+    <p class="intro">Três transições curtas da tela inicial para a entrada do Stop. Escolha uma e toque em “Ver transição” ou no card do jogo.</p>
+    <div class="tabs" role="group" aria-label="Opção de transição">
+      <button class="tab" data-t="roleta" aria-pressed="true">1 · Roleta de letras</button>
+      <button class="tab" data-t="crono" aria-pressed="false">2 · Cronômetro</button>
+      <button class="tab" data-t="placa" aria-pressed="false">3 · Placa STOP</button>
+    </div>
+    <p class="desc" id="desc" aria-live="polite"></p>
+    <div class="actions"><button class="play" id="play">Ver transição</button><button class="again" id="again">Repetir</button></div>
+  </div>
+
+  <div class="stagecol"><div class="fit"><div class="phone"><div class="screen" id="screen" data-state="home">
+    <div class="sent" id="end">
+      <p class="st-eyebrow">2+ pessoas · letra e cronômetro</p>
+      <div class="st-head"><h1>Stop</h1><span class="st-letter" aria-hidden="true">?</span></div>
+      <p class="st-line">Sorteia uma letra, corre o cronômetro e quem terminar grita STOP!</p>
+      <div class="st-cats" aria-hidden="true"><span>Nome</span><span>Animal</span><span>Cidade</span><span>Fruta</span><span>Cor</span><span>Objeto</span></div>
+      <div class="st-form">
+        <label>Seu nome<input type="text" maxlength="16" placeholder="Como te chamam" autocomplete="nickname"></label>
+        <button class="st-btn">Criar sala</button>
+        <p class="st-or">OU</p>
+        <label>Código da sala<input type="text" class="code" maxlength="4" placeholder="ABCD" autocapitalize="characters"></label>
+        <button class="st-btn o">Entrar com código</button>
+      </div>
+    </div>
+
+    <div class="home" id="home">
+      <div class="logo"><span>Noite</span><span>de</span><span>Jogos</span></div>
+      <p class="say">Junta a galera, cada um pega o celular, e bora descobrir quem está mentindo.</p>
+      <h2 class="pickt">Escolha o jogo</h2>
+      <div class="gcard g-stop"><div class="swipe"><div class="spanel" id="scard" role="button" tabindex="0" aria-label="Jogar Stop (ver transição)">
+        <span class="pill">🛑 2+ pessoas · letra e cronômetro</span><h2>Stop</h2>
+        <p>Sorteia uma letra, corre o cronômetro e quem terminar grita STOP!</p>
+        <div class="sscene">
+          <div class="sign"><svg viewBox="0 0 78 176" aria-hidden="true"><g class="signsw" style="transform-origin:39px 176px">
+            <rect x="34" y="70" width="10" height="104" rx="3" style="fill:#9aa0aa;stroke:#141414;stroke-width:3"/>
+            <polygon id="oct-s" style="fill:#e23b2e;stroke:#141414;stroke-width:3.5;stroke-linejoin:round"/>
+            <polygon id="oct-s2" style="fill:none;stroke:#fff;stroke-width:3"/>
+            <text x="39" y="50" text-anchor="middle" style="font:800 17px var(--fd);fill:#fff">STOP</text></g></svg></div>
+          <div class="watch" id="watch"><svg viewBox="0 0 132 160" aria-hidden="true">
+            <rect x="60" y="20" width="12" height="14" style="fill:#9aa0aa;stroke:#141414;stroke-width:3"/>
+            <rect x="52" y="6" width="28" height="16" rx="5" style="fill:#e23b2e;stroke:#141414;stroke-width:3.5"/>
+            <rect x="104" y="34" width="12" height="18" rx="4" transform="rotate(40 110 43)" style="fill:#9aa0aa;stroke:#141414;stroke-width:3"/>
+            <circle cx="66" cy="98" r="58" style="fill:#fffaf0;stroke:#141414;stroke-width:4"/>
+            <circle cx="66" cy="98" r="50" style="fill:none;stroke:#e23b2e;stroke-width:4;stroke-dasharray:4 9.1"/>
+            <text class="wl" x="66" y="117" text-anchor="middle">M</text>
+            <line class="hand1" x1="66" y1="98" x2="66" y2="54" style="stroke:#e23b2e;stroke-width:4;stroke-linecap:round"/>
+            <circle cx="66" cy="98" r="5" style="fill:#141414"/></svg></div>
+          <div class="yell" id="yell"></div>
+        </div>
+        <button class="play" tabindex="-1">Jogar Stop</button></div></div>
+        <div class="hint"><span>Arraste para a direita para ver como se joga</span><span class="dots" aria-hidden="true"><i></i><i class="on"></i></span></div></div>
+    </div>
+    <div class="fx" id="fx"></div>
+  </div></div></div></div>
+</div>
+
+<script>
+const F = n => `style="fill:var(--k-${n})"`;
+const O = 'class="ol"';
+const limb = (d, c) => `<path d="${d}" class="lo"/><path d="${d}" class="li" style="stroke:var(--k-${c})"/>`;
+const legs = c => `<rect ${O} x="61" y="150" width="15" height="32" rx="6" ${F(c)}/><rect ${O} x="84" y="150" width="15" height="32" rx="6" ${F(c)}/><ellipse ${O} cx="66" cy="184" rx="13" ry="6" ${F("shoe")}/><ellipse ${O} cx="94" cy="184" rx="13" ry="6" ${F("shoe")}/>`;
+const TORSO = "M42 162 Q40 106 80 104 Q120 106 118 162 Z";
+const head = `<circle ${O} cx="80" cy="66" r="34" ${F("skin")}/>`;
+const cheeks = `<circle cx="61" cy="78" r="5" ${F("cheek")} opacity=".6"/><circle cx="99" cy="78" r="5" ${F("cheek")} opacity=".6"/>`;
+let uid = 0;
+const star = (x, y, s, d) => `<path class="twinkle" style="animation-delay:${d}s;fill:var(--k-halo)" d="M${x} ${y - s}L${x + s * .3} ${y - s * .3}L${x + s} ${y}L${x + s * .3} ${y + s * .3}L${x} ${y + s}L${x - s * .3} ${y + s * .3}L${x - s} ${y}L${x - s * .3} ${y - s * .3}Z"/>`;
+
+const CH = {
+  assassino() {
+    const id = "cl" + (uid++);
+    return `<g class="sneak">${legs("dark")}
+      <clipPath id="${id}"><path d="${TORSO}"/></clipPath>
+      <path ${O} d="${TORSO}" ${F("dark")}/>
+      <g clip-path="url(#${id})"><rect x="30" y="116" width="100" height="8" ${F("stripe")}/><rect x="30" y="132" width="100" height="8" ${F("stripe")}/><rect x="30" y="148" width="100" height="8" ${F("stripe")}/></g>
+      ${limb("M50 118 Q32 136 46 150", "dark")}<circle ${O} cx="46" cy="152" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q132 116 132 96", "dark")}
+      <polygon ${O} points="127,86 137,86 132,52" ${F("blade")}/><rect ${O} x="122" y="84" width="20" height="6" rx="3" ${F("acc")}/>
+      <circle ${O} cx="132" cy="94" r="8" ${F("skin")}/>
+      ${head}
+      <path ${O} d="M46 58 Q46 22 80 22 Q114 22 114 58 Z" ${F("dark")}/><rect ${O} x="43" y="50" width="74" height="11" rx="5" ${F("stripe")}/>
+      <rect ${O} x="45" y="61" width="70" height="17" rx="8" ${F("mask")}/>
+      <ellipse cx="67" cy="69" rx="8" ry="5.5" ${F("eye")}/><ellipse cx="93" cy="69" rx="8" ry="5.5" ${F("eye")}/>
+      <g class="eyes"><circle cx="67" cy="69" r="3.4" ${F("pupil")}/><circle cx="93" cy="69" r="3.4" ${F("pupil")}/></g>
+      <path class="line" d="M68 88 Q82 95 95 85"/>
+    </g>`;
+  },
+  detetive() {
+    return `<g class="bob">${legs("pants")}
+      <path ${O} d="M40 166 Q38 106 80 104 Q122 106 120 166 Z" ${F("coat")}/>
+      <path class="line" style="stroke:var(--ol);stroke-width:2.5px" d="M80 106 L80 164 M66 108 L80 128 L94 108"/>
+      <rect ${O} x="41" y="136" width="78" height="9" ${F("hat")}/><circle cx="72" cy="150" r="2.5" ${F("hat")}/><circle cx="72" cy="158" r="2.5" ${F("hat")}/>
+      ${limb("M50 118 Q34 136 48 152", "coat")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${head}
+      <g class="eyes"><circle cx="68" cy="68" r="4.2" ${F("pupil")}/><circle cx="92" cy="68" r="4.2" ${F("pupil")}/></g>
+      <path class="line" d="M60 56 L74 58 M86 54 Q94 50 101 54"/>
+      <path ${O} d="M64 84 Q72 77 80 83 Q88 77 96 84 Q88 90 80 86 Q72 90 64 84Z" ${F("hat")}/>
+      <ellipse ${O} cx="80" cy="40" rx="47" ry="9" ${F("hat")}/><path ${O} d="M54 40 Q53 12 80 12 Q107 12 106 40 Z" ${F("hat")}/><rect x="55" y="30" width="50" height="7" ${F("acc")}/>
+      <g class="scan">${limb("M110 120 L120 124", "coat")}<circle ${O} cx="120" cy="124" r="8" ${F("skin")}/>
+        <path d="M124 118 L136 100" style="stroke:var(--k-hat);stroke-width:7px;stroke-linecap:round"/>
+        <circle cx="146" cy="86" r="17" style="fill:rgba(220,240,255,.28)"/><circle cx="146" cy="86" r="17" style="fill:none;stroke:var(--k-acc);stroke-width:5px"/>
+        <path d="M138 80 Q142 75 148 76" style="fill:none;stroke:#fff;stroke-width:2.5px;stroke-linecap:round;opacity:.8"/></g>
+    </g>`;
+  },
+  anjo() {
+    return `<g class="bob">
+      <path ${O} class="ol flap-l" d="M54 118 Q8 92 16 142 Q34 154 58 138 Z" ${F("wing")}/>
+      <path ${O} class="ol flap-r" d="M106 118 Q152 92 144 142 Q126 154 102 138 Z" ${F("wing")}/>
+      <ellipse ${O} cx="68" cy="184" rx="11" ry="5" ${F("skin")}/><ellipse ${O} cx="92" cy="184" rx="11" ry="5" ${F("skin")}/>
+      <path ${O} d="M44 184 Q46 108 80 104 Q114 108 116 184 Z" ${F("robe")}/>
+      <path d="M70 150 Q80 156 90 150" style="fill:none;stroke:var(--k-halo);stroke-width:3px"/>
+      ${limb("M54 120 Q60 140 76 140", "robe")}${limb("M106 120 Q100 140 84 140", "robe")}<circle ${O} cx="80" cy="140" r="8" ${F("skin")}/>
+      ${head}
+      <circle ${O} cx="58" cy="44" r="10" ${F("hair")}/><circle ${O} cx="74" cy="36" r="11" ${F("hair")}/><circle ${O} cx="90" cy="36" r="11" ${F("hair")}/><circle ${O} cx="104" cy="45" r="10" ${F("hair")}/>
+      <path class="line" d="M62 68 Q68 62 74 68 M86 68 Q92 62 98 68"/><path class="line" d="M70 82 Q80 90 90 82"/>${cheeks}
+      <ellipse class="halo" cx="80" cy="16" rx="24" ry="7" style="fill:none;stroke:var(--k-halo);stroke-width:5px"/>
+      ${star(24, 70, 7, 0)}${star(140, 60, 6, .6)}${star(132, 168, 5, 1.1)}${star(22, 160, 5, .3)}
+    </g>`;
+  },
+  civil() {
+    return `<g class="bob">${legs("pj")}
+      <path ${O} d="${TORSO}" ${F("pj")}/>
+      <circle cx="62" cy="124" r="3" ${F("pjdot")}/><circle cx="96" cy="120" r="3" ${F("pjdot")}/><circle cx="80" cy="140" r="3" ${F("pjdot")}/><circle cx="58" cy="150" r="3" ${F("pjdot")}/><circle cx="102" cy="148" r="3" ${F("pjdot")}/>
+      ${limb("M50 118 Q36 136 48 152", "pj")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q124 136 112 152", "pj")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/>
+      ${head}
+      <path ${O} d="M46 56 Q58 14 122 6 Q102 30 114 56 Z" ${F("cap")}/><rect ${O} x="44" y="50" width="72" height="10" rx="5" ${F("pjdot")}/><circle ${O} cx="122" cy="7" r="7" ${F("pjdot")}/>
+      <path class="line" d="M62 70 Q68 75 74 70 M86 70 Q92 75 98 70"/><ellipse cx="80" cy="86" rx="5" ry="4" ${F("pupil")}/>${cheeks}
+      <g style="font:800 18px var(--fd);fill:var(--ink)"><text class="zzz" x="116" y="44">z</text><text class="zzz" x="128" y="28" style="animation-delay:1s;font-size:22px">z</text><text class="zzz" x="142" y="12" style="animation-delay:2s;font-size:26px">Z</text></g>
+    </g>`;
+  },
+  pessoa(shirt, hair, word, imp, i) {
+    return `<g class="bob" style="animation-delay:${i * .25}s">${legs("pants")}
+      <path ${O} d="${TORSO}" style="fill:${shirt}"/>
+      ${imp ? `<text x="80" y="138" text-anchor="middle" style="font:800 13px var(--fd);fill:#fff;letter-spacing:.02em">IMPOSTOR</text>` : ""}
+      ${limb("M50 118 Q36 136 48 152", "pants")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/>
+      ${limb("M110 118 Q124 136 112 152", "pants")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/>
+      ${head}<path ${O} d="M46 62 Q44 28 80 28 Q118 28 114 62 Q100 44 80 46 Q60 44 46 62Z" style="fill:${hair}"/>
+      ${imp ? `<g class="eyes"><circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/></g><path class="line" d="M68 88 Q74 84 80 88 Q86 92 92 88"/><path class="sweat" d="M110 56 Q114 64 110 68 Q106 64 110 56Z" style="fill:#7fd3ff"/>`
+            : `<circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/><path class="line" d="M70 84 Q80 92 90 84"/>${cheeks}`}
+      <g class="bubble" style="animation-delay:${i * .4}s"><rect ${O} x="34" y="-34" width="92" height="34" rx="12" style="fill:${imp ? "var(--acc)" : "#fff"}"/><path d="M72 -1 L80 10 L88 -1Z" style="fill:${imp ? "var(--acc)" : "#fff"}"/>
+        <text x="80" y="-11" text-anchor="middle" style="font:800 17px var(--fd);fill:${imp ? "var(--bg)" : "#151515"}">${word}</text></g>
+    </g>`;
+  }
+};
+
+/* pessoa andando (Impostor): pernas balançando, holofote só no impostor */
+const walkLegs = c => `<g class="leg"><rect ${O} x="61" y="148" width="15" height="34" rx="6" ${F(c)}/><ellipse ${O} cx="66" cy="184" rx="13" ry="6" ${F("shoe")}/></g><g class="leg leg2"><rect ${O} x="84" y="148" width="15" height="34" rx="6" ${F(c)}/><ellipse ${O} cx="94" cy="184" rx="13" ry="6" ${F("shoe")}/></g>`;
+CH.pessoa = (shirt, hair, word, imp, i) => `<g class="walk" style="animation-delay:${-i * .17}s">${walkLegs("pants")}
+  <path ${O} d="${TORSO}" style="fill:${shirt}"/>
+  ${imp ? `<text x="80" y="138" text-anchor="middle" style="font:800 10.5px var(--fd);fill:#fff">IMPOSTOR</text>` : ""}
+  <g class="arm">${limb("M50 118 Q36 136 48 152", "pants")}<circle ${O} cx="48" cy="154" r="8" ${F("skin")}/></g>
+  <g class="arm arm2">${limb("M110 118 Q124 136 112 152", "pants")}<circle ${O} cx="112" cy="154" r="8" ${F("skin")}/></g>
+  ${head}<path ${O} d="M46 62 Q44 28 80 28 Q118 28 114 62 Q100 44 80 46 Q60 44 46 62Z" style="fill:${hair}"/>
+  ${imp ? `<g class="eyes"><circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/></g><path class="line" d="M68 88 Q74 84 80 88 Q86 92 92 88"/><path class="sweat" d="M110 56 Q114 64 110 68 Q106 64 110 56Z" style="fill:#7fd3ff"/>`
+        : `<circle cx="68" cy="70" r="4.2" ${F("pupil")}/><circle cx="92" cy="70" r="4.2" ${F("pupil")}/><path class="line" d="M70 84 Q80 92 90 84"/>${cheeks}`}
+  <g class="bubble" style="animation-delay:${i * .4}s"><rect ${O} x="34" y="-34" width="92" height="34" rx="12" style="fill:${imp ? "var(--acc)" : "#fff"}"/><path d="M72 -1 L80 10 L88 -1Z" style="fill:${imp ? "var(--acc)" : "#fff"}"/>
+    <text x="80" y="-11" text-anchor="middle" style="font:800 17px var(--fd);fill:${imp ? "#fff" : "#151515"}">${word}</text></g></g>`;
+const chr = (inner, vb = "0 0 160 200") => `<svg class="chr" viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
+
+/* ================= página ================= */
+const $ = s => document.querySelector(s);
+const screen = $("#screen"), home = $("#home"), end = $("#end"), fx = $("#fx");
+const W = 390, H = 720;
+
+const octPts = (cx, cy, R) => Array.from({ length: 8 }, (_, k) => { const a = (22.5 + 45 * k) * Math.PI / 180; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+const octAttr = (cx, cy, R) => octPts(cx, cy, R).map(p => p.map(v => v.toFixed(1)).join(",")).join(" ");
+$("#oct-s").setAttribute("points", octAttr(39, 44, 36));
+$("#oct-s2").setAttribute("points", octAttr(39, 44, 31));
+$("#yell").innerHTML = chr(CH.pessoa("var(--p3)", "#3a2a1e", "STOP!", false, 0), "0 -40 160 240");
+
+function fit() {
+  const avail = $(".app").clientWidth;
+  let s = Math.min(1, avail / 406);
+  if (innerWidth >= 900) s = Math.min(s, Math.max(.62, (innerHeight - 56) / 736));
+  document.documentElement.style.setProperty("--s", s.toFixed(4));
+}
+addEventListener("resize", fit);
+fit();
+
+const rel = n => { const a = n.getBoundingClientRect(), b = screen.getBoundingClientRect(), s = b.width / W; return { x: (a.left - b.left) / s, y: (a.top - b.top) / s, w: a.width / s, h: a.height / s, cx: (a.left - b.left + a.width / 2) / s, cy: (a.top - b.top + a.height / 2) / s }; };
+
+/* ================= motor ================= */
+let anims = [], token = 0;
+const A = (el, kf, opt) => { const a = el.animate(kf, { fill: "both", ...opt }); anims.push(a); return a; };
+const el = (cls, html = "", parent = fx) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; parent.append(d); return d; };
+const done = () => Promise.all(anims.map(a => a.finished));
+const shake = (delay, amp = 6, duration = 260) => A(screen, [{ transform: "none" }, { transform: `translate(${-amp}px,${amp * .6}px)` }, { transform: `translate(${amp * .8}px,${-amp * .5}px)` }, { transform: `translate(${-amp * .4}px,${amp * .3}px)` }, { transform: "none" }], { delay, duration, fill: "none" });
+const at = (x, y) => `translate(${x}px,${y}px) translate(-50%,-50%)`;
+const pop = (txt, x, y, delay, dur = 420, rot = -8) => { const c = el("comic", txt); A(c, [{ transform: `${at(x, y)} scale(.2) rotate(${rot - 10}deg)`, opacity: 1 }, { transform: `${at(x, y)} scale(1.2) rotate(${rot}deg)`, opacity: 1, offset: .3 }, { transform: `${at(x, y)} scale(1) rotate(${rot}deg)`, opacity: 1, offset: .75 }, { transform: `${at(x, y - 16)} scale(1)`, opacity: 0 }], { delay, duration: dur, fill: "forwards" }); return c; };
+const dust = (x, y, dx, delay) => { const d = el("dust"); A(d, [{ transform: `${at(x, y)} scale(.4)`, opacity: 1 }, { transform: `${at(x + dx, y - 22)} scale(1.8)`, opacity: 0 }], { delay, duration: 420, easing: "ease-out", fill: "forwards" }); };
+
+function reset() {
+  token++;
+  anims.forEach(a => a.cancel()); anims = [];
+  fx.innerHTML = "";
+  home.style.cssText = ""; end.style.cssText = "";
+  screen.dataset.state = "home";
+}
+async function play() {
+  reset();
+  const my = token;
+  screen.dataset.state = "playing";
+  try { await T[current].run(my); } catch { return; }
+  if (my !== token) return;
+  screen.dataset.state = "end";
+  anims.forEach(a => a.cancel()); anims = [];
+  fx.innerHTML = "";
+  home.style.cssText = ""; end.style.cssText = "";
+}
+
+/* ================= transições ================= */
+const T = {
+  roleta: {
+    name: "Roleta de letras", dur: "1,5 s",
+    desc: "A letra do cronômetro vira uma roleta de caça-níquel com luzinhas piscando: as letras de A a Z giram rápido, freiam e travam no M com um tranco, e a janela da letra cresce até virar a tela do Stop.",
+    run() {
+      const D = 1500, C = [195, 340];
+      const src = rel($("#watch .wl"));
+      end.style.zIndex = 6;
+      const shade = el("shade");
+      A(shade, [{ opacity: 0 }, { opacity: .6, offset: .15 }, { opacity: .6 }], { duration: D });
+      A($("#watch .wl"), [{ opacity: 1 }, { opacity: 0 }], { duration: 40 });
+      const AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", TARGET = 12; // M
+      const seq = AZ + AZ.slice(0, TARGET + 2);
+      const bulbs = Array.from({ length: 14 }, (_, i) => { const top = i < 7, x = 12 + (i % 7) * 23, y = top ? 5 : 179; return `<i style="left:${x}px;top:${y}px"></i>`; }).join("");
+      const reel = el("reel", `<div class="bulbs">${bulbs}</div><div class="win"><div class="strip">${[...seq].map(c => `<span>${c}</span>`).join("")}</div></div>`);
+      const strip = reel.querySelector(".strip"), win = reel.querySelector(".win");
+      const step = 148, land = -(AZ.length + TARGET) * step;
+      const s0 = Math.max(.25, src.h / 148);
+      A(reel, [
+        { transform: `${at(src.cx, src.cy)} scale(${s0}) rotate(-8deg)`, offset: 0, easing: "cubic-bezier(.3,1.3,.5,1)" },
+        { transform: `${at(C[0], C[1])} scale(1) rotate(0deg)`, offset: .18 },
+        { transform: `${at(C[0], C[1])} scale(1)`, offset: .64, easing: "ease-out" },
+        { transform: `${at(C[0], C[1] + 6)} scale(1.08,.92)`, offset: .67, easing: "cubic-bezier(.3,1.6,.5,1)" },
+        { transform: `${at(C[0], C[1])} scale(1)`, offset: .74 },
+        { transform: `${at(C[0], C[1])} scale(1)`, offset: 1 }
+      ], { duration: D });
+      A(strip, [
+        { transform: "translateY(0px)", offset: 0 },
+        { transform: "translateY(0px)", offset: .1, easing: "cubic-bezier(.35,.1,.2,1)" },
+        { transform: `translateY(${land - 26}px)`, offset: .62, easing: "ease-in-out" },
+        { transform: `translateY(${land}px)`, offset: .67 },
+        { transform: `translateY(${land}px)`, offset: 1 }
+      ], { duration: D });
+      shake(D * .64, 7);
+      pop("TRAVOU!", C[0], C[1] - 140, D * .65, 440, -6);
+      // the letter window grows into the screen
+      const wr = { w: 130, h: 148 }, g = .74;
+      const rect = s => { const w = wr.w * s, h = wr.h * s; return `inset(${C[1] - h / 2}px ${W - C[0] - w / 2}px ${H - C[1] - h / 2}px ${C[0] - w / 2}px round ${12 * s}px)`; };
+      A(reel, [{ opacity: 1 }, { opacity: 1, offset: .9 }, { opacity: 0 }], { duration: D });
+      A(end, [{ clipPath: rect(1), opacity: 0 }, { clipPath: rect(1), opacity: 0, offset: g, easing: "cubic-bezier(.6,0,.35,1)" }, { clipPath: rect(6.2), opacity: 1 }], { duration: D });
+      A(win, [{ transform: "scale(1)" }, { transform: "scale(1)", offset: g, easing: "cubic-bezier(.6,0,.35,1)" }, { transform: "scale(6.2)" }], { duration: D });
+      return done();
+    }
+  },
+
+  crono: {
+    name: "Cronômetro", dur: "1,5 s",
+    desc: "Um cronômetro gigante cai do alto e quica, o ponteiro dá duas voltas rapidinho, o botão afunda com um CLICK! e o mostrador cresce até tomar a tela.",
+    run() {
+      const D = 1500, C = [195, 360], R = 118;
+      const src = rel($("#watch"));
+      end.style.zIndex = 6;
+      const shade = el("shade");
+      A(shade, [{ opacity: 0 }, { opacity: .62, offset: .15 }, { opacity: .62 }], { duration: D });
+      A($("#watch"), [{ opacity: 1 }, { opacity: 0 }], { duration: 40 });
+      const ticks = Array.from({ length: 60 }, (_, i) => { const a = i * 6 * Math.PI / 180, r1 = i % 5 ? 104 : 96; return `<line x1="${150 + Math.sin(a) * r1}" y1="${190 - Math.cos(a) * r1}" x2="${150 + Math.sin(a) * 110}" y2="${190 - Math.cos(a) * 110}" style="stroke:#141414;stroke-width:${i % 5 ? 2 : 4};stroke-linecap:round"/>`; }).join("");
+      const nums = [60, 15, 30, 45].map((n, i) => { const a = i * Math.PI / 2; return `<text x="${150 + Math.sin(a) * 78}" y="${190 - Math.cos(a) * 78 + 9}" text-anchor="middle" style="font:800 24px var(--fd);fill:#141414">${n}</text>`; }).join("");
+      const w = el("bigwatch", `<svg viewBox="0 0 300 340" aria-hidden="true">
+        <rect x="136" y="44" width="28" height="30" style="fill:#9aa0aa;stroke:#141414;stroke-width:4"/>
+        <g class="btn"><rect x="112" y="14" width="76" height="36" rx="12" style="fill:#e23b2e;stroke:#141414;stroke-width:5"/></g>
+        <rect x="236" y="74" width="26" height="40" rx="8" transform="rotate(40 249 94)" style="fill:#9aa0aa;stroke:#141414;stroke-width:4"/>
+        <circle cx="150" cy="190" r="${R + 14}" style="fill:#e23b2e;stroke:#141414;stroke-width:5"/>
+        <circle cx="150" cy="190" r="${R}" style="fill:#fffaf0;stroke:#141414;stroke-width:4"/>
+        ${ticks}${nums}
+        <path class="trail" d="M150 190 L150 86 A104 104 0 0 0 98 100 Z" style="fill:rgba(226,59,46,.22)"/>
+        <g class="hand"><line x1="150" y1="210" x2="150" y2="84" style="stroke:#e23b2e;stroke-width:7;stroke-linecap:round"/><circle cx="150" cy="190" r="11" style="fill:#141414"/></g></svg>`);
+      const hand = w.querySelector(".hand"), trail = w.querySelector(".trail"), btn = w.querySelector(".btn");
+      [hand, trail].forEach(n => { n.style.transformOrigin = "150px 190px"; });
+      // watch centre (150,190) of 300x340 box sits on C
+      const ox = C[0] - 150, oy = C[1] - 190;
+      const s0 = src.w / 300;
+      A(w, [
+        { transform: `translate(${src.cx - 150}px,${src.cy - 190}px) scale(${s0})`, offset: 0, easing: "cubic-bezier(.4,0,.8,.5)" },
+        { transform: `translate(${ox}px,-380px) scale(1) rotate(-12deg)`, offset: .08, easing: "cubic-bezier(.5,0,.9,.6)" },
+        { transform: `translate(${ox}px,${oy}px) scale(1.04,.94) rotate(0deg)`, offset: .25, easing: "ease-out" },
+        { transform: `translate(${ox}px,${oy - 26}px) scale(.98,1.03) rotate(3deg)`, offset: .32, easing: "ease-in" },
+        { transform: `translate(${ox}px,${oy}px) scale(1) rotate(0deg)`, offset: .38 },
+        { transform: `translate(${ox}px,${oy}px) scale(1)`, offset: .66, easing: "cubic-bezier(.3,1.6,.5,1)" },
+        { transform: `translate(${ox}px,${oy + 4}px) scale(1.03,.97)`, offset: .69 },
+        { transform: `translate(${ox}px,${oy}px) scale(1)`, offset: .73, easing: "cubic-bezier(.65,0,.35,1)" },
+        { transform: `translate(${ox}px,${oy}px) scale(7.5)`, offset: 1 }
+      ], { duration: D });
+      w.style.transformOrigin = "150px 190px";
+      A(hand, [{ transform: "rotate(0deg)" }, { transform: "rotate(0deg)", offset: .3, easing: "cubic-bezier(.45,0,.25,1)" }, { transform: "rotate(750deg)", offset: .66 }, { transform: "rotate(744deg)", offset: .69 }, { transform: "rotate(744deg)" }], { duration: D });
+      A(trail, [{ transform: "rotate(0deg)", opacity: 0 }, { transform: "rotate(0deg)", opacity: 0, offset: .32, easing: "cubic-bezier(.45,0,.25,1)" }, { transform: "rotate(750deg)", opacity: 1, offset: .6 }, { transform: "rotate(750deg)", opacity: 0, offset: .66 }, { opacity: 0 }], { duration: D });
+      A(btn, [{ transform: "none" }, { transform: "none", offset: .62 }, { transform: "translateY(12px)", offset: .65 }, { transform: "translateY(4px)", offset: .74 }, { transform: "translateY(4px)" }], { duration: D });
+      pop("CLICK!", C[0] + 92, C[1] - 175, D * .64, 420, 10);
+      shake(D * .25, 7);
+      shake(D * .65, 4, 200);
+      dust(C[0] - 120, C[1] + 130, -30, D * .25);
+      dust(C[0] + 120, C[1] + 130, 30, D * .25);
+      const z = .73;
+      A(end, [{ clipPath: `circle(${R}px at ${C[0]}px ${C[1]}px)`, opacity: 0 }, { clipPath: `circle(${R}px at ${C[0]}px ${C[1]}px)`, opacity: 0, offset: z, easing: "cubic-bezier(.65,0,.35,1)" }, { clipPath: `circle(${R * 7.5}px at ${C[0]}px ${C[1]}px)`, opacity: 1 }], { duration: D });
+      return done();
+    }
+  },
+
+  placa: {
+    name: "Placa STOP", dur: "1,3 s",
+    desc: "Uma placa de STOP cai do céu e se crava no chão com um tranco (tela treme, poeira, BLAM!), balança, e o octógono vermelho cresce até virar a tela do Stop.",
+    run() {
+      const D = 1300, C = [195, 300], R = 112;
+      end.style.zIndex = 6;
+      const shade = el("shade");
+      A(shade, [{ opacity: 0 }, { opacity: .55, offset: .2 }, { opacity: .55 }], { duration: D });
+      // sign: 300x720 box, octagon centred at (150,300), pole down to the bottom edge
+      const s = el("bigsign", `<svg viewBox="0 0 300 720" aria-hidden="true">
+        <rect x="136" y="380" width="28" height="360" rx="6" style="fill:#9aa0aa;stroke:#141414;stroke-width:5"/>
+        <rect x="128" y="404" width="44" height="14" rx="4" style="fill:#6c727c;stroke:#141414;stroke-width:4"/>
+        <polygon points="${octAttr(150, 300, R + 8)}" style="fill:#141414"/>
+        <polygon points="${octAttr(150, 300, R)}" style="fill:#e23b2e;stroke:#fff;stroke-width:0"/>
+        <polygon points="${octAttr(150, 300, R - 10)}" style="fill:none;stroke:#fff;stroke-width:7"/>
+        <text x="150" y="322" text-anchor="middle" style="font:800 64px var(--fd);fill:#fff;letter-spacing:-.02em">STOP</text>
+        <path d="M86 250 Q100 222 128 214" style="fill:none;stroke:rgba(255,255,255,.55);stroke-width:8;stroke-linecap:round"/></svg>`);
+      s.style.transformOrigin = "150px 720px";
+      const ox = C[0] - 150;
+      A(s, [
+        { transform: `translate(${ox}px,-760px) rotate(-14deg)`, offset: 0, easing: "cubic-bezier(.55,0,1,.5)" },
+        { transform: `translate(${ox}px,0px) rotate(0deg) scale(1,.9)`, offset: .26, easing: "ease-out" },
+        { transform: `translate(${ox}px,0px) rotate(6deg) scale(1,1.03)`, offset: .36, easing: "ease-in-out" },
+        { transform: `translate(${ox}px,0px) rotate(-3.5deg)`, offset: .45, easing: "ease-in-out" },
+        { transform: `translate(${ox}px,0px) rotate(1.5deg)`, offset: .52, easing: "ease-in-out" },
+        { transform: `translate(${ox}px,0px) rotate(0deg)`, offset: .58 },
+        { transform: `translate(${ox}px,0px) rotate(0deg)`, offset: 1 }
+      ], { duration: D });
+      shake(D * .26, 11, 300);
+      dust(C[0] - 30, 706, -46, D * .26); dust(C[0] + 30, 706, 46, D * .26); dust(C[0], 700, 0, D * .3);
+      pop("BLAM!", C[0] + 96, C[1] - 150, D * .27, 460, 12);
+      // octagon grows: the sign scales around its centre and the end screen opens inside the octagon
+      const g = .58, SE = 6;
+      const inner = s.querySelector("svg");
+      inner.style.transformOrigin = "150px 300px";
+      A(inner, [{ transform: "scale(1)" }, { transform: "scale(1)", offset: g, easing: "cubic-bezier(.6,0,.35,1)" }, { transform: `scale(${SE})` }], { duration: D });
+      [...inner.querySelectorAll("text,path")].forEach(n => A(n, [{ opacity: 1 }, { opacity: 1, offset: g }, { opacity: 0, offset: g + .12 }, { opacity: 0 }], { duration: D }));
+      const poly = r => "polygon(" + octPts(C[0], C[1], r).map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(",") + ")";
+      A(end, [{ clipPath: poly(R), opacity: 0 }, { clipPath: poly(R), opacity: 0, offset: g, easing: "cubic-bezier(.6,0,.35,1)" }, { clipPath: poly(R * SE), opacity: 1 }], { duration: D });
+      return done();
+    }
+  }
+};
+
+/* ================= UI ================= */
+let current = "roleta";
+function choose(k) {
+  current = k;
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === k));
+  $("#desc").innerHTML = `<b>${T[k].name}</b><span class="dur">${T[k].dur}</span><br>${T[k].desc}`;
+  reset();
+}
+document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) choose(b.dataset.t); });
+$("#play").addEventListener("click", play);
+$("#again").addEventListener("click", reset);
+const sc = $("#scard");
+sc.addEventListener("click", play);
+sc.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
+choose("roleta");
+</script>
