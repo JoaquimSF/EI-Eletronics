@@ -31,7 +31,9 @@ Cada jogo tem trilha própria (`SOM.music`), efeitos, vibração e mixer.
 - Teste ponta a ponta (6 jogadores, banco simulado com as regras do Firebase): `jogos/testes/test.js`. Rodar `node jogos/testes/test.js` (ou `... site`) depois de qualquer mudança nos jogos; joga os 4 jogos pelos botões e confere fases, pontos e privacidade. Guia em `jogos/testes/README.md`.
 
 ## Regras combinadas com o usuário
-- Fluxo de trabalho: mostrar modelos/opções para aprovar antes de integrar; subir para o GitHub só quando ele disser "pode subir" (ou quando autorizar subir após testes).
+- Fluxo de trabalho: mostrar modelos/opções para aprovar antes de integrar.
+- Subir para o GitHub (regra nova, 05/12/2026): correções, testes e ajustes pedidos podem subir automaticamente (por exemplo, quando aparece o aviso de commits não enviados). Pedir aprovação só na finalização de um jogo ou projeto novo: mostrar tudo, ele aprova, e aí sobe.
+- Depois de mudar os jogos: `./build-site.sh` e `node jogos/testes/test.js` (de preferência também com `CAOS=1`).
 - Sem "Among Us" (nada de "tripulantes"); trocar de jogo só pela tela inicial.
 - Animações sempre ligadas (mesmo com "reduzir movimento").
 

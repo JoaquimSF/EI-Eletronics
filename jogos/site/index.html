@@ -2489,7 +2489,7 @@ function impTick(force) {
     const turn = im.turn + 1;
     setRoom(turn >= total ? { phase: "vote", imp: { ...im, clues, turn } } : { imp: { ...im, clues, turn } });
   }
-  else if (ph === "vote" && (force || doneBy(r.order, "vote"))) impResolveVote();
+  else if (ph === "vote" && (force || r.order.every(id => isDone(id, "vote") && actOfP(id, "vote")))) impResolveVote(); /* espera o voto privado chegar, não só o aviso público */
   else if (ph === "guess") {
     const g = actOfP(im.accused, "guess");
     if (g) impFinish({ accused: im.accused, guess: g.w });
