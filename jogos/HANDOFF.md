@@ -3,7 +3,7 @@
 ## O que é
 App web de jogos de festa (pt-BR), cada jogador no seu celular, salas por código/QR/WhatsApp.
 - **Site:** https://noitadadejogos.netlify.app (Netlify publica sozinho a cada push na branch abaixo, pasta `jogos/site`, via `netlify.toml`).
-- **Branch:** `claude/app-2-games-friends-opcddh` (repo JoaquimSF/EI-Eletronics). A `main` ainda tem o projeto antigo DevLinks; nenhum PR aberto.
+- **Branch:** `claude/app-2-games-friends-opcddh` (repo de JoaquimSF; antes se chamava EI-Eletronics e foi renomeado no GitHub em 05/12/2026; o link antigo redireciona). A `main` ainda tem o projeto antigo DevLinks; nenhum PR aberto.
 - **Firebase:** projeto `noitedejogos26-12437` (Firestore em europe-west2 + login anônimo). Regras em `jogos/firestore.rules` (já publicadas e testadas ao vivo).
 
 ## Arquivos
