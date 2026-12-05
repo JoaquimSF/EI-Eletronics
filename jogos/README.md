@@ -11,6 +11,7 @@ Jogos de festa para jogar com os amigos, cada um no seu celular: **Cidade Dorme*
 | `site/` | Pasta que vai para "Noite de jogos" e para o Netlify: `index.html`, `manifest.webmanifest`, `sw.js` e `icons/`. |
 | `pwa/` | Arquivos do app instalável (manifesto, abertura rápida e ícones). O `build-site.sh` copia para `site/`. |
 | `firestore.rules` | Regras de segurança do banco no Firebase (colar em Firestore → Regras). |
+| `testes/` | Teste ponta a ponta com 6 jogadores (`node jogos/testes/test.js`). Veja `testes/README.md`. |
 | `prototipos/` | Modelos e testes de visual e transições usados para aprovar o design. Não fazem parte do jogo. |
 
 ## Identidade de cada tela

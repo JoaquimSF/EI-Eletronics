@@ -10,6 +10,7 @@ App web de jogos de festa (pt-BR), cada jogador no seu celular, salas por códig
 - `jogos/index.html`: o app inteiro (um arquivo só, ~3 mil linhas): tela inicial, os 4 jogos, motor de som, Firebase/claude.ai db.
 - `jogos/build-site.sh`: gera `jogos/site/` (index.html + PWA: manifest, sw.js, icons). Rodar sempre depois de mudar o index.
 - `jogos/pwa/`: manifesto, service worker e ícones (ícone escolhido: "Blocos NJ").
+- `jogos/testes/`: teste ponta a ponta `test.js` (ver abaixo).
 - `jogos/prototipos/`: modelos de design, transições, sons, perguntas do Nota, lógica do Stop (+ testes `stop-logica.test.js`).
 - `jogos/README.md`: guia da estrutura.
 
@@ -27,7 +28,7 @@ Cada jogo tem trilha própria (`SOM.music`), efeitos, vibração e mixer.
 ## Arquitetura (resumo)
 - Sala pública `rooms/{code}`: só o host grava (`setRoom`). Jogador grava a própria ficha `players/{uid}` (`writeMe`) e ações secretas `acts/{uid}` (`writePriv`). Segredos (papel, palavra, nota) em `secrets/{uid}` gravados pelo host (`writeSecrets`, com `deal`).
 - O host avança as fases em `hostTick()` (detTick, impTick, duvTick, stopTick). Marcadores públicos `<campo>k = step` + `isDone()`.
-- Teste ponta a ponta (6 jogadores, banco simulado): script `test.js` que ficava no scratchpad da sessão (temporário). Recriar se precisar; ele jogava os 4 jogos e conferia pontuações.
+- Teste ponta a ponta (6 jogadores, banco simulado com as regras do Firebase): `jogos/testes/test.js`. Rodar `node jogos/testes/test.js` (ou `... site`) depois de qualquer mudança nos jogos; joga os 4 jogos pelos botões e confere fases, pontos e privacidade. Guia em `jogos/testes/README.md`.
 
 ## Regras combinadas com o usuário
 - Fluxo de trabalho: mostrar modelos/opções para aprovar antes de integrar; subir para o GitHub só quando ele disser "pode subir" (ou quando autorizar subir após testes).
